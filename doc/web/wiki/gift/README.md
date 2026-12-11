@@ -2,7 +2,6 @@
 ### The GIFT Documentation Team
 
 ![](./Fig/F1.jpg)
-
 ![](./Fig/F2.jpg)
 
 1	TABLE OF CONTENTS
@@ -118,8 +117,11 @@ ICA has been successfully applied to single subject and single session analyses.
 ![](./Fig/F3.jpg)
 Figure 2.1: Unknown source signals (top row) are determined from mixed signals (bottom row).
 
+
+
 ![](./Fig/F4.jpg)
 Figure 2.2: A component consists of a spatial map and a timecourse
+
 
 3	GETTING STARTED WITH GIFT
 
