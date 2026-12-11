@@ -1,3 +1,9 @@
+# Group ICA/IVA of fMRI Toolbox (GIFT) Manual
+### The GIFT Documentation Team
+
+![](./Fig/Fig1.jpg)
+![](./Fig/Fig2.jpg)
+
 1	TABLE OF CONTENTS
 2	Introduction	5
 2.1	What is GIFT?	5
@@ -108,7 +114,7 @@ Functional Magnetic Resonance Imaging (fMRI) is a modality for studying the brai
 
 ICA has been successfully applied to single subject and single session analyses. Group analysis of fMRI is important to study specific conditions within or between groups of subjects. It is not clear how ICA can be applied on a group of subjects as different individuals in the group will have different time courses. In (V.D. Calhoun, T. Adali, G.D. Pearlson, and J.J. Pekar, 2001), a model was proposed to extend ICA to group studies. The GIFT contains an implementation of ICA for analyzing the fMRI data. Specifically, the GIFT implements both analysis and display tools, each using standard input and output file types (Analyze or Nifti format). There are three main stages to Group ICA; Data Compression, ICA, and Back Reconstruction (V.D. Calhoun, T. Adali, G.D. Pearlson, and J.J. Pekar, 2001). The outputs from these stages are multiple time courses. Each time course has an image map associated with it. A detailed explanation of the process involved in group ICA is discussed in the Chapter 4.
 
- 
+
 Figure 2.1: Unknown source signals (top row) are determined from mixed signals (bottom row).
  
 Figure 2.2: A component consists of a spatial map and a timecourse
