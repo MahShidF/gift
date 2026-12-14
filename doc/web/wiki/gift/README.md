@@ -618,5 +618,1512 @@ Figure 3.24: Figure shows the components spatially sorted using Multiple Regress
 Figure 3.25: Figure shows the components spatially sorted using Maximum Voxel sorting criteria.
 
 3.12	UTILITIES
+3.12.1	Generate Mask
 
+We now provide an option to generate average mask and exclude outlier subjects from the analysis by correlating an average mask with the individual masks. To invoke the tool, use “Generate mask” under “Utilities” (See Figure 3.2) drop down box. The following figure window will open after you have selected output directory:
+ 
+Figure 3.26: Data selection
+Select data for all the subjects. If data is in 3D analyze image format, enter the full file pattern using ED button. Input screen window (Figure 3.27) will open to enter mask specific defaults:
+•	Enter mask multiplier: Voxels above or equaling the multiplier times the mean is included for each subject. Only the first volume is used in the mask calculation for each subject.
+•	Enter average mask threshold: Binary masks are averaged across subjects and threshold is applied on the average mask.
+•	Enter output prefix: All the output files will have this prefix. 
 
+After the parameters are entered, average mask is correlated with the individual subject masks and an option is provided to enter the correlation threshold. Subjects surpassing the correlation threshold are only included in the analysis. At the end of the step, mask file is generated with suffix *Mask.nii and a batch file with suffix *gift*batch*.m file is created. You could customize the batch file according to your needs.To run the batch file, use command icatb_batch_file_run(file_name). 
+ 
+Figure 3.27: Input mask parameters
+The above utility could also be invoked from the MATLAB command line. Please use help icatb_generateMask.m at the MATLAB command line.
+
+3.12.2	Remove Component (s)
+
+Artifact signals like eye blinks, eye movements, muscle activity, etc make the detection of brain activity difficult. Therefore, signal processing techniques should be used to remove the artifacts from the data. Signal processing techniques like Independent Component Analysis (ICA) (EEGLAB Toolbox, 1997), Principal Component Analysis or Maximum Signal Fraction (Knight, 2003) are some of the techniques used to remove the artifacts from the data. Here, we discuss how ICA can be used to remove the components from the fMRI data using the GIFT toolbox.
+•	We remove task related components (Figure 3.15) to demonstrate the experiment. Select ”Remove Component(s)” entry from “Utilities” drop down box. A figure window will open to select the parameter file used for the analysis. This is the same parameter file that you have used for running ICA on the fMRI data.
+•	After the parameter file is selected, a list dialog box will open to select subjects followed by components that need to be removed from the fMRI Data. The selected components will be removed from the data by zeroing out the corresponding columns of the mixing matrix and the rows of the spatial maps. The modified data is written to the selected output directory. The new set of images will have prefix R_.
+•	The modified data can now be analyzed using any toolbox that analyzes fMRI data. ICA is used to analyze the modified data and the components are sorted temporally using Multiple Regression and the regressors selected are”right*bf(1)”, ”right*bf(2)”, ”left*bf(1)” and ”left*bf(2)”. Figure 3.28 shows that both left and right visual components are removed from the data.
+
+ 
+
+Figure 3.28: Temporal sorting results after removing components
+ 
+Figure 3.29: Stats on beta weights GUI
+ 
+Figure 3.30: Group selection
+3.12.3	Temporal Sorting
+
+We now provide a stand-alone option for doing temporal sorting using all data-sets and selected regressors of interest. This option is useful if you have cross-task SPM design matrices which have different regressor names or missing conditions across some subjects. Multiple regression is computed using the ICA timecourses as observations and timecourses in SPM design matrix as model. One sample t-test is computed on the beta weights for each run and condition and saved in “temporal_stats” field in the ICA parameter file. An option is provided to export results to PDF or HTML file formats. Figure 3.31 shows T-values of each run and condition for a component. This utility could also be invoked using function “icatb_temp_regress.m”. 
+ 
+Figure 3.31: One sample t-test on beta weights
+3.12.4	Stats On Beta Weights
+
+This utility is provided to test the significance of the component time courses by doing statistics on the beta weights, which are obtained after doing temporal sorting on all data-sets. Design criteria like one sample t-test, two sample t-test, one way anova (groups), one way anova (regressors), two way anova (groups, regressors) and Multiple Regression are provided. The following are the steps involved:
+•	When you select ”Stats On Beta Weights” option in ”Utilities” drop down box (Figure 3.2), a figure window will open to select the regression parameters text file, which is obtained during temporal sorting of all data-sets.
+•	After selecting regression parameters text file, an option is provided to average beta weights across runs or sessions. Figure 3.29 shows the GUI for doing stats on beta weights.
+•	The parameters in the figure are explained below:
+o	”Select design criteria” - Options provided are ’one sample t-test’, ’two sample t-test’, ’one way anova (groups)’, ’one way anova (regressors)’, ’two way anova (groups, regressors)’ and ’Multiple Regression’.
+o	Groups Listbox - You can add groups using + button adjacent to groups listbox. Figure 3.30 will open to select subjects and sessions for that group. You can also use edit box below the listbox to select the subjects, if the subject numbers are stored in ascii file by entering load(’c:\sub1.asc’) or using any other valid MATLAB expression. Each group added will be an entry in groups listbox. You need to double click on the entry or press enter key to view or make any changes to the selected group. To remove the selected groups use - button adjacent to groups listbox.
+o	Regressors Listbox - You can select only one regressor for one sample t-test and two sample t-test whereas for Anova and Multiple Regression you can select multiple regressors.
+o	Contrasts Listbox - This option is provided to do Anova contrasts. To add a contrast use + button adjacent to contrasts listbox. Sum of contrast vector must equal to zero. The length of contrast vector to enter will change depending on the design criteria. The description is as follows: 
+	One way anova (Groups) - Length of contrast vector is equal to the number of selected groups. For example if there are 2 groups contrast vector must be of length 2.
+	One way anova (Regressors) - Length of contrast vector is equal to the number of selected regressors. For example if there are 4 regressors contrast vector must be of length 4.
+	Two way anova (Groups, Regressors) - Length of contrast vector is equal to the number of selected groups and regressors. For example if there are 2 groups and 4 regressors, contrast vector must be of length 6. First 2 entries correspond to groups and the next 4 entries correspond to regressors.
+Note: You need to use double click or press enter key on the selected contrast, if you decide to change the name of the contrast or value of the contrast vector.
+•	Calculate - Statistics are done after selecting the design criteria, groups, regressors and contrasts (Figure 3.29). All the results are printed to a file with suffix summary.txt. This file also contains mean and standard deviation for each condition of a group. An additional option is provided for one way anova (groups) to do operation on regressors and treat it as a single regressor. For example, if you have selected two regressors like targets and novels to test the significance of components. You can directly subtract targets and novels and do a one way anova (groups) by specifying [1 -1] for the equation of regressors.
+Note: 
+•	When you select Multiple regression tool, a figure window will open to select the regressor file or files like age, test scores, etc. After you selected the regressor files, R-square statistic is calculated for each component. We also report the slopes and partial correlations of the regressors. 
+•	Option is provided to do statistics on the beta weights using a batch file. Please see Section 3.14.3 for more information. 
+•	If you wish to use your favorite statistics package to do the statistics on the beta weights, icatb_parse_regression_mat function is provided that will write regression parameters in a excel file or load it in the MATLAB command window. Type help icatb_parse_regression_mat.m for more information.
+
+3.12.5	SPM Stats
+
+You can test the significance of components by doing a one sample t-test or two sample t-test on subject component images. We provide options to do one sample, two sample and paired t-tests using SPM (SPM5/SPM8/SPM12).
+•	One sample t-test - One sample t-test for each component will be automatically calculated if you set variable SPM_STATS_WRITE_TAL in icatb_defaults.m to 1 or 2. If you set variable SPM_STATS_WRITE_TAL value to 1 only one sample t-test will be calculated whereas a value of 2 will also write talairach tables for the t-map. 
+o	Note: An option is also provided in ”Utilities” (Figure 3.2) drop down box to calculate t-maps for the selected data-sets.
+•	Two sample t-test - When you click ”Utilities” (Figure 3.2) drop down box and have selected ”SPM Stats” as the option, a figure window will open to select the design criteria. When you select design as ”Two sample t-test”, two sample t-test for a component will be calculated between the selected groups by using an explicit mask. The explicit mask is calculated by applying a threshold (SPM_STATS_TTEST_THRESHOLD) on t-map obtained by doing a one sample t-test on data-sets.
+o	Note: When you set SPM_STATS_TTEST2_EXPLICIT_MASK variable in icatb_defaults.m file to 0, explicit mask is not used.
+
+3.12.6	Spatial-temporal Regression
+
+GLM or ICA spatial maps are used as design matrix and the original data of subjects as observations to reconstruct individual subject components using Multiple Regression. This utility can also be invoked from the MATLAB command line.
+
+compFiles={'E:\Multiple_sub_Multiple_sess\sens\Sensorimotor_agg__component_ica_018.img',...
+'E:\Multiple_sub_Multiple_sess\sens\Sensorimotor_agg__component_ica_019.img'};
+inputFiles={'F:\smr1\swSm_nifti.nii', 'F:\smr2\swSm_nifti.nii'};
+icatb_spatial_temp_regress(compFiles, inputFiles, 'outputDir', '.','format', '.nii', 'outputPrefix', 'STR');
+
+Where compFiles and inputFiles must be in a cell array. Each cell in inputFiles can contain a character array of 3D analyze images. The resulting subject components are saved in the specified format and the selected output directory. These components can be displayed in GIFT by using display tools like Component Explore, Orthogonal Viewer and Composite Viewer (Figure 3.2).
+
+3.12.7	Write Taliarach Table
+
+We use Talairach Daemon software for generating talairach tables. When you select ”Write Talairach Table” option in ”Utilities” (Figure 3.2) drop down box, a figure window will open to select the image. We apply a threshold from variable TALAIRACH_THRESHOLD and write talairach coordinates for positive and negative regions in separate excel files.
+3.12.8	Component Labeler
+
+Option is provided to label components given the templates of interest. We provide templates in icatb/icatb_templates/RSN.zip file and description about the templates in icatb/icatb_templates/RSN.txt. Each component is correlated with the given templates and best template is selected based on the maximum correlation value. Figures below shows the component labeler GUI and one of the labeled components. 
+ 
+Figure 3.32: Component Labeler GUI
+
+ 
+Figure 3.33: One of the labeled components. Also correlation value w.r.t template is displayed.
+
+3.12.9	Ascii To SPM.mat
+
+Temporal sorting is done using a SPM design matrix. You can create SPM design matrix from a ascii file containing regressor time courses using ”Utilities” (Figure 3.2) drop down box. Under ”Utilities” drop down box select Ascii_to_spm.mat. The time course matrix is of dimensions m by n where m is the sum of the number of scans over sessions and n is the number of total regressors. Type help icatb_formDesignMat at the MATLAB command prompt for an example. See icatb_templates folder for example regressor data files.
+
+3.12.10	Event Average
+
+Event related average means the average of the events in the ICA time course. Events are calculated based on the onsets of the selected reference function or model time course. GIFT also provides the user to calculate the event average without sorting the components temporally. Under ”Utilities” drop down box (Figure 3.2) select ”Event Average”. This will open a figure window to select the parameter file. After selecting the parameter file you can specify the subjects, sessions, component and reference function required for event average.
+Note:
+•	For large data-sets regressors can be entered through a sorting text file (Appendix 6.2). The first regressor specified in the text file will be used for event average.
+•	ICA time courses are not adjusted when calculating event average using ”Utilities” drop down box in . Please see Section 3.11.1 for calculating event average with the variance removal (”Adjust ICA”) tool.
+
+3.12.11	Calculate Stats
+
+Option is provided under ”Utilities” drop down box (Figure 3.2) to calculate the statistics for the required data-sets over sessions or subjects or subjects and sessions. The resulting set of images can be used in SPM to do multi-group comparisons (between subjects or sessions) like two sample t-test.
+Note: The images created using ”Calculate Stats” under ”Utilities” drop down box cannot be viewed using Display GUI and therefore, display tools like Component Explorer, Composite Viewer and Orthogonal Viewer in must be used (Figure 3.2).
+3.12.12	Spectral Group Compare
+
+Group comparison of time courses is done by comparing the power spectra between the groups at different frequency bins. The results of the power spectra comparison is saved in a MAT file having suffix *comparison_frequency_bins.mat. The variables stored in the file are as follows:
+•	mean_power_group1 - Mean power for group 1.
+•	mean_power_group2 - Mean power for group 2.
+•	tValues - T-values. This variable is used for plotting the bar graphs.
+•	pValues - p-values.
+•	fftPlots – Power spectra for all subjects of dimensions subjects by components by spectral length.
+Figure 3.34 shows the T-values of the components in groupings of four at different frequency bins. Bins are labeled using the variable DEFAULT_TR_SPECTRAL_GROUP_COMPARE.
+ 
+Figure 3.34: Spectral group comparison between groups
+3.12.13	Single Trial Amplitudes
+
+Single trial amplitudes are the beta weights which are obtained by doing a Multiple Regression of the design matrix and the ICA time course where the design matrix is obtained by doing a convolution of the onsets and the event averages. This utility must be used after doing temporal sorting of all data-sets in the GIFT and using only the regressors of interest. The best regressor onsets for each data set are used to compute single trial amplitudes and event averages. We determine the best regressor for each data-set based on the maximum beta weight value (not the absolute value). Figure 3.35 shows the orthogonal slices at the maximum voxel, event average and the single trial amplitudes for the selected components. We also store the single trial amplitude results in a file having suffix *single_trial_results.mat.
+
+ 
+
+Figure 3.35: Single Trial Amplitudes
+
+3.12.14	Z-shift
+
+Z-shift is used to center the image distribution to zero based on the peak of the distribution. Please select the file or files of interest. The function used for computing Z-shift is icatb_convert_to_z_shift. This tool is redundant as the back-reconstructed component images are already centered by default in GIFT (Please see CENTER_IMAGES variable in icatb_defaults.m).
+3.12.15	Percent Variance
+
+Percent variance utility can be used after running a group ICA analysis. Percent variance explained by the components in the data is calculated by doing a Multiple Regression of the BOLD signal and the component time courses at each voxel where the component time courses are treated as a model. After the calculation is done, the final result is printed to the MATLAB command window.
+
+3.13	TOOLBOXES
+
+3.13.1 ICASSO
+ICASSO toolbox (ICASSO Toolbox, 2003) is used in GIFT to determine the reliability of ICA algorithm.
+ICA algorithm is run several times to determine the algorithmic reliability or stability. Reliable
+estimates correspond to tight clusters and unreliable ones do not point to any cluster. Figure 3.36
+will open when you select “ICASSO” under ”Toolboxes” drop down box (Figure 3.2). The parameters
+in the Figure 3.36 are as follows:
+• ”Select Mode” - Options available are ’RandInit’, ’Bootstrap’ and ’both’. The explanation of
+each option is given below:
+o ’RandInit’ - Algorithm starts with different initial values.
+o ’Bootstrap’ - Bootstrap technique is used.
+o ’both’ - Uses both ’RandInit’ and ’Bootstrap’ options.
+• ”Select number of ICA runs” - Number of times ICA algorithm will be run.
+• “Enter min cluster size” - Enter minimum cluster size. It is preferred to use a value of 0.8
+times the number of ICA runs.
+• “Enter min cluster size” - Enter maximum cluster size. It is preferred to use a value equal to
+the number of ICA runs.
+We ran ICA 10 times on Infomax algorithm and extracted 16 components from the data. Figure 3.37
+shows the results of Infomax algorithm. ICASSO results are written to a MAT file with suffix
+_icasso_results.mat. This MAT file contains the following variables:
+• iq - Stability index.
+• sR - Variable containing information about similarity measure, clustering and projection.
+• A - Mixing matrix.
+• W - Un-mixing matrix.
+• S - Source signal.
+Group ICA/IVA Of fMRI Toolbox 58
+Since ICASSO uses clustering of components and there is no constraint in ICASSO on the number of
+components within each cluster. A cluster containing more components than runs might combine
+components from different functional areas. Also the mixing coefficients of centrotype might come from
+different runs which might not be desirable as well. To avoid this stable run estimates are used. These
+estimates are calculated using stability index, minimum and maximum cluster size. After the ICASSO step is
+completed, subsequent group ICA analysis steps like Back Reconstruction, Scaling Components and Group
+Stats are run.
+Figure 3.36: ICASSO GUI
+Group ICA/IVA Of fMRI Toolbox 59
+Figure 3.37: ICASSO Results
+3.13.2 Mancovan
+Mancovan toolbox is based on the paper (E. Allen, E. Erhardt, E. Damaraju, W. Gruner, J. Segall, R.
+Silva, M. Havlicek, S. Rachakonda, J. Fries, R.Kalyanam, A. Michael, J. Turner, T. Eichele, S.
+Adelsheim, A. Bryan, J. R. Bustillo, V. P. Clark, S. Feldstein,F. M. Filbey, C. Ford, et al, 2011). This
+toolbox works on MATLAB versions greater than R2008a. Features used are subject component
+spatial maps, timecourses spectra and FNC correlations. Multivariate tests are done on the features
+to determine the significant covariates which are later used in the univariate tests on each feature.
+To invoke the toolbox, select “Mancovan” under “Toolboxes” menu (Figure 3.2). You could also
+invoke toolbox using mancovan_toolbox at the command prompt. Mancovan toolbox (Figure 3.38)
+is divided into four parts like create design matrix, setup features, run mancova and display. Each
+step is explained below:
+Group ICA/IVA Of fMRI Toolbox 60
+Figure 3.38: Mancovan Toolbox
+Figure 3.39: Setup Mancova Design
+Group ICA/IVA Of fMRI Toolbox 61
+Figure 3.40: Add Covariates
+Create design matrix
+When you click on Create Design Matrix button, a figure window will open to select the ICA
+parameter file. All the output files will have prefix prefix_mancovan where prefix is from ICA
+parameter file. Figure 3.39 shows the initial mancovan setup screen. Options for “Select design
+criteria” are “Mancova”, “One sample t-test”, “Two sample t-test” and “Paired t-test”.
+• Mancova - Add covariates of interest using + button next to the listbox (Figure 3.39). You
+could type covariate values by hand or use right click on the edit box (Figure 3.40) and this
+will open a figure window to load the ascii file for continuous covariates. For categorical
+covariates, specify labels to distinguish the levels. Each covariate vector must have length
+equal to no. of subjects in the original ICA analysis. Option is also provided to apply
+transformation function to the continuous covariates. Use create button to create the
+design matrix. Design information is stored in mancovan parameter file *mancovan.mat. At
+the end, option is provided to select subjects to model time. Currently, at most paired
+samples are handled. Modeling time covariate involves computing mancova for each
+timepoint and mancova on difference between the timepoints.
+• The following options does univariate tests on features automatically bypassing the
+multivariate step:
+o One sample t-test – Components are averaged across sessions. Select subjects for
+doing one sample t-test.
+Group ICA/IVA Of fMRI Toolbox o Two sample t-test - Components are averaged across sessions. Select subjects for
+group 1 and group for doing two sample t-test between groups.
+o Paired t-test - Option is provided to select data-sets for condition 1 and condition 2.
+62
+Setup Features
+When you click on Setup Features button (Figure 3.38), a figure window will open to select the
+mancovan parameter file. The following are the steps involved:
+• Features - Select feature or features of interest (Figure 3.41).
+• Add ICA components - Enter component networks using + button.
+• p-value significance - Enter p-value significance threshold which will be used in multivariate and
+univariate tests.
+• Enter TR in seconds - Enter TR of the original data in seconds. This information will be used in
+computing spectra and filtering of timecourses.
+• Enter no. of principal components - Enter no. of principal components for each feature in a
+vector. The entered components should not exceed the minimum feature dimensions.
+Maximum number of principal components you could select for each feature is dependent on
+the actual degrees of freedom in the data. Approximate degrees of freedom for each feature is
+as shown below:
+o Spatial maps – Minimum of voxels and subjects.
+o Spectra – Minimum of spectral length and subjects.
+o FNC correlations – Minimum of number of ICA component pairs and subjects.
+• Mancovan defaults - Mancovan defaults (Figure 3.42) will open when you use ”Mancovan
+defaults” menu. The defaults for each feature are as follows:
+o Spatial Maps - You could use the user specified mask or default mask. Default mask
+includes the voxels based on the distribution of voxelwise t-statistics. Only the voxels
+with strong and consistent activation across subjects are included.
+o Timecourses Spectra - The following are the options:
+▪ TC detrend number - Options are 0, 1, 2, and 3. Timecourses are detrended
+based on the detrend level.
+▪ Tapers from dpss - Multi-taper approach is used as implemented in Chronux
+(Chronux, 2011), with the timebandwidth product set to 3 and the number of
+tapers set to 5.
+▪ Sampling frequency - Default sampling frequency is set to 1/TR.
+▪ Frequency band - Default frequency band is set to [0, 1/(2*TR)].
+▪ Use Fractional amplitude - If the value is set to ’yes’, each subject’s spectra is
+normalized in the spectra dimension.
+▪ Log transform spectra - Option is provided to do log transformation on the
+spectra.
+o FNC Correlations - Subject specific timecourses will be detrended and despiked using
+3dDespike (AFNI, 1995), then filtered using a fifth-order Butterworth low-pass filter with
+a high frequency cutoff of 0.15 Hz. You could turn off the default options, if you don’t
+Group ICA/IVA Of fMRI Toolbox 63
+want to do pre-processing on the timecourses. There is an option to remove the
+variance associated with the covariates when you select “Regress Covariates” option.
+You could specify the motion parameters (rp*txt) from SPM realign or other motion
+correction algorithms. Enter file names of first subject sessions followed by second
+subject sessions and so on.
+When you click Run button, computation is done on the features and the results are saved in each
+feature stats directory. The file names stored are as follows:
+• Spatial Maps - T-maps are saved as sm_stats\mancovan*tmap*img and the spatial map
+parameters like mask and offset information is stored in sm_stats\mancovan*results*sm*mat.
+• Timecourses spectra - Spectra information is stored in
+spectra_stats\mancovan*results*spectra*mat.
+• FNC correlations - FNC correlations are stored in fnc_stats\*mancovan_results_fnc.mat.
+Figure 3.41: Setup Features
+Group ICA/IVA Of fMRI Toolbox 64
+Figure 3.42: Mancova Setup Defaults
+Run Mancovan
+Select the mancovan parameter file which was created after the end of setup features step. A figure
+window will open to select nuisance covariates to be removed from the features. For example, you could
+remove site related variance from the features before computing mancova. By default, multivariate tests
+are computed followed by univariate tests on the covariates which are significant in the multivariate step
+(Figure 3.43). If you selected option “yes” for question “Do you want to skip multivariate tests?” (Figure
+3.43), multivariate tests part is skipped and univariate tests are done only on the selected covariates. All
+covariates are shown in the listbox on the left hand side. In the middle listbox, you could add covariates of
+interest and for each selected covariate you could optionally remove variance associated with the other
+covariates (right listbox). After the selection is done, mancova is done on each feature. Multivariate and
+univariate test results (‘MULT’ and ‘UNI’) are saved in the *stats\*mancovan*results*mat files.
+Group ICA/IVA Of fMRI Toolbox 65
+3.43: Run mancovan GUI
+Display Mancovan
+When you click Display button (Figure 3.38), Figure 3.44 will open.
+• Features - Features will be displayed when you select features and click on display button.
+Figure 3.45 and Figure 3.46 show orthogonal views of T-maps, power spectra, and FNC
+correlations. T-maps are thresholded using the threshold specified under “threshold” edit box.
+You can interactively browse using mouse within each slice. Low frequency and high frequency
+limits are used to compute fALFF values.
+• Multivariate results - Significant results of covariates will be plotted in a matrix of dimensions
+covariates by components (Figure 3.47).
+Group ICA/IVA Of fMRI Toolbox • Univariate results - Univariate results of age covariate are shown for each feature in Figures
+Figure 3.48-Figure 3.51 . Un-corrected p < 0.05 threshold is used. Description of each plot is
+shown below:
+o Spatial maps – In the top row of the plot (Figure 3.48), composite maps of significant
+effects over all components are displayed as −sign(t)log10(p)1. Effects are considered
+significant if test statistics exceeded the p < 0.05 threshold with a cluster extent of at
+least 27 contiguous voxels. Bottom row of the plot shows average β values over
+significant clusters with effects of the same directionality and the color of the bar is
+proportional to the fraction of component voxels contributing to each effect.
+o Timecourses spectra - In the top row of the plot (Figure 3.51), covariates significance
+is shown as a function of frequency for each component displayed as −sign(t)log10(p).
+Bottom row of the plot shows β-values averaged over frequency bands with effects of
+the same directionality where test statistics exceeded the p < 0.05 threshold. The
+color of the bar is proportional to the fraction of contributing frequency bins. The
+absence of a bar indicates that univariate tests were not performed or test statistics
+were not significant.
+o FNC Correlations - Significance and direction of each pairwise correlation is displayed
+as the −sign(t)log10(p). You have the option to display mean FNC correlations for each
+level in categorical covariate when you use right click on each covariate axes provided
+the covariate is significant. Figure 3.49 shows the significant univariate results. Also,
+connectogram of the FNC univariate results is shown in Figure 3.50. By default, mean
+components of all data-sets is used to plot the thumbnails of the spatial maps.
+Note: Option is now provided to export mancova results to HTML or PDF file when you click on
+menu “Results Summary” (Figure 3.44).
+66
+1
+-Sign(t)log10(p) is defined as follows: -log(p) transforms the p-values so that larger values are associated with higher
+significance of a given contrast, allowing smaller p-values on the colourbar. We multiply -log10(p) by the sign of the
+corresponding contrast's t-statistic in order to indicate the directionality of the test result. For example, suppose we are
+performing a two sample ttest with Group1 (N1=50) vs Group2 (N2=50), t-statistic=5, DF=98, and p-value=0.0001. -
+Sign(t)log10(p) will be -3.999 indicating that Group1's variable values of interest is significantly less than Group2's.
+Group ICA/IVA Of fMRI Toolbox 67
+Figure 3.44: Mancovan display GUI
+Group ICA/IVA Of fMRI Toolbox 68
+Figure 3.45: T-map and Spectra
+Group ICA/IVA Of fMRI Toolbox 69
+Figure 3.46: FNC correlations
+Group ICA/IVA Of fMRI Toolbox 70
+Figure 3.47: Multivariate Results
+Figure 3.48: Spatial maps univariate results
+Group ICA/IVA Of fMRI Toolbox 71
+3.49: FNC univariate results
+Group ICA/IVA Of fMRI Toolbox 72
+3.50: Connectogram of FNC univariate results
+Group ICA/IVA Of fMRI Toolbox 73
+Figure 3.51: Spectra univariate results
+Group ICA/IVA Of fMRI Toolbox 74
+Figure 3.52: Temporal dFNC Toolbox
+Figure 3.53: Temporal dFNC Setup Analysis
+Figure 3.54: Temporal dFNC Defaults
+Group ICA/IVA Of fMRI Toolbox 75
+3.13.3 Temporal dFNC
+Temporal dynamic FNC toolbox (dFNC) is used to study function network connectivity dynamics
+using the component timecourses. dFNC toolbox computes windowed correlation matrices from
+component time courses and offers approaches to estimate stable connectivity states (E. Allen, E.
+Damaraju, S. M. Plis, E. Erhardt, T. Eichele, and V. D.Calhoun, 2012). This toolbox works on MATLAB
+versions greater than R2008a. dFNC toolbox could be invoked by using ”Temporal dFNC” option
+under “Toolboxes” drop down box under GIFT main figure window (Figure 3.2) or by using
+command dfnc_toolbox at the command prompt. dFNC toolbox (Figure 3.53) is divided into four
+parts like Setup/Run dFNC, Post-processing, Display, and Stats. Each step is explained below:
+Setup/Run dFNC
+dFNC works on the group ICA output from the GIFT toolbox. We used 50 healthy subjects (subset of
+original 603 subjects) and 28 resting state components to do the demo (E. Allen, E. Erhardt, E.
+Damaraju, W. Gruner, J. Segall, R. Silva, M. Havlicek, S. Rachakonda, J. Fries, R.Kalyanam, A.
+Michael, J. Turner, T. Eichele, S. Adelsheim, A. Bryan, J. R. Bustillo, V. P. Clark, S. Feldstein,F. M.
+Filbey, C. Ford, et al, 2011). When you click Setup/Run dFNC (Figure 3.52), a figure window will open
+to select the ICA parameter file followed by output directory selection window. Figure 3.53 shows
+the setup GUI. Each option is explained below:
+• Add components - Enter component networks using + button. You could group components by
+network names. The same network names are used in plotting dFNC cluster plots. If you made
+a bad selection, you could remove the network names using - button.
+• Enter TR in seconds - This is the TR of your experiment.
+When you click on ”dFNC-defaults” menu, options window (Figure 3.54) will open to change or view the
+defaults. Each option is explained below:
+• Preprocessing - Subject specific timecourses will be detrended and despiked using 3dDespike
+(AFNI, 1995), then filtered using a fifth-order Butterworth low-pass filter with a high frequency
+cutoff of 0.15 Hz. You could turn off the defaults if you do not want to do pre-processing on
+timecourses. Option is provided to remove the variance associated with the covariates from
+the timecourses. For example, you could regress out the variance associated with the motion
+parameters.
+• Dynamic FNC - dFNC options are below:
+– Regularisation Method - Options are ’none’ and ’L1’. If you select ’L1’, sparse inverse
+covariance matrix is computed using L1 penalty (GLASSO, 2007).
+Group ICA/IVA Of fMRI Toolbox – Window size (scans) - Enter the window size in scans or leave it at 30.
+– Alpha value - Reciprocal of the standard deviation. As the parameter increases, width of the
+window will decrease.
+– No. of repetitions (L1 regularisation) - No. of times the timecourses are trained to get a
+better estimates of Lambda which will be used in L1 regularisation.
+76
+After completing the parameters selection, use Run (Figure 3.53) to run the dynamic FNC. Windowed
+correlation matrices are saved for each subject in variable FNCdyn in file prefix_sub_*_results.mat.
+dFNC parameters are saved in variable dfncInfo in file prefix_dfnc.mat where prefix is the same prefix
+you gave during the ICA analysis.
+Group ICA/IVA Of fMRI Toolbox 77
+Figure 3.55: Postprocessing
+Post-processing
+Figure 3.55 will open when you click on Post-processing button (Figure 3.55). Before proceeding
+with the post-processing part, an option is provided to remove the variance associated with the
+covariates from the subject windowed FNC correlations. Covariates should have dimensions
+number of subjects by number of covariates. Post-processing is divided into two panels like
+standard dFNC and meta state dFNC. Options in each panel are explained as follows:
+Standard dFNC: Prior to K-means clustering on all subject time windows and connectivity pairs,
+time windows were sub-sampled for each subject and only those windows with local maxima in
+functional connectivity variance are chosen (E. Allen, E. Damaraju, S. M. Plis, E. Erhardt, T. Eichele,
+Group ICA/IVA Of fMRI Toolbox and V. D.Calhoun, 2012). K-means is computed on the subject exemplars. “Cluster options” menu
+contains options to run k-means multiple times, change distance metric, set maximum number of
+iterations and number of reference data-sets for using gap statistic. Option is provided to estimate
+the number of clusters using Gap statistic and Silhouette algorithms. To speed up the process,
+estimate clusters step is done only on the subject exemplars. If you skip this part, enter the number
+of k-means clusters in the edit box. Resulting centroids are used in the initialization of k-means on
+the windowed FNC correlations across all subjects.
+78
+Meta states dFNC: Meta state dynamics method (Robyn L. Miller, 2016) relies on reducing the
+number of windowed FNC correlations to a few components/clusters using methods like k-means,
+temporal ICA, spatial ICA and PCA (User specified). Dynamic FNC correlations are basically
+factorized into continuous loading coefficients or timecourses and connectivity patterns. Resulting
+continuous loading coefficients are discretized using quartile discretization and are of dimensions
+windows by number of clusters by subjects. The following metrics are performed on the discretized
+loading coefficients:
+• Number of states: Number of unique windows for each subject.
+• Change of states: Number of times each subject changes from one meta state to other.
+• State span: Maximum L1 distance between states for each subject.
+• Total distance: Sum of L1 distances between successive meta-states for each subject.
+At the end of the post-processing step, results are saved in file _post_process.mat. Meta state
+analysis information is saved in field “meta_states_info”.
+Note: Please note that k-means in meta state analysis uses random initialization and also you could
+select different number of clusters for each dFNC panel.
+Display
+Display GUI includes options to display FNC spectra, cluster centroids and meta states. When you
+click on Display button (Figure 3.52), display window (Figure 3.56) will open. There are two options
+like ”FNC Oscillations and ”Cluster stats”.
+• FNC Oscillations - Average standard deviation of spectra and average spectral central of
+mass are computed. Figure 3.57 shows the average standard deviation of FNC spectra across
+subjects.
+• Cluster stats - K-means is computed on the windowed correlations and 6 clusters are
+selected. Figure 3.58 shows one of the cluster centroids. Title shows percentage of number
+Group ICA/IVA Of fMRI Toolbox of occurrences of the cluster over the total number of occurrences. Figure 3.59 shows the
+frequency of each cluster, mean dwell time in windows for each cluster and state transition
+matrix. State vector for each subject is displayed is shown in Figure 3.60.
+• Meta state analysis: Connectivity patterns of the selected method in the post-process GUI
+will be shown similar to Figure 3.58.
+79
+Note: HTML report is created in html directory when you click on ”HTML” menu in display GUI shown
+below.
+Figure 3.56: Display dFNC Results
+Group ICA/IVA Of fMRI Toolbox 80
+Figure 3.57: Average standard deviation of FNC Spectra across subjects
+Figure 3.58: Cluster centroid
+Group ICA/IVA Of fMRI Toolbox 81
+Figure 3.59: State Vector Stats
+Figure 3.60: State vector for each subject
+Stats
+Group ICA/IVA Of fMRI Toolbox 82
+Option is now provided to compute statistics on median of dFNC correlations when you click on Stats
+button (Figure 3.52). The following are the parameters in Figure 3.61:
+“Select design criteria” – Options are “one sample t-test”, “two sample t-test” and “paired t-test”. When
+you select the design criteria, you have the option to specify subjects used in the calculation.
+“Enter threshold in windows” - For each subject, median of dFNC correlations across windows is
+computed. Only those subjects are included in the stats which have at least the threshold in number of
+windows specified. When you click on “Calculate” button, t-test results are written to file with suffix
+ttest_results.mat. Median of dFNC correlations and state vector stats information is written to file with
+suffix cluster_stats.mat. To view the results in a web browser, click on “HTML results” menu (Figure 3.61).
+Note: T-tests are done on meta-state metrics and also summarized in the HTML report. Option to use
+select threshold criteria (FDR or un-corrected) and threshold are available in “Stats-Defaults” menu.
+Figure 3.61: dFNC Stats GUI
+Group ICA/IVA Of fMRI Toolbox 83
+Figure 3.62: Spatial dFNC Toolbox
+Group ICA/IVA Of fMRI Toolbox 84
+Figure 3.63: Setup spatial dFNC
+3.13.4 Spatial dFNC
+We now provide an option to do dynamic functional connectivity using the component maps. Spatial dFNC
+toolbox is based on paper (S. Ma, V. Calhoun, R. Phlypo and T. Adali, 2014) . We provide a brief description
+of the method below:
+• Method: Sliding windows are used to divide total time points for each subject into smaller data
+sets. IVA-GL algorithm is applied on all these smaller data sets for all subjects. Back-reconstructed
+component maps are obtained for each subject at each time window.
+• Post-processing:
+o For each subject at each window, mutual information (spatial connectivity) is computed
+between all possible pairs of spatial maps.
+o Standard deviation of functional connectivity across windows is calculated for each subject.
+Mann-Whitney U-test is used to examine if there is significant group difference.
+o For each component, connectivity values with other components are used to perform
+Markov modeling. Connectivity values are used as features to perform K-means clustering
+and each cluster represents one state in Markov chain. State transition is computed for each
+subject at all windows.
+To invoke spatial dFNC toolbox (sDFNC), click on “Spatial dFNC” under “Toolboxes” drop down box (Figure
+3.2). Toolbox (Figure 3.62) is divided into Setup/Run sDFNC, Post-processing and Write HTML Report. Each
+option is discussed below:
+Setup/Run sdFNC
+When you click on Setup/Run sdFNC, a figure window will open to select the ICA parameter file
+(*ica*param*mat). After you selected the ICA parameter file, Figure 3.63 will open to configure analysis
+for doing spatial dFNC. The following are the options:
+• “Enter output prefix” - All the output files will be prepended with the string selected.
+• “Add Groups” - Use + button to select groups. Enter group name and select the subjects for each
+group.
+• “Enter window size (scans)” - Enter window size in scans. There will be 50% overlap between the
+sequential windows. Please note that IVA-GL algorithm might run slower if the window size is
+decreased and large subjects are analyzed.
+• “Enter number of IVA components to extract from the data” - Enter number of independent
+components to be extracted from the data using the IVA-GL algorithm.
+• “Enter number of times IVA is run” - Stability analysis using MST (3.9.1) is done if more than one
+IVA run is selected.
+Group ICA/IVA Of fMRI Toolbox 85
+After you click on Run button (Figure 3.63), IVA-GL analysis is performed on all windows and data-sets. File
+with suffix _sdfnc.mat is written to the analysis output directory. Back-reconstructed IVA components are
+written for each data-set in *sub*results*mat. Also, voxel-wise univariate component t-maps across all
+data-sets and windows is written in *sdfnc*tmap*nii file.
+Figure 3.64: Spatial dFNC Post-processing GUI
+Post-processing
+When you click on post-processing button (Figure 3.62) and select the spatial dFNC information file
+(*sdfnc.mat), Figure 3.64 will open to do post-processing as discussed in setup analysis. You need to select
+components of interest using the Select button. Option is provided to enter Markov modeling parameters
+and threshold for doing t-tests. After you click on Ok button, post-processing results are saved in file with
+suffix *sdfnc_post_process.mat. Variables stored in post-processing results file are as follows:
+• KL – Kullback-Liebler (KL) divergence is computed between sequential windows for each group in a
+cell array. Each cell is of dimensions number of subjects in current group by number of windows - 1.
+Group ICA/IVA Of fMRI Toolbox 86
+• MI – Mutual information is computed for each component pair for all subjects, sessions and
+windows. Dimensions of variable are components by components by subjects by sessions by
+windows.
+• MIStdVals – Standard deviation across windows is computed for each subject in each group. If
+there are sessions, connectivity values are averaged across sessions before computing standard
+deviation. Dimensions of each cell are components by components by subjects.
+• clusterInfo - K-means clustering is computed for each component connectivity values with other
+components.
+• median_test_results – Mann-Whitney U-test is conducted between groups on standard deviation
+values as computed in MIStdVals.
+• ttest_results – Two sample t-test is computed between groups at each window.
+Write HTML Report
+All the spatial dFNC results discussed above are summarized in HTML page and shown in web browser.
+Figure 3.65 shows one of the component t-map across all data-sets and windows. T-test results at each
+window are shown in Figure 3.66. KL divergence results are summarized in Figure 3.67.
+Figure 3.65: T-map across all data-sets and windows
+Group ICA/IVA Of fMRI Toolbox 87
+Figure 3.66: Two sample t-test between groups at each window
+Figure 3.67: KL divergence between sequential windows for each group
+Group ICA/IVA Of fMRI Toolbox 3.13.5 Noise cloud
+88
+Noise cloud uses both spatial and temporal features to identify noise/artifact components from the
+specified components. This toolbox is based on https://github.com/vsoch/noisecloud. SPM toolbox must
+be installed on path in order to proceed with the noise cloud. To invoke the toolbox, use noisecloud_gui or
+select noise cloud from the toolboxes drop down box in the GIFT (Figure 3.2).
+Figure 3.68: Noise Cloud
+Noise cloud toolbox is divided into two panels like training and testing. Each option is explained below:
+Training set: Select known subject component spatial maps and timecourses in the training data
+parameters. You could select multiple subject component nifti files (*sub*comp*nii). Number of total
+components (subjects x components) must match when selecting training timecourses (*sub*time*nii).
+You could optionally remove the variance associated with the motion parameters from the timecourses in
+Group ICA/IVA Of fMRI Toolbox 89
+“Regress Covariates” option. Enter experimental TR in seconds. You need to select labels associated with
+the training set. Labels must be specified in a text file containing zeros and ones where ones correspond to
+noise and zeros correspond to component networks. For example, if you selected 10 subjects each
+containing 50 components, labels file must contain a vector of length 1 by 500.
+Testing set: Enter the testing data (component maps and timecourses) which needs to be classified. At the
+end of the analysis, confusion matrix is shown in the graphical window. Also, results are saved in file
+“noise_cloud_results.mat”. Variables description is as follows:
+• class_labels - Contains flags associated with the testing components (Noise or network).
+• result_nc_classifier - Classifier built using the training data
+• fit_mdl - Model fit
+• training_opts - Training options
+• testing_opts - Testing options
+Alternatively, you could invoke noise cloud from the command line using the function noisecloud_run.
+Please see help noisecloud_run or “noisecloud_demo.m” for more details.
+3.14 BATCH SCRIPT
+3.14.1 Analysis
+Batch script is an alternative way to run the group ICA. You could run group ICA in batch in two ways. We
+discuss below option to run batch script using preference file. Alternative option to run batch script using
+GICA command line is discussed in Section 3.15.
+Preference files like Input_spatial_ica.m, Input_data_subjects_1.m and Input_data_subjects_2.m are
+provided as examples. Input_spatial_ica.m contains preferred settings for performing group ICA. Function
+for running the batch file is icatb_batch_file_run. The syntax for the function is as given below:
+Enter icatb_batch_file_run(inputFile) at the MATLAB command prompt where inputFile is the full file path
+for the input data of the subjects. Batch script and preference files are located in folder icatb_batch_files.
+Parameters in the preference file are as follows:
+• perfType - Group PCA performance settings. The best match for each option is dependent on the
+variable MAX_AVAILABLE_RAM in defaults file. Options are 1, 2 and 3.
+o 1 - Maximize performance.
+o 2 - Use less memory.
+o 3 - User specified settings will be selected based on the PCA options.
+• which_analysis - Options are 1, 2 and 3.
+Group ICA/IVA Of fMRI Toolbox 90
+o 1 - Group ICA is run only once. If you have set NUM_RUNS_GICA to more than 1, ICA is run
+multiple times and averaged across ICA runs. Better options to do stability analysis are
+ICASSO or MST.
+o 2 - Group ICA is run using ICASSSO. The following are the options available:
+▪ icasso_opts.sel_mode - Selection mode. Options are ‘randinit’, ‘bootstrap’ and
+‘both’.
+▪ icasso_opts.num_ica_runs - Number of times you want ICA to be run.
+o 3 – Minimum spanning tree approach is used to determine the stable run estimates. You
+could set number of ICA runs using mst_opts.num_ica_runs.
+• dataSelectionMethod - There are four ways to select the data and the SPM design matrix (required
+for temporal sorting). Options are 1, 2, 3 and 4. Each option is explained below:
+o 1 - Data will be selected automatically if you specify the root folder for subjects and
+sessions, file pattern, a flag and file numbers to include. Options for flag are
+data_in_subject_folder and data_in_subject_subfolder.
+▪ data_in_subject_subfolder - Data is selected from the subject sub-folders. Number
+of sessions is equal to the number of sub-folders containing the specified file
+pattern.
+▪ data_in_subject_folder - Data is selected from the subject folders. The number of
+sessions is 1 and the number of subjects is equal to the number of subject folders
+containing the specified file pattern.
+spmDesignFilter - Specify design matrix filter pattern here if you have selected
+‘diff_sub_diff_sess’ option for variable keyword_designMatrix. It looks for the design
+matrix in the respective subject folder or session folders.
+o 2 - This option can be used when all the data is not in one directory. You need to specify the
+data directory for each subject and session followed by file pattern. The required variables
+are selectedSubjects and numOfSess. selectedSubjects contains the names (arbitrary) of
+subjects (s1 refers to subject1, s2 refers to subject 2, etc) and numOfSess contains the
+number of sessions. Subject 1 session 1 data information must be entered in variable s1_s1
+and subject 2 session 2 information must be entered in variable s1_s2. Design matrix
+information must be entered in _designMat variable.
+o 3 - This option uses regular expressions to get the data set directories. The required
+variables are as follows:
+▪ input_directory_name - Full path of the directory where the subjects and sessions
+are located.
+▪ subject_dir_regexp - Regular expression used for matching subject directories.
+This variable accepts nested paths. For example, to match single slice data in
+Group ICA/IVA Of fMRI Toolbox 91
+the example subjects directory, you can use Sub\w+; single\w+ regular
+expression where semi-colon is used as a delimiter. If there are no subject
+directories inside the input directory, leave it as empty.
+▪ session_dir_regexp - Regular expression used for getting the session directories
+inside the subject directories. Unlike subject_dir_regexp variable this cannot
+contain nested paths. If there are no session directories, leave this as empty.
+Note: More information on regular expressions is given in the Appendix 6.5. For a
+detailed information about regular expressions, please refer to the MATLAB help.
+▪ data_file_pattern - File pattern used for getting data. Use wild card not regular
+expressions.
+▪ file_numbers_to_include - This option will let you work on a subset of files. Enter
+the file numbers to include. Leave it as empty if you want to include all the files.
+▪ spm_stats_dir - SPM stats directory name relative to subject or session directories.
+GIFT will automatically search in the appropriate directories to get SPM.mat file for
+the subject. Please note that this variable will be read only when you use
+‘diff_sub_diff_sess’ value for the variable keyword_designMatrix.
+o 4 - This option is useful when you want to specify the file names directly. Each variable is
+explained below:
+▪ input_data_file_patterns - File patterns in a cell of dimensions equal to number of
+subjects and sessions. Each new subject must be entered in a new row.
+▪ input_design_matrices - This variable will be read only when you are using a
+different design between subjects and sessions.
+▪ dummy_scans - Enter number of dummy scans to exclude from the analysis.
+• keyword_designMatrix - Design matrix is used for sorting the components temporally during
+display and will not be used during the analysis stage except for semi-blind ICA. There are four
+options like ‘no’
+,
+‘same_sub_same_sess’
+,
+‘same_sub_diff_sess’ and ‘diff_sub_diff_sess’
+.
+o ‘no’
+- SPM design matrix is not specified for the analysis.
+o ‘same_sub_same_sess’
+- All the subjects and sessions will share the same regressors.
+Specify location of the SPM design matrix in variable OnedesignMat.
+o ‘same_sub_diff_sess’
+- Different regressors can be specified over sessions but same over
+subjects. Specify location of the SPM design matrix in variable OnedesignMat.
+o ‘diff_sub_diff_sess’
+- Different regressors can be specified over subjects and sessions.
+• outputDir - Output directory of the analysis.
+• prefix - All the output files will be pre-pended with this prefix.
+• maskFile - Specify the location of the mask file or leave it as empty (Default mask).
+• preproc_type - Specify type of data pre-processing.
+Group ICA/IVA Of fMRI Toolbox 92
+o 1 -
+‘Remove mean per time point’
+o 2 -
+‘Remove mean per voxel’
+o 3 -
+‘Intensity normalization’
+o 4 -
+‘Variance normalization’
+• group_pca_type - Select the type of group PCA.
+o ’subject specific’ - Subject specific
+o ’grand mean’ - Grand mean
+• pcaType - Specify PCA type.
+o 1 -
+‘Standard’
+o 2 -
+‘Expectation Maximization’
+o 3 -
+‘SVD’
+o 4 -
+‘MPOWIT’
+o 5 -
+‘STP’
+• pca_opts - Optional parameters for PCA.
+o ‘Standard’:
+▪ pca_opts.stack_data - Options are as follows:
+- ’Yes’ - Data sets are stacked to compute covariance matrix. This option
+assumes that there is enough RAM to stack the data sets and for computing
+the covariance matrix. Full storage of covariance matrix is used.
+- ’No’ - A pair of data sets are loaded at a time to compute covariance
+matrix. This option uses less memory usage but slower than the other
+option. You also have the option to store only the lower triangular
+portion of the covariance matrix (packed storage) when using this
+option.
+▪ pca_opts.storage - Options are ’Full’ and ’Packed’. Packed storage scheme uses only
+lower triangular portion of symmetric matrix to compute eigen values.
+▪ pca_opts.precision - Options are ’Double’ and ’Single’. Single precision is accurate up
+to 7 digits after decimal place and uses 50% less memory usage when compared to
+double precision.
+▪ pca_opts.eig_solver - Options are ’Selective’ and ’All’. These options will be used
+only when you use packed storage scheme. Use option ’All’ only when there are
+convergence issues with the option ’Selective’.
+• ‘Expectation Maximization’:
+o pca_opts.stack_data - Options are as follows:
+▪ ’Yes’ - This option assumes that there is enough RAM to stack the data sets.
+▪ ’No’ - A data-set is loaded at a time to compute the transformation matrix.
+o pca_opts.precision - Options are ’Double’ and ’Single’.
+Group ICA/IVA Of fMRI Toolbox o pca_opts.tolerance - Enter stopping tolerance. Default is 1e-4.
+o pca_opts.max_iter - Enter maximum number of iterations to use.
+• ‘SVD’:
+o pca_opts.precision - Options are ’Double’ and ’Single’.
+o pca_opts.solver - Options are ’Selective’ and ’All’.
+• ‘MPOWIT’:
+o pca_opts.stack_data - Options are as follows:
+▪ ’Yes’ - This option assumes that there is enough RAM to stack the data sets.
+▪ ’No’ - A data-set is loaded at a time to solve the eigen value problem.
+o pca_opts.precision - Options are ’Double’ and ’Single’.
+o pca_opts.tolerance - Enter stopping tolerance. Default is 1e-6.
+o pca_opts.max_iter - Enter maximum number of iterations to use.
+o pca_opts.block_multiplier - Enter block multiplier. Default is set to 10.
+93
+• ‘STP’:
+o pca_opts.precision - Options are ’Double’ and ’Single’.
+o pca_opts.num_comp - Enter number of intermediate components to retain. Default is set to
+500.
+o pca_opts.numGroups - Number of subjects in each group. Default is set to 10.
+• backReconType - Options are 1, 2, 3 and 4.
+o 1 - Regular
+o 2 - Spatial-temporal regression
+o 3 - GICA3
+o 4 - GICA
+• numReductionSteps - The number of reduction steps used and is dependent on the number of
+data-sets used. A maximum of two reduction steps is used.
+• doEstimation - 1 means dimensionality estimation is done and PC step numbers are set to this
+value. You could select max, mean or median for a particular PC step in variable estimation_opts.
+• numOfPC1 - Number of PC for reduction step 1.
+• numOfPC2 - Number of PC for reduction step 2.
+• scaleType - Options are 0, 1, 2, 3 and 4.
+o 0 - No scaling
+o 1 - Scale components to percent signal change
+o 2 - Z-scores
+o 3 - Scaling in timecourses
+o 4 - Scaling in maps and timecourses
+• algoType - Currently, there are 16 ICA/IVA algorithms available in the GIFT toolbox. The algorithms
+are as follows:
+▪ 1 -
+‘Infomax’
+Group ICA/IVA Of fMRI Toolbox 94
+▪ 2 -
+‘FastICA’
+▪ 3 -
+‘ERICA’
+▪ 4 -
+‘SIMBEC’
+▪ 5 -
+‘EVD’
+▪ 6 -
+‘JADE OPAC’
+▪ 7 -
+‘AMUSE’
+▪ 8 -
+‘SDD ICA’
+▪ 9 -
+▪ 10 -
+▪ 11 -
+‘Semi-blind ICA’
+‘Constrained ICA (Spatial)’
+‘Radical ICA’
+▪ 12 -
+‘Combi’
+▪ 13 -
+‘ICA-EBM’
+▪ 14 - ‘ERBM’
+▪ 15 -
+‘IVA-GL’
+▪ 16 -
+‘GIG-ICA’
+▪ 17 – ‘IVA-L’
+• refFunNames - Reference function or regressor names to constrain ICA time courses. This is needed
+when using semi-blind ICA for the analysis.
+• refFiles - Spatial reference or template files required to constrain the ICA source maps. This variable
+is required when Constrained ICA (Spatial) and GIG-ICA algorithms are used for doing ICA. Enter the
+files in a cell array.
+3.14.2 Display
+Display methods like Component Explorer, Composite Viewer and Orthogonal Viewer can be accessed
+through a batch script. The function for running the batch file is icatb_batch_display. The syntax for
+the function is as given below:
+Type icatb_batch_display(inputFile) at the MATLAB command prompt
+where inputFile is the file containing the necessary display parameters.
+The display parameters in the input file are as follows:
+• sourceDir - Directory where fMRI images are located.
+• sourceFilePattern - File pattern for fMRI images.
+• outputDir - Directory where the component images are located.
+• compNumbers - Component numbers to plot.
+• structFile - All the component images will be overlaid on this anatomical file.
+Group ICA/IVA Of fMRI Toolbox 95
+• returnValue - Variable used for plotting activations or deactivations or activations and deactivations
+on spatial map. There are four options like 1, 2, 3 and 4.
+o 1 - ‘Positive and Negative’
+o 2 - ‘Positive’
+o 3 - ‘Absolute Value’
+o 4 - ‘Negative’
+• convertToZ - Convert image values to Z-scores. Options are 1 and 0. 1 means convert to Z-scores.
+• thresholdValue - Z-threshold for spatial maps.
+• imagesPerFigure - Number of images plotted per figure. Options are 1, 4, 9, 16 and 25.
+• anatomicalPlane - Slice plane used for Component Explorer or Composite Viewer display methods.
+Options used are ’axial’, ’sagittal’ and ’coronal’.
+• displayType - Display method to use. Options are ’component explorer’, ’composite viewer’ and
+’orthogonal viewer’.
+3.14.3 Stats On Beta Weights
+Statistics on beta weights can also be done using a batch script. Example batch file
+(Input_data_stats_beta_weights.m) is in folder icatb/icatb_batch_files. The parameters in the batch file
+are as follows:
+• averageRuns - A value of 1 means beta weights will be averaged across runs or sessions. The number
+of sessions will be set to 1.
+• desCriteria - Design criteria used to test the significance of components. There are six options like:
+– 1 - One sample t-test
+– 2 - Two sample t-test
+– 3 - One way anova between the groups
+– 4 - One way anova between the regressors
+– 5 - Two way anova where groups and regressors are used as independent variables
+– 6 - Multiple Regression
+Group ICA/IVA Of fMRI Toolbox 96
+• groupInfo - Variable containing information about the groups. This variable must be a cell array of size
+number of groups by 3. Each row must contain a name for group, subject numbers and session
+numbers. You can also use commands like load(’c:\healthy.asc’) in place of subject or session
+numbers.
+• selGroups - Groups used for doing statistics on beta weights.
+• selConditions - Regressors used for doing statistics on beta weights.
+• multi_regress_files - You can specify regressor files like age, test scores, etc in a cell array. The format
+for the text files is ASCII or MAT.
+• eq_regressors - This option is provided when one way anova (groups) design criteria is selected. For
+example, you could do a one way anova between groups by subtracting one condition from another.
+• contrastNames - A cell array containing contrast names.
+• contrastMatrix - Each row of contrast matrix must equal to zero. The number of contrasts must equal
+the number of rows of contrast matrix. Contrast matrix depends on the design criteria selected. The
+description is as follows:
+– One way anova (groups) - The length of contrast vector must equal the number of selected
+groups like
+[g1, g2, etc].
+– One way anova (regressors) - The length of contrast vector must equal the number of selected
+regressors or conditions like [c1, c2, c3, c4, etc].
+– Two way anova (groups, regressors) - The length of contrast vector must equal the number of
+selected groups and regressors like [g1, g2, c1, c2, c3, c4, etc].
+After entering the values for the variables in a batch file, type the following at the MATLAB command
+prompt:
+icatb_statistical_testing_TC(regressParamFile, userInputFile); where regressParamFile is the regression
+parameters text file and userInputFile is the batch file.
+3.14.4 Mancovan
+Batch template for mancova is located at icatb\icatb_batch_files\input_mancovan.m. The following are
+the variables:
+• outputDir - Output directory to place the analysis results.
+Group ICA/IVA Of fMRI Toolbox • ica_param_file - Full path to ICA parameter file.
+97
+• features - Options are spatial maps, timecourses spectra and FNC correlations.
+• covariates - Enter covariates information in a cell array of dimensions no. of covariates by 4. The four
+columns are covariate name, type, vector and transformation function. You could use file name
+instead of entering covariate vector. This file must be ascii for continuous covariates and a text file
+with new line, comma or tab as delimiter for categorical covariates. Transformation function will be
+used only for continuous covariates.
+• interactions - Specify pairwise model interactions. If you don’t want to use interactions, you could
+leave it as empty.
+• comp_network_names - Component networks. Enter name followed by values where values are
+component numbers. The names information will be used in future release for advanced plotting.
+• numOfPCs - Number of principal components used to reduce the data in voxel or spectra dimension
+which will be used in multivariate tests. The vector length must match the no. of features.
+• p_threshold - Significance threshold used in multivariate and univariate tests.
+• TR - TR of the experiment in seconds.
+After entering the parameters, use icatb_mancovan_batch(inputFile); at the command prompt.
+3.14.5 Temporal dFNC
+Batch template for temporal dFNC is located at icatb\icatb_batch_files\input_dfnc.m. The following are
+the variables:
+• outputDir - Output directory to place the analysis results.
+• ica_param_file - Full path to ICA parameter file.
+• comp_network_names - Component networks. Enter name followed by values where values are
+component numbers. The names information will be used in future release for advanced plotting.
+• TR - TR of the experiment in seconds.
+Group ICA/IVA Of fMRI Toolbox 98
+• dfnc_params – Parameters used for despiking and filtering. Option is also provided to use L1
+regularization when computing dFNC correlations.
+3.15 GICA COMMAND LINE
+Option is now provided to run group ICA in batch mode using minimum number of input parameters. Each
+option should be preceded with “--“ prefix. Please use “help gica_cmd” at the MATLAB prompt for more
+information. Some examples are shown below:
+• “gica_cmd --data ‘C:\sub001.nii’ ‘C:\sub002.nii’” - Runs standard group ICA using two data
+reductions and Infomax algorithm. Since the number of components is not provided, MDL
+dimensionality estimation tool is used to determine the number of components. Note you could
+also specify text file containing Nifti file names instead of entering file names by hand (“gica_cmd --
+data ‘C:\files.txt’ ”).
+• “gica_cmd -- data ‘C:\sub001.nii’ --n 15 --a combi” - Number of components is set to 15 and
+algorithm is set to Combi.
+• “gica_cmd --data ‘C:\sub001.nii’ ‘C:\sub002.nii’ ‘C:\sub003.nii’ --n 20 --reductions 1” - Runs group
+ICA on multiple data-sets using one data reduction step i.e., the group PCA is directly done on the
+stacked pre-processed data.
+• “gica_cmd --data ‘C:\sub001.nii’ ‘C:\sub002.nii’ ‘C:\sub003.nii’ --templates ‘C:\spatial_ref.nii’ --a
+gig-ica ” - Runs constrained spatial algorithm GIG-ICA using the given spatial reference Nifti files.
+• “gica_cmd --data ‘C:\sub001.nii’ --icasso 5 --o ‘C:\tmp’ ” - ICASSO is run five times on the Infomax
+algorithm. Results are written to specified output directory to ‘C:\tmp’.
+• “gica_cmd --data ‘C:\files.txt’ --n 30 --reductions 2 --parallel 4” - Large data-sets are run in parallel
+using the specified number of MATLAB workers after the “--parallel” prefix.
+3.16 OUTPUT FILES NAMING
+• Parameter file - File used for storing parameters before and after the analysis.
+_ica_parameter_info.mat is the suffix used for parameter file.
+• Reduction step file - After PCA, the information is stored in a MAT file. _pca_r is the suffix used for
+reduction files.
+• ICA step file - After ICA, the information is stored in a MAT file with the suffix _ica. The aggregate
+images are written in Analyze or Nifti format with the suffix _agg__component_ica_.
+• Back reconstruction step file - After back reconstruction step, the information is stored in a MAT file
+with the suffix _ica_br.
+Group ICA/IVA Of fMRI Toolbox • Calibrate step file - After scaling, the information is stored in a MAT file with the suffix _ica_c.
+99
+• Component map file - Component maps are stored with the suffix _component_ica_ in Analyze or
+Nifti format. Subject component maps are stored as *sub*component_ica*nii.
+• Component time course file - Component time course for a particular data-set is stored with the suffix
+_timecourses_ica_ in Analyze or Nifti format.
+Note: To load the image files, use icatb_loadData(file_name).
+Figure 3.69: Source Based Morphometry
+3.17 SOURCE BASED MORPHOMETRY
+Source Based Morphometry (SBM) is a multivariate tool to study the gray matter differences between
+the patients and controls (A. Caprihan, C. Abbott, J. Yamamoto, G. D. Pearlson, N. Bizzozero, J. Sui, and
+V. D. Calhoun, 2011) and (L. Xu, K. Groth, G. Pearlson, D. Schretlen, and V. Calhoun, 2009). ICA is used
+on the subject images to determine the maximally independent sources. Basically ICA decomposes
+data into subject loading coefficients and component maps. It is similar to doing single subject single
+session analysis in the GIFT except the timepoints are subject images. To invoke SBM (Figure 3.69),
+type sbm or groupica smri at the MATLAB command prompt. The following are the differences
+between the GIFT and SBM:
+Group ICA/IVA Of fMRI Toolbox 100
+• Setup ICA - Default mask used in the SBM includes voxels greater than or equal to 1% of mean of
+the data.
+• Display - Subject explorer is excluded in the display GUI.
+• Output files naming - Component maps are stored with the suffix *group*component*ica* in
+Analyze or Nifti format. Subject component loading coefficients are stored with the suffix
+*group*loading*coeff* in Analyze or Nifti format. To load the image files, use
+icatb_loadData(file_name).
+• Batch template is provided in icatb\icatb_batch_files\Input_sbm.m. Specify modalityType as
+’smri’ and enter the parameters similar to one subject one session analysis as in the GIFT. After
+entering the parameters, use icatb_batch_file_run(inputFile) at the MATLAB command prompt.
+• Only remove components, write talairach tables and ICASSO utilities are included.
+3.17.1 SBM Stats
+We provide statistics tool to compute T-test, ANOVA and Multiple Regression on subject ICA loading
+coefficients. To access the tool, use ”Utilities” drop down box (Figure 3.69) and select the loading
+coefficients file (*group*coeff*). Figure 3.70 will open after selecting the loading coefficients. You need to
+enter categorical covariates for anova and continuous covariates for multiple regression. Please see
+Section 3.13.2 for adding covariates. When you click on Calculate button, statistics summary text
+(*stats*summary*txt) file will be written to the disk.
+Group ICA/IVA Of fMRI Toolbox 101
+Figure 3.70: SBM Stats GUI
+3.18 INDEPENDENT VECTOR ANALYSIS
+IVA-GL is based on a two-step procedure using IVA with multivariate Gaussian priors (IVA-G) (M.
+Anderson, T. Adali and X.-L. Li, 2012) and IVA algorithm with a Laplacian prior (T. Kim, H. T. Attias, S.-Y. Lee,
+and T.-W. Lee, 2007). IVA-GL uses only a single subject level PCA step and is shown to provide good
+performance in capturing extreme subject variability (S. Ma, R.Phlypo, V.D. Calhoun, and T. Adali, 2013)
+and (J. T. Dea, M. Anderson, E. Allen, V. D. Calhoun, and T. Adali, 2011). We used 3 subjects and 1 session
+from Visuomotor data and extracted 16 components. Figure 3.71 shows top 4 components ranked based
+on temporal regression value (R2).
+Note: When analyzing large data-sets computational time and memory will impact the performance of
+IVA-GL algorithm. To handle this, you could use IVA-L algorithm. By default, weights are initialized using
+weights from the group PCA. We confirm our findings using a simulated data-set (Figure 3.72). Top row
+shows individual subject components from a simulation and estimated subject components using IVA-GL.
+Bottom row shows components estimated using IVA-L algorithm with group PCA initialization. IVA-L using
+weights from the group PCA is comparable to IVA-GL (Figure 3.72).
+Group ICA/IVA Of fMRI Toolbox 102
+Figure 3.71: IVA Analysis
+Group ICA/IVA Of fMRI Toolbox 103
+3.72: IVA Simulation
+3.19 DISPLAY TOOLS
+Display tools like ‘Image Viewer’, ‘Component Explorer’, ‘Composite Viewer’, ‘Orthogonal Explorer’,
+‘Component Viewer’ and ‘Group Networks’ are available. ‘Component Explorer’, ‘Orthogonal Explorer’ and
+‘Component Viewer’ are standalone tools and are independent of the ICA parameter file. For specific
+details about the display parameters, please see Section 3.10.1. We discuss below ‘Image Viewer’,
+‘Component Viewer’ and ‘Group Networks’:
+3.19.1 Image Viewer
+Options to do image rendering and displaying components as montage or as orthogonal slices are
+provided. You also have the option to use composite plot. Figure 3.73 will open when you click on ‘Image
+Viewer’ in ‘Display Tools’ (Figure 3.2) and select file to display. Display parameters are the same as
+described in Section 3.10.1. We selected ‘Render’ for option “Select display type”. By default, templated
+selected for rendering is icatb_templates\render_single_subj.mat (Statistical Parameteric Mapping, 1991).
+It is advised not to convert images to Z-scores if you are using T-maps. Figure 3.74 shows two task-related
+components and a transiently task related component from visuomotor task in a composite plot. Also,
+Group ICA/IVA Of fMRI Toolbox 104
+orthogonal slices are shown in Figure 3.75. You could also invoke ‘Image Viewer’ using the following
+commands:
+• Montage:
+icatb_image_viewer('C:\Users\Srinivas\mrn\results\visuo\Visuo_agg__component_ica_.nii,2',
+'display_type', 'montage', 'structfile', fullfile(fileparts(which('gift.m')), 'icatb_templates',
+'ch2bet.nii'), 'threshold', 1.0, 'slices_in_mm', (-40:4:72), 'convert_to_zscores', 'yes', 'image_values',
+'positive');
+• Ortho:
+icatb_image_viewer('C:\Users\Srinivas\mrn\results\visuo\Visuo_agg__component_ica_.nii,2',
+'display_type', 'ortho', 'structfile', fullfile(fileparts(which('gift.m')), 'icatb_templates', 'ch2bet.nii'),
+'threshold', 1.0, 'convert_to_zscores', 'yes', 'image_values', 'positive');
+• Render:
+icatb_image_viewer('C:\Users\Srinivas\mrn\results\visuo\Visuo_agg__component_ica_.nii,2',
+'display_type', 'render', 'threshold', 1.0, 'convert_to_zscores', 'yes', 'image_values', 'positive');
+Orthogonal viewer gives user the options to move the cursor interactively around slices. Also, when you
+use right click on the figure (Figure 3.75), context menu is shown which lets you set the voxel position in
+millimeters, go to maximum voxel for each component or voxels where maximum number of components
+are found.
+Figure 3.73: Image Viewer GUI
+Group ICA/IVA Of fMRI Toolbox 105
+Figure 3.74: Rendered Image
+Figure 3.75: Composite ortho-slices
+Group ICA/IVA Of fMRI Toolbox 106
+Figure 3.76: Component Viewer GUI
+3.19.2 Component Viewer
+Component viewer displays orthogonal slices of the selected viewing set and mean with standard error of
+mean of spectra across data-sets (Figure 3.77). The following GUI (Figure 3.76) will open when you
+selected the anatomical file to overlay components and selected the viewing set. Display parameters are
+similar to display GUI parameters (3.10.1). We explain key options below:
+“Enter TR in seconds”: Enter the TR of the experiment in seconds. For accurate results of spectra, you need
+to use exact TR.
+“Enter Low and High Frequency Limits to compute fALFF” - You need to enter the low and high frequency
+limits to compute ratio of low to high frequency power. Power is calculated by computing area under the
+curve. To compute low and high frequency power, frequencies less than lower limit and frequencies higher
+than higher limit are used respectively.
+“Average timecourses across sessions?” - For block design, averaging timecourses across sessions is
+preferred. If your design is event related or resting state, it is preferred not to average timecourses across
+sessions.
+“Select Results Format” – Option is now provided to export results to HTML or PDF file.
+Group ICA/IVA Of fMRI Toolbox 107
+Figure 3.77: Component Viewer
+3.19.3 Network Summary
+Network summary tool lets you organize components by network names. Optionally, you could also
+provide FNC matrix. FNC matrix is a 2D numeric array containing correlations and is of dimensions
+components by components. The following GUI will open and the options in the GUI are shown below:
+Group ICA/IVA Of fMRI Toolbox 108
+Figure 3.78: Network summary GUI
+• Add components: Enter network name and select components corresponding to the network name
+(Similar to ‘Add Components’ button in Figure 3.41).
+• Enter prefix: Results HTML file will be saved with this prefix.
+• Enter threshold: Enter threshold for spatial maps.
+• Convert to z-scores: Option is provided to convert component maps to Z-scores.
+• Select image values: You have the option to display positive, positive and negative, absolute value
+and negative values of the spatial maps.
+• Enter FNC label: Enter a label for FNC correlations which will be used in the matrix and
+connectogram.
+• Select anatomical: By default, icatb/icatb_templates/ch2bet.nii file is used as anatomical file for
+overlaying the components.
+
+When you click on Ok button, composite rendered plots, composite orthogonal slices, stacked orthogonal
+slices, FNC matrix viewer and connectogram2 of FNC correlations are generated. Figures Figure 3.79 and
+Figure 3.80 show composite orthogonal views, connectogram of FNC correlations and stacked orthogonal
+slices.
+Figure 3.79: Composite ortho-slices
+2 Components are plotted in a circle and are color coded based on the network names. Correlations are plotted using bezier
+curves (Komarov, 2013) and color of the curves is based on the colormap defined at the bottom. Component spatial maps are
+plotted outside the circle in sagittal view.
+Group ICA/IVA Of fMRI Toolbox 110
+Figure 3.80: Connectogram of FNC correlations
+
+4 PROCESS INVOLVED IN GROUP ICA
+
+In this chapter, the process involved in group ICA is described. This chapter is divided into five sections. Each
+section is a step involved in group ICA. In Section 4.1, data reduction step is discussed. In Section 4.2, ICA
+process and the different ICA algorithms used in GIFT are explained. In Sections 4.3, brief description about
+back-reconstruction is included. In Section 4.4, calibrating the components images and time-courses is
+discussed. Group statistics on components is discussed in Section 4.5.
+4.1 DATA REDUCTION (PCA)
+Data reduction is a step to reduce the size of the subject’s functional data. Principal Components Analysis
+(PCA) is used as a technique to reduce the dimensions. At most two data reduction steps are used for multi-
+subject analysis.
+• One data reduction Step - Group PCA components are directly estimated from the stacked pre-processed
+data.
+• Two data reduction steps - A single subject might be reduced from 53*63*34*220 to 53*63*34*50. After
+each subject’s functional data is reduced, the subjects are then concatenated into one group and put
+through another data reduction step.
+Note: When using one common data reduction step on multiple subjects, data for each subject needs to be
+normalized using intensity normalization or variance normalization. Also, higher number of components
+needs to be estimated from the data when compared to two data reduction step.
+4.2 INDEPENDENT COMPONENT ANALYSIS
+Independent Component Analysis (ICA) is used to find independent components (ICs). GIFT includes a number
+of ICA algorithms that are available online and on ICALAB (A. Cichocki, S. Amari, K. Siwek, T. Tanaka, 2003).
+Here we briefly introduce some of the ICA algorithms included in GIFT and cite relevant references. We also
+discuss a few parameters that affect their separation performance and some of the observations we obtained
+in our runs with simulated and real fMRI data (N. Correa, T. Adali, Yi-Ou Li and V. Calhoun, 2005) using
+Infomax, FastICA, Jade, SIMBEC and AMUSE.
+Infomax uses a fixed sigmoid nonlinearity as the score function and hence emphasizes the estimation of
+sources that are super-Gaussian, i.e., have probability density functions (pdfs) that are heavier-tailed and
+more peaky than the Gaussian. Hence, the performances of algorithms like Infomax and FastICA that use a
+fixed nonlinearity tend to be biased towards certain types of pdfs, in that they provide better estimate for certain classes of sources and hence cannot maximally optimize independence. Algorithms like ICA-EBM
+however use a more flexible density model providing more accurate estimation of sources/components with a
+broader class of underlying pdfs.
+4.2.1 Infomax
+Infomax (A. J. Bell and T. J. Sejnowski, 1995) maximizes the information transfer from the input to the output
+of a network using a non-linear function. A majority of applications of ICA to fMRI use Infomax since the
+sources of interest in this case are super gaussian in nature and the algorithm favors separation of super-
+gaussian sources. However, the artifacts present in fMRI data typically have sub-gaussian distributions. To
+improve separation of the mixture containing both super-gaussian and sub-gaussian sources, Extended
+Infomax (T. W. Lee, M. Girolami, and T. J. Sejnowski, 1999) can be used.
+To use Extended Infomax, choose ’1’ instead of the default of ’0’ while selecting ICA options for the Infomax
+algorithm. Based on our experiments, we observed that Infomax is a reliable choice for performing ICA on
+fMRI data. Z-scores for Infomax were higher than the other algorithms for the task-related source, indicating
+that Infomax achieves a higher contrast to noise ratio. Repeated runs showed that the changing initial random
+condition does not change results significantly. Infomax is much slower than the other algorithms listed in the
+toolbox.
+4.2.2 Fast ICA
+FastICA (A. Hyvarinen and E. Oja, 1997) maximizes the higher order statistics or negentropy of the output to
+maximize the non-gaussianity of the estimated sources using fixed point iterations. Two approaches exist: The
+symmetric approach estimates all the ICs in parallel and the deflationary approach estimates the ICs one at a
+time. The tanh, pow3, gauss and skew non linearities can be used (Hyvarinen, A., 1999).
+The desired non-linearity can be chosen while selecting ICA options for FastICA. In our experiments, we used
+FastICA in the symmetric mode and compared results obtained using the non linearities tanh, pow3 and
+gauss. On simulated data, this algorithm does better in terms of spatial correlation of the estimated sources
+with the original sources, for super-gaussian sources when compared to the other sources. For smaller
+number of components (number of components=5), FastICA with the gauss non-linearity provides better
+performance compared to the other two non-linearities for the gaussian and sub-gaussian sources. However,
+for a slightly larger simulated set (number of components=8), all three non-linearities result in very similar
+performance. Overall, the general performance of FastICA using tanh is better than the results obtained using
+the other two non-linearities. For actual fMRI data, we observed that for the transiently task-related
+component the spatial extent is slightly higher in FastICA as compared to Infomax. FastICA is slow when it has
+convergence problems and in this case it would be advisable to use the stabilized version of the algorithm.
+This can be done by changing the stabilization option to ’ON’, while selecting the ICA options.
+4.2.3 JADE OPAC
+JADE (joint approximate diagonalization of eigenmatrices) (J. F. Cardoso and A. Souloumiac), uses the Jacobi
+technique, to perform joint approximate diagonalization on fourth order cumulant matrices to achieve spatial
+independence among the sources. The version of JADE included in GIFT is MATLAB optimized with a reduced
+number of eigen matrices (A. Cichocki, S. Amari, K. Siwek, T. Tanaka, 2003). JADE is fast and the results are
+comparable to those obtained using Infomax. In the case of transiently task related components this
+algorithm shows spatial extent of activations to be higher than the obtained using Infomax.
+4.2.4 SIMBEC
+SIMBEC (simultaneous blind extraction using cumulants) (S. Cruces, A. Cichocki and S. Amari, 2001), uses
+natural gradient ascent in a Stiefel manifold to simultaneously extract sources using a contrast function based
+on higher order cumulants with a learning rate that provides fast convergence.
+In our simulations, we observed that for smaller number of components, SIMBEC performs well for the
+sources of interest. However, SIMBEC may prove useful to identify the sub-gaussian sources, i.e. artifacts in
+fMRI data as its performance for these sources was consistently observed to be very good. SIMBEC is also
+observed to be one of the faster algorithms.
+4.2.5 AMUSE
+AMUSE (algorithm for multiple unknown signal extraction) (L. Tong, V. C. Soon, Y. F. Huang and R. Liu, 1991), is
+a second order Blind Source Separation algorithm that utilizes the structure within the data to obtain
+uncorrelated components. It performs singular value decomposition on the shifted cross-variance matrix and
+the shift should be chosen such that the autocorrelations of the sources at that shift are non-zero and as
+different from each other as possible. The default shift is set to ’1’.
+AMUSE is highly dependent on the differentiability of the spectra i.e. the autocorrelation of the sources
+should be different, for a given delay and its performance suffers greatly when this condition is not met. In
+our simulations, we observed that this condition is limiting for fMRI data especially when the number of
+sources is increased.
+4.2.6 ERICA
+ERICA (equivariant robust ICA) (S. Cruces, L. Castedo, A. Cichochki, 2000) novel blind source separation
+algorithms using cumulants) uses a cumulant based entropy cost function instead of a nonlinearity. The
+algorithm uses quasi-Newton iterations and converges at a saddle point of the entropy cost function. The
+algorithm achieves isotropic convergence, is fast and is independent of the source distributions regardless of
+Gaussian noise.
+4.2.7 EVD
+EVD (eigen value decomposition) algorithm (P. Georgiev and A. Cichocki, 2001) is based on second order
+statistics and very similar to AMUSE, the main difference being that EVD uses higher order correlations
+instead of second order correlations and is based on non-smooth optimization theory. To achieve separation,
+the source signals are required to have linearly independent higher self-correlation functions of even order.
+The algorithm does not assume non-gaussianity, non-stationarity and independence.
+4.2.8 Constrained ICA (Spatial)
+Constrained ICA (Q. Lin, J. Liu, Y. Zheng, H. Liang and V. D. Calhoun, 2010) is a semi-blind ICA algorithm that
+utilizes prior information about desired sources as reference signals to extract only the desired sources. This
+algorithm uses fixed point iteration scheme (fICA-R) for optimizing the constrained ICA contrast function.
+Compared with the Newton-like ICA with reference, the fICA-R algorithm has the following advantages:
+• The fICA-R algorithm has no learning rate and is insensitive to the initialization.
+• The fICA-R algorithm is simplified since no second derivatives are needed.
+The resulting independent components have higher SNR ratio than traditional ICA algorithms.
+4.2.9 GIG-ICA
+Group information guided ICA (GIG-ICA) (Y. Du, Y. Fan, 2013) uses a no data reduction approach and
+aggregate component maps from previous group ICA analysis as reference to estimate sources of interest for
+each subject.
+4.2.10 Real-valued ICA-EBM
+ICA by entropy bound minimization (X.-L. Li and T. Adali, Oct 2010) provides flexible density matching through
+use of four measuring functions based on the maximum entropy principle. Four nonlinearities are used as
+measuring functions for calculating the entropy bound, and the associated maximum entropy density can be
+symmetric or skewed, heavy-tailed or not heavy-tailed.
+4.2.11 Real-valued ICA-ERBM
+ICA by entropy rate bound minimization (X.-L. Li and T. Adali, March 2010) takes both non-Gaussianity and
+sample correlation into account by minimizing mutual information rate. It is originally introduced as Full Blind
+Source Separation (FBSS). The algorithm by assuming the sources are outputs of linear systems driven by
+independently and identically distributed (i.i.d.) noise, the entropy rate estimation problem is converted to an
+entropy estimation problem solved using EBM.
+More information on algorithms is shown in the algorithm table in the Appendix 6.8.
+115
+4.3 BACK-RECONSTRUCTION
+The components resulting from ICA represent group components and therefore, is the motivation for adding
+the back-reconstruction step. GICA based back-reconstruction methods uses the aggregate components of ICA
+and the results from data reduction step to compute the individual subject components whereas Spatial-
+temporal regression approach uses aggregate components and original data to reconstruct individual subject
+components.
+4.4 SCALING COMPONENTS
+The spatial maps and time courses of components have arbitrary units after the back reconstruction step.
+Component spatial maps and timecourses can be scaled using percent signal change, Z-scores, scaling in
+timecourses or scaling in timecourses and maps. It is preferred not to scale components if you have scaled
+original data using intensity normalization or variance normalization.
+4.5 GROUP STATS
+Statistics is performed on the group of subjects. Mean, standard deviation and t-maps are calculated on the
+group of subjects. To give an illustration, let us say M data-sets are used and N components are extracted for
+each data-set. The mean, standard deviation and t-map are calculated for each component over the number
+of data-sets used. This will produce N components for mean, standard deviation and t-map.
+5 BIBLIOGRAPHY
+(1991). Retrieved from Statistical Parameteric Mapping: http://www.fil.ion.ucl.ac.uk/spm/
+(1995). Retrieved from AFNI: http://afni.nimh.nih.gov/afni
+(1997). Retrieved from EEGLAB Toolbox: http://sccn.ucsd.edu/eeglab/
+(2003). Retrieved from ICASSO Toolbox: http://www.cis.hut.fi/projects/ica/icasso/
+(2004). Retrieved from MELODIC: http://www.fmrib.ox.ac.uk/fsl/melodic/index.html
+(2007). Retrieved from GLASSO: http://cran.r-project.org/web/packages/glasso/
+(2011). Retrieved from Chronux: http://chronux.org
+A. Caprihan, C. Abbott, J. Yamamoto, G. D. Pearlson, N. Bizzozero, J. Sui, and V. D. Calhoun. (2011). Source-
+based morphometry analysis of group differences in fractional anisotropy in schizophrenia. Brain
+Connectivity, 133-145.
+A. Cichocki, "Blind signal processing methods for analyzing multichannel brain signals," System, vol. 1, p. 2,
+2004.
+A. Cichocki, S. Amari, K. Siwek, T. Tanaka. (2003). ICALAB Toolboxes. Retrieved from
+http://www.bsp.brain.riken.jp/ICALAB.
+A. Garrity, G. D. Pearlson, K. McKiernan, D. Lloyd, K. A. Kiehl, and V. D. Calhoun. (2007). Aberrant default mode
+functional connectivity in schizophrenia” Am.J.Psychiatry. Am.J.Psychiatry, 164, 450-457.
+A. Hyvarinen and E. Oja. (1997). A fast fixed-point algorithm for independent component analysis. Neural
+Computing, 9, 1483-1492.
+A. J. Bell and T. J. Sejnowski. (1995). An information maximisation approach to blind separation and blind
+deconvolution. Neural Computing, 1129-1159.
+A. R. Franco, A. Pritchard, V. D. Calhoun, A. R Mayer. (2009). Inter-rater and Inter-method Reliability for
+Selecting the Default Mode Network during Data-Driven Analyses. HBM, 30, 2293-2303.
+A. Michael, M. Anderson, R. Miller, T. Adali, and V. D. Calhoun, "Preserving subject variability in group fMRI
+analysis: Performance evaluation of GICA versus IVA," Frontiers in Systems Neuroscience, vol. 8, pp. 106-123,
+2014.
+A. von Luhmann, Z. Boukouvalas, K.-R.M•uller, and T. Adali, "A new blind source separation framework for
+signal analysis and artifact rejection in functional near-infrared spectroscopy," NeuroImage, 2019.
+B. Hong, G. D. Pearlson, and V. D. Calhoun, "Source density-driven independent component analysis approach
+for fmri data," Human brain mapping, vol. 25, no. 3, pp. 297-307, 2005.
+E. Allen, E. Damaraju, S. M. Plis, E. Erhardt, T. Eichele, and V. D.Calhoun. (2012). Tracking whole-brain
+connectivity dynamics in the resting state. Cereb Cortex.
+E. Allen, E. Erhardt, E. Damaraju, W. Gruner, J. Segall, R. Silva, M. Havlicek, S. Rachakonda, J. Fries, R.Kalyanam,
+A. Michael, J. Turner, T. Eichele, S. Adelsheim, A. Bryan, J. R. Bustillo, V. P. Clark, S. Feldstein,F. M.
+Filbey, C. Ford, et al. (2011). A baseline for the multivariate comparison of resting state networks.
+Frontiers in Human Neuroscience.
+E. Allen, E. Erhardt, T. Eichele, A. R. Mayer, and V. D. Calhoun. (2010). Comparison of pre-normalization
+methods on the accuracy of group ICA results. Barcelona, Spain: HBM.
+E. Allen, T. Eichele, L. Wu, and V. D. Calhoun. (2013). EEG Signatures of Functional Connectivity States. Seattle.
+E. Erhardt, S. Rachakonda, E. Bedrick, T. Adali, and V. D. Calhoun. (2010). Comparison of multi-subject ICA
+methods for analysis of fMRI data. Barcelona, Spain: HBM.
+E. G. Learned-Miller, J. W. Fisher III, T.-W. Lee, J.-F. Cardoso, E. Oja, and S.-I. Amari, "ICA using spacings
+estimates of entropy," Journal of Machine Learning Research, vol. 4, pp. 1271-1295, 2003.
+Glahn, D. (2000). SPM fMRI Analysis.
+Hyvarinen, A. (1999). Fast and robust fixed-point algorithms for independent component analysis. Neural
+Networks, 10, 626-634.
+J. F. Cardoso and A. Souloumiac. (n.d.). Blind beamforming for non gaussian signals. IEEE, 140(6), 362-370.
+J. T. Dea, M. Anderson, E. Allen, V. D. Calhoun, and T. Adali. (2011). IVA for multi- subject fMRI analysis: A
+comparative study using a new simulation toolbox. Beijing, China: IEEE Workshop on Machine Learning
+for Signal Processing (MLSP).
+Knight, J. (2003). Signal Fraction Analysis and Artifact Removal in EEG. Colorado State University, Fort Collins,
+MS Thesis.
+Komarov, O. (2013). Schemaball. Retrieved from
+https://www.mathworks.com/matlabcentral/fileexchange/42279-okomarov-
+schemaball?requestedDomain=www.mathworks.com.
+L. Tong, V. C. Soon, Y. F. Huang and R. Liu. (1991). Indeterminacy and identifiability of blind identification. IEEE
+Trans. Circuits Sys., 38, 499-509.
+L. Tong, V. Soon, Y. Huang, and R. Liu, "AMUSE: a new blind identification algorithm," in IEEE International
+Symposium on Circuits and Systems, vol. 3, pp. 1784-1787, May 1990.
+L. Xu, K. Groth, G. Pearlson, D. Schretlen, and V. Calhoun. (2009). Source Based Morphometry: The Use of
+Independent Component Analysis to Identify Gray Matter Differences with Application to
+Schizophrenia. HBM, 711-724.
+M. Anderson, T. Adali and X.-L. Li. (2012). Joint Blind Source Separation of Multivariate Gaussian Sources:
+Algorithms and Performance Analysis. IEEE Trans. Signal Process, 60, 1672-1683.
+M. J. McKneown, Scott Makeig, Greg G. Brown, Tzyy-Ping Jung, Sandra S. Kindermann, Anthony J. Bell and
+Terrence J. Sejnowski. (1998). Analysis of fMRI Data by Blind Separation Into Independent Spatial
+Components. HBM, 6, 160-188.
+N. Correa, T. Adali, and V. D. Calhoun, "Performance of blind source separation algorithms for fMRI analysis
+using a group ICA method," Magnetic Resonance Imaging, vol. 25, no. 5, pp. 684-694, 2007.
+N. Correa, T. Adali, Yi-Ou Li and V. Calhoun. (2005). Comparison of Blind Source Separation algorithms for
+fMRI. ICASSP, 401-404.
+N. Filippini, B. J. MacIntosh, M. G. Hough, G. M. Goodwin, G. B. Frisoni, S. M. Smith, P. M. Matthews, C.F.
+Beckmann, and C. E. Mackay. (2009). Distinct patterns of brain activity in young carriers of the APOE-
+epsilon4. Proc Natl Acad Sci USA, 106, 7209-7214.
+P. Georgiev and A. Cichocki. (2001). Blind source separation via symmetric eigenvalue decomposition. Proc.
+Sixth International Symposium on Signal Processing and its Applications, Shangri-La Hotel, Kuala
+Lumpur, Malaysia, 17-20.
+P. Tichavsky, Z. Koldovsky, E. Doron, A. Yeredor, and G. Gomez-Herrero, "Blind signal separation by
+combining two ica algorithms: Hos-based eca and time structure-based wasobi," pp. 1-5, 2006.
+Q. Lin, J. Liu, Y. Zheng, H. Liang and V. D. Calhoun. (2010). Semiblind Spatial ICA of fMRI Using Spatial
+Constraints. HBM, 31(7), 1076-1088.
+Q. Long, S. Bhinge, Y. Levin-Schwartz, Z. Boukouvalas, V. D. Calhoun, and T. Adali, "The role of diversity in
+data-driven analysis of multi-subject fMRI data: Comparison of approaches based on independence and
+sparsity using global performance metrics," Human brain mapping, vol. 40, no. 2, pp. 489-504, 2019.
+Q. Long, C. Jia, Z. Boukouvalas, B. Gabrielson, D. Emge, and T. Adali, "Consistent run selection for independent
+component analysis: Application to fmri analysis," in 2018 IEEE International Conference on Acoustics, Speech
+and Signal Processing (ICASSP), pp. 2581-2585, IEEE, 2018.
+Robyn L. Miller, M. Y. (2016). Higher Dimensional Meta-State Analysis Reveals Reduced Resting fMRI
+Connectivity Dynamism in Schizophrenia Patients. PLOS .
+S. Bhinge, R. Mowakeaa, V. D. Calhoun, and T. Adali. (2019), "Extraction of time-varying spatio-temporal
+networks using parameter-tuned constrained IVA," IEEE transactions on medical imaging.
+S. Choi, A. Cichocki, H.-M. Park, and S.-Y. Lee, "Blind source separation and independent component analysis:
+A review," Neural Information Processing-Letters and Reviews, vol. 6, no. 1, pp. 1-57, 2005.
+S. Cruces, A. Cichocki and S. Amari. (2001). Criteria for the simultaneous blind extraction of arbitrary groups of
+sources. San Diego, California, USA: Int. Conf. Independent Component Analysis and Blind Sig.
+Separation.
+S. Cruces, L. Castedo, A. Cichochki. (2000). Novel blind source separation algorithms using cumulants. IEEE
+International Conference on Acoustics, Speech, and Signal Processing, 3152-3155.
+S. Cruces, L. Castedo, and A. Cichocki, "Robust blind source separation algorithms using
+cumulants,"Neurocomputing, vol. 49, no. 1-4, pp. 87-118, 2002.
+S. Ma, N. Correa, X.-L. Li, T. Eichele, V. D. Calhoun, and T. Adali, "Automatic identication of functional clusters
+in fMRI data using spatial dependence," IEEE Transactions on Biomedical Engineering, vol. 58, no. 12, pp.
+3406-3417, 2011.
+S. Ma, R.Phlypo, V.D. Calhoun, and T. Adali. (2013). Capturing group variability using IVA: A simulation study
+and graph-theoretical analysis. Vancouver, Canada: IEEE Int. Conf. Acoust., Speech, Signal Processing
+(ICASSP).
+S. Ma, V. Calhoun, R. Phlypo and T. Adali. (2014). Dynamic changes of spatial function network connectivity in
+healthy individuals and schizophrenia patients using independent vector analysis. NeuroImage, 90,
+196-206.
+S.Roweis. (1998). EM algorithms for PCA and sensible PCA. Advances in Neural Information Processing
+Systems.
+T. Adali, M. Anderson, and G.-S. Fu, "Diversity in independent component and vector analyses: Identi ability,
+algorithms, and applications in medical imaging," IEEE Signal Processing Magazine, vol. 31, pp. 18-33, May
+2014).
+T. Kim, H. T. Attias, S.-Y. Lee, and T.-W. Lee. (2007). Blind Source Separation Exploiting Higher-Order
+Frequency Dependencies. IEEE Trans. Audio Speech Lang. Process., 15, 70-79.
+T. Kim, T. Eltoft, and T.-W. Lee, Independent vector analysis: "An extension of ICA to multivariate
+components," in Independent Component Analysis and Blind Signal Separation (J. Rosca, D. Erdogmus, J.
+Prncipe, and S. Haykin, eds.), vol. 3889 of Lecture Notes in Computer Science, pp. 165-172, Springer Berlin /
+Heidelberg, 2006.
+T. W. Lee, M. Girolami, and T. J. Sejnowski. (1999). Independent component analysis using an extended
+Infomax algorithm for mixed sub-Gaussian and super-Gaussian sources. Neural Computing, 11(2), 417-
+441.
+V. D. Calhoun, T. Adal, M. C. Stevens, K. A. Kiehl, and J. J. Pekar, "Semi-blind ICA of fMRI: a method for utilizing
+hypothesis-derived time courses in a spatial ICA analysis," NeuroImage, vol. 25, no. 2, pp. 527-538, 2005.
+V.D. Calhoun, T. Adali, G.D. Pearlson, and J.J. Pekar. (2001). A Method for Making Group Inferences From
+Functional MRI Data Using Independent Component Analysis. HBM, 14, 140-151.
+V.D. Calhoun, T. Adali, J.J. Pekar, and G.D. Pearlson. (2003). Latency (in) Sensitive ICA: Group Independent
+Component Analysis of FMRI Data in the Temporal Frequency Domain. NeuroImage, 20(3), 1661-1669.
+W. Du, Y. Levin-Schwartz, G.-S. Fu, S. Ma, V. D. Calhoun, and T. Adali, "The role of diversity in complex ICA
+algorithms for fMRI analysis," Journal of Neuroscience Methods, vol. 264, pp. 129-135, 2016.
+W. Du, S. Ma, G-S. Fu, V. Calhoun, and T. Adalı. (2014). A novel approach for assessing reliability of ICA for
+fMRI analysis. Florence, Italy: ICASSP.
+X.-L. Li and T. Adali. (March 2010). Blind spatiotemporal separation of second and/or higher-order correlated
+sources by entropy rate minimization. Dallas, TX: IEEE Int. Conf. Acoust., Speech, Signal Processing
+(ICASSP).
+X.-L. Li and T. Adali. (Oct 2010). Independent component analysis by entropy bound minimization. IEEE Trans.
+Signal Processing, 58(10), 5151-5164.
+Y. Du, Y. Fan. (2013). Group information guided ICA for fMRI data analysis. NeuroImage, 69, 157-197.
+Y.-O. Li, T. Adali and V. D. Calhoun. (2007). Estimating the number of independent components for fMRI data.
+HBM, 28, 1251-1266.
+Z. Boukouvalas, Y. Levin-Schwartz, and T. Adali, "Enhancing ICA performance by exploiting sparsity:
+Application to fMRI analysis," in Acoustics, Speech and Signal Processing (ICASSP), 2017 IEEE International
+Conference on, pp. 2532-2536, 2017.
+Z. Boukouvalas, Y. Levin-Schwartz, V. D. Calhoun, and T. Adali, "Sparsity and independence: Balancing two
+objectives in optimization for source separation with application to fMRI analysis," Journal of the Franklin
+Institute, 2017.
+
+6 APPENDIX
+120
+6.1 EXPERIMENTAL PARADIGMS
+The GIFT contains an example data-set which employs visuomotor paradigm (Figure 6.1). The paradigm
+contains two identical but spatially offset, periodic, visual stimuli, shifted by 20 seconds from one another.
+The visual stimuli were projected via an LCD projector onto a rear-projection screen subtending approximately
+25 degrees of visual field, visible via a mirror attached to the MRI head coil. The stimuli consisted of an 8 Hz
+reversing checkerboard pattern presented for 15 seconds in the right visual hemi-field, followed by 5 seconds
+of an asterisk fixation, followed by 15 seconds of checkerboard presented to the left visual hemi-field,
+followed by 20 seconds of an asterisk fixation. The 55 second set of events was repeated four times for a total
+of 220 seconds. The motor stimuli consisted of participants touching their right thumb to each of their four
+fingers sequentially, back and forth, at a self-paced rate using the hand on the same side on which the visual
+stimulus is presented. fMRI data from this paradigm, when analyzed with standard ICA, separates into two
+different task-related components (one in left visual and motor cortex, one in right visual and motor cortex).
+6.2 DEFAULTS
+Defaults used in GIFT toolbox are in icatb_defaults.m file. The variable names are in capital letters.
+Explanation of some of the variables is given below:
+• FUNCTIONAL_DATA_FILTER - Variable used for listing functional data with the specified file pattern. You
+can also write Nifti images by changing the file pattern to *.nii.
+• Colors: Colors are RGB values i.e., [0 0 0] means black. Background color can be changed by changing
+variable values. The variable names are listed below for figures and user interface controls:
+– BG_COLOR: Figure background color.
+– BG2_COLOR: User interface controls background color except push button.
+– FONT_COLOR: User interface controls font color except push button.
+– BUTTON_COLOR: Push button background color.
+– BUTTON_FONT_COLOR: Push button font color.
+– Fonts for user interface controls:
+▪ UI_FONTNAME: Font name.
+▪ UI_FONTUNITS: Font units.
+▪ UI_FS: Font size.
+• Display Defaults: Defaults in display GUI are plotted first. These can be changed by accessing variables
+like:
+– SORT_COMPONENTS: Options available are ’No’ to ’Yes’.
+– IMAGE_VALUES: Options available are ’Positive’, ’Positive and Negative’, ’Absolute Value’ and
+’Negative’.
+– CONVERT_Z: Options are ’Yes’ and ’No’.
+– THRESHOLD_VALUE: Threshold value to use voxels above or equal to the threshold.
+– IMAGES_PER_FIGURE: Options are ’1’, ’4’, ’9’, ’16’, ’25’.
+– ANATOMICAL_PLANE: Options are ’axial’, ’sagittal’ and ’coronal’.
+• DETRENDNUMBER: Detrend defaults for ICA time courses can be changed by changing the variable value.
+Options are 0, 1, 2 and 3.
+• Smoothing parameters: When SMOOTHPARA variable is changed to ’Yes’ the time courses are smoothed
+by the value indicated in the variable SMOOTHINGVALUE.
+• FLAG_ACKNOWLEDGE_CREATORS: Variable used to display acknowledgement for creators. You can turn
+off the dialog box by changing value to ’off’.
+• ICAOPTIONS_WINDOW_DISPLAY: Variable used to display ICA options window. You can turn off the
+figure window by changing value to ’off’.
+• STORE_DIRECTORY_INFORMATION: When this variable is changed to ’Yes’, directories specified in cell
+array DIRS_TO_BE_STORED are stored in the file selection window.
+
+• ZIP_IMAGE_FILES: When this variable is set to ’Yes’, the component images will be compressed to a zip
+file based on their viewing set.
+• METHOD_ENTERING_REGRESSORS: Variable has three options like ’AUTOMATIC’, ’GUI’ and ’BATCH’ for
+temporal sorting. Each option is explained below:
+– ’AUTOMATIC’ - Regressors in SPM.mat file will be used directly. For ’Different regressors over
+sessions’ or ’Different regressors for subjects and sessions’ session related regressors will be used.
+– ’GUI’ - Figure window will open to select regressors.
+– ’BATCH’ - Regressors can be entered using a text file by specifying the file name. This is the best way
+to enter regressors if you have many data-sets and selected ’Different regressors over subjects and
+sessions’.
+Note:
+• TXTFILE_REGRESSORS is the variable used for specifying the sorting text file.
+• Sorting text file specified in defaults will not be used if you had changed using Display GUI.
+• FLIP_ANALYZE_IMAGES: Flip parameter for the analyze images. Default value is 0.
+• NUM_RUNS_GICA: Number of times ICA will be run. Default is 1.
+• DEFAULT_MASK_OPTION: Mask is calculated by doing a Boolean AND of voxels that surpass or equal the
+mean. By default first file for each subject is used. You can use all files by changing variable value to ’all
+files’.
+• OPEN_DISPLAY_GUI: Option is provided to open the display GUI automatically after the analysis. You can
+turn off the option by changing variable value to 0.
+• CENTER_IMAGES: A value of 1 means subject spatial maps will be centered based on the peak of the
+distribution.
+• PREPROC_DEFAULT: Data pre-processing default.
+– 1 - ‘Remove mean per time point’
+– 2 - ‘Remove mean per voxel’
+– 3 - ‘Intensity normalization’
+– 4 – ‘Variance normalization’
+• PREPROC_DEFAULT: Data pre-processing default.
+– 1 - ‘Standard’
+– 2 - ‘Expectation Maximization’
+– 3 - ‘SVD’
+– 4 - ‘MPOWIT’
+– 5 – ‘STP’
+• BACKRECON_DEFAULT: Back-reconstruction default.
+– 1 - Regular
+– 2 - Spatial-temporal Regression
+– 3 - GICA3
+– 4 - GICA
+• SCALE_DEFAULT: SCALE default.
+– 0 - No scaling
+– 1 - Scale To Original Data(%)
+– 2 - Z-scores
+– 3 - Scaling in Timecourses
+– 4 - Scaling in Maps and Timecourses
+
+Figure 6.2: Timecourse Options
+
+6.3 OPTIONS WINDOW
+When you click ”Timecourse Options” sub menu in Options Menu (Figure 3.18), options window (Figure 6.2)
+appears with the defaults used from the icatb_defaults.m. There are three categories in the left list box like
+
+Model Time course, ICA Time course” and Event Average. The explanation of each option in the list box is
+explained below:
+• Model Time course:
+o Normalize Model Timecourse: Model time course is normalized and the ICA time course is used
+as a reference.
+o Linear detrend Model Time course: Linear trend is removed in model time course.
+• ICA Time course:
+o Detrend Number: ICA time course is detrended with the number specified in popup control.
+o Flip ICA Time course: ICA time course is flipped.
+o Smoothing Parameter: ICA time course is smoothed if the option is set to ’Yes’.
+o Smoothing Value: ICA time course is smoothed using the value specified in edit control.
+• Event Average:
+o Window size in seconds: Window size to display the event average of ICA time course.
+o Interpolation factor: Factor to interpolate the ICA time course.
+When you click OK button, the values in the controls are used and the time courses are plotted in the
+expanded view of time course (Figure 3.18). Cancel button closes the figure window. Default button uses the
+defaults from icatb_defaults.m file.
+
+Figure 6.3: Defaults GUI
+
+6.4 DEFAULTS GUI
+
+You could invoke the defaults GUI (Figure 6.3) when you click on Defaults button in group ICA main window.
+Use groupica command to invoke the group ICA main window. The following are the options:
+• Colors - You could change the graphics background and foreground colors by entering RGB values in a
+3 element vector. You should enter values within the range [0, 1]. Option is provided to select the
+colors interactively when you right click on an edit box.
+• Fonts - Font style and size defaults.
+• Component image defaults - Defaults like image format, zip compression and centering the images
+based on the spatial distribution could be set.
+• Mask - Options are available to use the first scan of all subjects or all scans of all subjects to generate
+the default mask. You could also do an additional check to remove the constant fMRI time series from
+the mask.
+• SPM Stats - SPM statistics defaults that are done at the end of the group stats step could be set.
+• FFT - You could change the spectra defaults that are used during the group comparison of timecourses.
+• Other - Other defaults like conserving disk space, detrend number, maximum RAM available and
+writing analysis files in directories could be set.
+6.5 REGULAR EXPRESSIONS
+Regular expressions are used for pattern matching. Some of the regular expressions are given below:
+• \w+ - Match strings containing alphabets, numerals or underscore characters like M8710345,
+M8710g45_aod, etc.
+• ^Study\w+ - Match strings that start with ‘Study’ followed by alpha numerals or underscore characters.
+• \<\d\> - Match strings containing exactly one numeral like 1, 2, etc.
+• aod.* - Match strings that contain ‘aod’ followed by zero or more characters.
+• aod.+ - Match strings that contain ‘aod’ followed by one or more characters.
+• ^S1.*V1$ - Match strings that start with ‘S1’ and end with ‘V1’.
+Figure 6.4: Interactive Figure Window
+6.6 INTERACTIVE FIGURE WINDOW
+Interactive figure window is used to select a directory, file or files for performing the group ICA. Figure 6.4
+shows the file selection window with the ability to select more than one file. The explanation for each user
+interface control in the figure is explained below:
+• Directory text box shows the current directory or you can edit the text box to specify the directory.
+When enter key is pressed the sub-folders on the left list box are displayed and also the files or folders
+on the right list box are displayed.
+• Directory History shows the history of the directories recently visited in the MATLAB along with the
+path for the GIFT.
+• Back button is used to return to the previous folder in the same drive.
+• Filter button resets the filter text box to *.
+• Filter text box filters the files based on the text entered. If you want to list files with different patterns,
+separate them with semi-colon as delimiter.
+• File numbers edit box adjacent to filter text box is used to enter the file numbers for a 4D Nifti file.
+
+Drives show the drives available for the Windows operating system except the floppy drive. For other
+operating systems the root directory is displayed.
+• Sub-folders list box shows sub-folders in the left list box.
+• Files or sub-folders list box plotted on the right shows files in the current directory. In case of directory
+selection, sub-folders in the current directory will be displayed.
+• Ed button is used to edit the files.
+• Reset refreshes the drives in the Windows operating system and de-selects all the files or directories
+previously selected. It is also used to enable the Select-all button.
+• Expand lists files in expanded mode.
+• Select-All selects all the files in the current working directory depending on the filter specified.
+• OK closes the figure window when the entries on the right list box are selected.
+6.7 GIFT STARTUP
+You can add GIFT paths in a gift_startup.m file in the sequence you want and add this M file on MATLAB path.
+gift_startup.m will be executed when you run gift.m file. You can add the following statements in
+gift_startup.m file:
+addpath 'C:\GroupICATv4.0a\icatb'
+addpath 'C:\GroupICATv4.0a\icatb\icatb_analysis_functions'
+addpath 'C:\GroupICATv4.0a\icatb\icatb_analysis_functions\icatb_algorithms'
+addpath 'C:\GroupICATv4.0a\icatb\icatb_batch_files'
+addpath 'C:\GroupICATv4.0a\icatb\icatb_display_functions'
+addpath 'C:\GroupICATv4.0a\icatb\icatb_helpManual'
+addpath 'C:\GroupICATv4.0a\icatb\icatb_helper_functions'
+addpath 'C:\GroupICATv4.0a\icatb\icatb_io_data_functions'
+addpath 'C:\GroupICATv4.0a\icatb\icatb_spm8_files'
+addpath 'C:\GroupICATv4.0a\icatb\icatb_scripts'
+addpath 'C:\GroupICATv4.0a\icatb\icatb_templates
+
+6.8 ALGORITHM TABLE
