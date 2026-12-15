@@ -908,10 +908,12 @@ Stats are run.
   <p><em>Figure 3.36: ICASSO GUI.</em></p>
 </div
 
+
 <div align="center">
-  <img src="./Fig/F41.png" alt="Alt text" width="600">
+  <img src="./Fig/F41.png" alt="Alt text" width="500">
   <p><em>Figure 3.37: ICASSO Results.</em></p>
 </div
+
 
 3.13.2 Mancovan
 Mancovan toolbox is based on the paper (E. Allen, E. Erhardt, E. Damaraju, W. Gruner, J. Segall, R.
@@ -931,15 +933,18 @@ step is explained below:
   <p><em>Figure 3.38: Mancovan Toolbox.</em></p>
 </div
 
+
 <div align="center">
   <img src="./Fig/F43.png" alt="Alt text" width="600">
   <p><em>Figure 3.39: Setup Mancova Design.</em></p>
 </div
 
+
 <div align="center">
   <img src="./Fig/F44.png" alt="Alt text" width="600">
   <p><em>Figure 3.40: Add Covariates.</em></p>
 </div
+
 
 Create design matrix
 When you click on Create Design Matrix button, a figure window will open to select the ICA
