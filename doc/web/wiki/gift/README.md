@@ -265,9 +265,11 @@ o	Results summary - Results are summarized using HTML or PDF report. Report incl
 
 Figure 3.1: Group ICA/IVA Toolbox
 
+
 ![](./Fig/F6.jpg)
 
 Figure 3.2: GIFT Toolbox
+
 
 3.9	ANALYSIS FUNCTIONS
 
@@ -295,9 +297,11 @@ Note: If the auto fill data reduction steps drop down box is set to ’No’ aft
 
 Figure 3.3: Initial Parameter Window
 
+
 ![](./Fig/F8.png)
 
 Figure 3.4: Setup ICA Defaults
+
 Setup ICA Defaults
 •	’Select Type Of Data Pre-processing’ - Data is pre-processed prior to the first data reduction. Options are discussed below: 
 o	’Remove Mean Per Timepoint’ - At each time point, image mean is removed.
@@ -312,6 +316,7 @@ o	’Select Mask’ - You can specify a mask containing the selected regions for
 ![](./Fig/F9.png)
 
 Figure 3.5: PCA Options
+
 
 •	’Select Type Of PCA’ - There are five options like ’Standard’, ’Expectation Maximization’, ’SVD’, ‘MPOWIT’ and ‘STP’. PCA options window (Figure 3.5) will change depending on the type of PCA selected. 
 o	Standard 
@@ -383,13 +388,16 @@ Note:
 
 Figure 3.6: Completed parameters window
 
+
 ![](./Fig/F11.png)
 
 Figure 3.7: ICA Options
 
+
 ![](./Fig/F12.png)
 
 Figure 3.8: Run Analysis
+
 
 3.9.2 Run Analysis
 Run Analysis is the step used to perform the group ICA on fMRI data.
@@ -486,13 +494,15 @@ contained within this window.
 
 Figure 3.9: Analysis Info
 
+
 ![](./Fig/F14.png)
 
 Figure 3.10: Display GUI
 
-![](./Fig/F15.png)
+
 
 3.10 VISUALIZATION METHODS
+
 3.10.1 Display GUI
 GIFT contains three main ways of visualizing the components after analysis like the Component
 Explorer, the Composite Viewer and the Orthogonal Viewer. These three visualization options can be
@@ -546,9 +556,11 @@ You can change this setting to not use the slices based on the anatomical data b
 USE_DEFAULT_SLICE_RANGE variable value to 1 and specify the slices you want to plot in variable
 SLICE_RANGE.
 
-![](./Fig/F16.png)
+
+![](./Fig/F15.png)
 
 Figure 3.11: Display defaults
+
 
 3.10.1.1 Component Explorer
 • Component Explorer is used to display all components of a particular viewing set. Therefore,
@@ -565,16 +577,20 @@ components and one transiently related component. The task related components sh
 activation in the visual cortex. The act of classifying components becomes more difficult with
 more complex tasks and is the motivation for adding the sorting option.
 
-![](./Fig/F17.png)
+![](./Fig/F16.png)
 
 Figure 3.12: Component Explorer
+
+
 3.10.2 Subject Component Explorer
 • Displays a specific component for all subjects, sessions, mean etc.
 • When you click Subject button, the ’Component Number’ user interface control will be enabled.
 • Click Display button. Figure 3.13 shows the component ’002’ of all the entries in the ’viewing set’.
 
+![](./Fig/F17.png)
 
 Figure 3.13: Subject Component Explorer
+
 
 3.10.3 Orthogonal Explorer
 • Orthogonal viewer is used to look at a component and compare it to the functional data.
@@ -588,19 +604,28 @@ the selected voxel will be displayed. The maximum voxel and the location will be
 command prompt. Option (Click on ”Options” menu) is provided in the Figure 3.14 to enter the
 voxel (real world coordinates) instead of navigating around the brain.
 
+![](./Fig/F18.png)
+
 Figure 3.14: Orthogonal Explorer
 
+
 3.10.4 Composite Viewer
+
 Composite viewer is used to look at multiple components of interest. Use the component explorer to
 find the task related components. In the ’Component Number’ user interface control, select the two
 components that are task related. At most five different components can be overlaid on one another.
 We used anatomical image ch2bet.nii from folder icatb/icatb_templates. Slices -40:4:72 mm are
 selected (Figure 3.11). When you click Display button, Figure 3.15 will open in a new window.
 
+![](./Fig/F19.png)
+
 Figure 3.15: Composite Viewer
 
 
+![](./Fig/F20.png)
+
 Figure 3.16: Selected parameters for sorting the components temporally.
+
 
 3.11 SORTING COMPONENTS
 Sorting is a way to classify the components. The components can be sorted either spatially or temporally. For every independent component spatial maps and time courses are generated. Temporal sorting is a way to compare the model’s time course with the ICA time course whereas spatial sorting classifies the components by comparing the component’s image with the template. When you click Component button, ’Sort Components’ popup box will be enabled. Select ’Yes’ for ’Sort Components’. Click Display button then a figure (Figure 3.16) will open in a new window. We have implemented three different types of sorting criteria like Correlation, Kurtosis and Multiple Linear Regression (MLR). MLR can be a very useful method in separating the two task related components. First, temporal sorting is explained followed by spatial sorting. The following are the steps involved in sorting components:
