@@ -904,13 +904,13 @@ completed, subsequent group ICA analysis steps like Back Reconstruction, Scaling
 Stats are run.
 
 <div align="center">
-  <img src="./Fig/F40.png" alt="Alt text" width="600">
+  <img src="./Fig/F40.png" alt="Alt text" width="300">
   <p><em>Figure 3.36: ICASSO GUI.</em></p>
 </div
 
 
 <div align="center">
-  <img src="./Fig/F41.png" alt="Alt text" width="500">
+  <img src="./Fig/F41.png" alt="Alt text" width="300">
   <p><em>Figure 3.37: ICASSO Results.</em></p>
 </div
 
