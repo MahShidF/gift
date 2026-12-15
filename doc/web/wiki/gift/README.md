@@ -261,11 +261,11 @@ o	Toolboxes
 o	Results summary - Results are summarized using HTML or PDF report. Report includes ICASSO plots, components (maps, timecourses and spectra), statistics on beta weights obtained from temporal sorting, kurtosis values of components, FNC correlations and FNC values of spatial maps. To get accurate values for spectra, you need to set EXPERIMENTAL_TR in icatb_defaults.m for your experiment before doing group ICA.
 
  
-![](./Fig/F2.jpg)
+![](./Fig/F5.jpg)
 
 Figure 3.1: Group ICA/IVA Toolbox
 
-
+![](./Fig/F6.jpg)
 
 Figure 3.2: GIFT Toolbox
 
@@ -291,10 +291,12 @@ o	Note: If you have selected Constrained ICA (Spatial) and GIG-ICA algorithms, t
 
 Note: If the auto fill data reduction steps drop down box is set to ’No’ after entering the prefix, check the numbers for principal components by clicking the ”Setup-ICA Defaults” menu. (Figure 3.4).
 
- 
+ ![](./Fig/F7.jpg)
 
 Figure 3.3: Initial Parameter Window
- 
+
+![](./Fig/F8.jpg)
+
 Figure 3.4: Setup ICA Defaults
 Setup ICA Defaults
 •	’Select Type Of Data Pre-processing’ - Data is pre-processed prior to the first data reduction. Options are discussed below: 
@@ -306,8 +308,11 @@ o	‘Variance Normalization’ - At each voxel, time-series is linearly detrende
 o	‘Default Mask’ - Mask is calculated using all the files for subjects and sessions or only the first file for each subject and session depending upon the variable DEFAULT_MASK_OPTION value in defaults. Boolean AND operation is done to include the voxels that surpass the mean of each subject’s session.
 	Note: By default first file for each subject session is selected because using all the files is time consuming. You can use all the files for each subject and session by setting variable DEFAULT_MASK_OPTION value to ‘all_files’. 
 o	’Select Mask’ - You can specify a mask containing the selected regions for the analysis. This mask must be in Analyze or Nifti format.
- 
+
+![](./Fig/F9.jpg)
+
 Figure 3.5: PCA Options
+
 •	’Select Type Of PCA’ - There are five options like ’Standard’, ’Expectation Maximization’, ’SVD’, ‘MPOWIT’ and ‘STP’. PCA options window (Figure 3.5) will change depending on the type of PCA selected. 
 o	Standard 
 	’Do You Want To Stack Datasets?’ - Options are ’Yes’ and ’No’.
@@ -373,11 +378,17 @@ Figure 3.6 shows the completed parameters window. Press Done button after select
 Note:
 •	Different analyses for the same functional data can be run by copying subject and parameter files to a different directory.
 •	All the parameters can also be entered by using an input file (3.14.1) or using the GICA command line (Section 3.15). Batch option is very useful for analyzing large data-sets.
- 
+
+![](./Fig/F10.jpg)
+
 Figure 3.6: Completed parameters window
- 
+
+![](./Fig/F11.jpg)
+
 Figure 3.7: ICA Options
- 
+
+![](./Fig/F12.jpg)
+
 Figure 3.8: Run Analysis
 
 3.9.2 Run Analysis
@@ -439,7 +450,7 @@ Initialization
 • sesInfo = icatb_runAnalysis(sesInfo, 6); % Scaling components
 • sesInfo = icatb_runAnalysis(sesInfo, 7); % Group Stats
 • sesInfo = icatb_runAnalysis(sesInfo, 8); % Resume interrupted analysis
-Group ICA/IVA Of fMRI Toolbox
+
 • Option is provided in the GIFT to run a particular data reduction step. This is useful when a
 particular data reduction step was already done and you would like to go to the next step without
 re-running the earlier step.
@@ -470,10 +481,17 @@ Analysis Info contains the information about the parameters, data reduction and 
 the analysis is done, click on the Analysis Info button on the GIFT main window and select the
 parameter file that you want to look at. Then a figure (Figure 3.9) will pop up showing the information
 contained within this window.
-Group ICA/IVA Of fMRI Toolbox
+
+![](./Fig/F13.jpg)
+
 Figure 3.9: Analysis Info
+
+![](./Fig/F14.jpg)
+
 Figure 3.10: Display GUI
-Group ICA/IVA Of fMRI Toolbox
+
+![](./Fig/F15.jpg)
+
 3.10 VISUALIZATION METHODS
 3.10.1 Display GUI
 GIFT contains three main ways of visualizing the components after analysis like the Component
@@ -505,7 +523,7 @@ regressor information for temporal sorting. Select ’Design Matrix’ for selec
 temporal sorting. There are three options for selecting design matrix like ’Same regressors for all
 subjects and sessions’, ’Different regressors over sessions’, ’Different regressors for subjects and
 sessions’. The options are explained below:
-Group ICA/IVA Of fMRI Toolbox
+
 – ’Same regressors for all subjects and sessions’ - The regressors used will be the same over
 data-sets. This will open a figure window for selecting SPM design matrix.
 – ’Different regressors over sessions’ - The regressors used will be the same over subjects but
@@ -527,8 +545,11 @@ Explorer and Composite Viewer.
 You can change this setting to not use the slices based on the anatomical data by setting
 USE_DEFAULT_SLICE_RANGE variable value to 1 and specify the slices you want to plot in variable
 SLICE_RANGE.
-Group ICA/IVA Of fMRI Toolbox
+
+![](./Fig/F16.jpg)
+
 Figure 3.11: Display defaults
+
 3.10.1.1 Component Explorer
 • Component Explorer is used to display all components of a particular viewing set. Therefore,
 ’Component Number’ control (Figure 3.10) will be disabled for this visualization method.
@@ -543,15 +564,18 @@ components of interest and take a note. With this data-set you should find two t
 components and one transiently related component. The task related components show
 activation in the visual cortex. The act of classifying components becomes more difficult with
 more complex tasks and is the motivation for adding the sorting option.
-Group ICA/IVA Of fMRI Toolbox
+
+![](./Fig/F17.jpg)
+
 Figure 3.12: Component Explorer
 3.10.2 Subject Component Explorer
 • Displays a specific component for all subjects, sessions, mean etc.
 • When you click Subject button, the ’Component Number’ user interface control will be enabled.
 • Click Display button. Figure 3.13 shows the component ’002’ of all the entries in the ’viewing set’.
-Group ICA/IVA Of fMRI Toolbox
+
+
 Figure 3.13: Subject Component Explorer
-Group ICA/IVA Of fMRI Toolbox
+
 3.10.3 Orthogonal Explorer
 • Orthogonal viewer is used to look at a component and compare it to the functional data.
 • Figure 3.14 shows one of the task related components.
@@ -563,16 +587,19 @@ time course for the maximum voxel (red), minimum voxel (dotted red) and the sele
 the selected voxel will be displayed. The maximum voxel and the location will be printed to the
 command prompt. Option (Click on ”Options” menu) is provided in the Figure 3.14 to enter the
 voxel (real world coordinates) instead of navigating around the brain.
+
 Figure 3.14: Orthogonal Explorer
-Group ICA/IVA Of fMRI Toolbox
+
 3.10.4 Composite Viewer
 Composite viewer is used to look at multiple components of interest. Use the component explorer to
 find the task related components. In the ’Component Number’ user interface control, select the two
 components that are task related. At most five different components can be overlaid on one another.
 We used anatomical image ch2bet.nii from folder icatb/icatb_templates. Slices -40:4:72 mm are
 selected (Figure 3.11). When you click Display button, Figure 3.15 will open in a new window.
+
 Figure 3.15: Composite Viewer
-Group ICA/IVA Of fMRI Toolbox
+
+
 Figure 3.16: Selected parameters for sorting the components temporally.
 
 3.11 SORTING COMPONENTS
@@ -771,7 +798,7 @@ _icasso_results.mat. This MAT file contains the following variables:
 • A - Mixing matrix.
 • W - Un-mixing matrix.
 • S - Source signal.
-Group ICA/IVA Of fMRI Toolbox 58
+
 Since ICASSO uses clustering of components and there is no constraint in ICASSO on the number of
 components within each cluster. A cluster containing more components than runs might combine
 components from different functional areas. Also the mixing coefficients of centrotype might come from
@@ -779,9 +806,11 @@ different runs which might not be desirable as well. To avoid this stable run es
 estimates are calculated using stability index, minimum and maximum cluster size. After the ICASSO step is
 completed, subsequent group ICA analysis steps like Back Reconstruction, Scaling Components and Group
 Stats are run.
+
 Figure 3.36: ICASSO GUI
-Group ICA/IVA Of fMRI Toolbox 59
+
 Figure 3.37: ICASSO Results
+
 3.13.2 Mancovan
 Mancovan toolbox is based on the paper (E. Allen, E. Erhardt, E. Damaraju, W. Gruner, J. Segall, R.
 Silva, M. Havlicek, S. Rachakonda, J. Fries, R.Kalyanam, A. Michael, J. Turner, T. Eichele, S.
@@ -793,10 +822,14 @@ To invoke the toolbox, select “Mancovan” under “Toolboxes” menu (Figure 
 invoke toolbox using mancovan_toolbox at the command prompt. Mancovan toolbox (Figure 3.38)
 is divided into four parts like create design matrix, setup features, run mancova and display. Each
 step is explained below:
-Group ICA/IVA Of fMRI Toolbox 60
+
+
 Figure 3.38: Mancovan Toolbox
+
+
 Figure 3.39: Setup Mancova Design
-Group ICA/IVA Of fMRI Toolbox 61
+
+
 Figure 3.40: Add Covariates
 Create design matrix
 When you click on Create Design Matrix button, a figure window will open to select the ICA
@@ -858,7 +891,7 @@ spectra.
 o FNC Correlations - Subject specific timecourses will be detrended and despiked using
 3dDespike (AFNI, 1995), then filtered using a fifth-order Butterworth low-pass filter with
 a high frequency cutoff of 0.15 Hz. You could turn off the default options, if you don’t
-Group ICA/IVA Of fMRI Toolbox 63
+
 want to do pre-processing on the timecourses. There is an option to remove the
 variance associated with the covariates when you select “Regress Covariates” option.
 You could specify the motion parameters (rp*txt) from SPM realign or other motion
@@ -871,8 +904,9 @@ parameters like mask and offset information is stored in sm_stats\mancovan*resul
 • Timecourses spectra - Spectra information is stored in
 spectra_stats\mancovan*results*spectra*mat.
 • FNC correlations - FNC correlations are stored in fnc_stats\*mancovan_results_fnc.mat.
+
 Figure 3.41: Setup Features
-Group ICA/IVA Of fMRI Toolbox 64
+
 Figure 3.42: Mancova Setup Defaults
 Run Mancovan
 Select the mancovan parameter file which was created after the end of setup features step. A figure
@@ -885,7 +919,8 @@ covariates are shown in the listbox on the left hand side. In the middle listbox
 interest and for each selected covariate you could optionally remove variance associated with the other
 covariates (right listbox). After the selection is done, mancova is done on each feature. Multivariate and
 univariate test results (‘MULT’ and ‘UNI’) are saved in the *stats\*mancovan*results*mat files.
-Group ICA/IVA Of fMRI Toolbox 65
+
+
 3.43: Run mancovan GUI
 Display Mancovan
 When you click Display button (Figure 3.38), Figure 3.44 will open.
@@ -896,7 +931,7 @@ You can interactively browse using mouse within each slice. Low frequency and hi
 limits are used to compute fALFF values.
 • Multivariate results - Significant results of covariates will be plotted in a matrix of dimensions
 covariates by components (Figure 3.47).
-Group ICA/IVA Of fMRI Toolbox • Univariate results - Univariate results of age covariate are shown for each feature in Figures
+ • Univariate results - Univariate results of age covariate are shown for each feature in Figures
 Figure 3.48-Figure 3.51 . Un-corrected p < 0.05 threshold is used. Description of each plot is
 shown below:
 o Spatial maps – In the top row of the plot (Figure 3.48), composite maps of significant
@@ -920,33 +955,36 @@ connectogram of the FNC univariate results is shown in Figure 3.50. By default, 
 components of all data-sets is used to plot the thumbnails of the spatial maps.
 Note: Option is now provided to export mancova results to HTML or PDF file when you click on
 menu “Results Summary” (Figure 3.44).
-66
+
 1
 -Sign(t)log10(p) is defined as follows: -log(p) transforms the p-values so that larger values are associated with higher
 significance of a given contrast, allowing smaller p-values on the colourbar. We multiply -log10(p) by the sign of the
-corresponding contrast's t-statistic in order to indicate the directionality of the test result. For example, suppose we are
-performing a two sample ttest with Group1 (N1=50) vs Group2 (N2=50), t-statistic=5, DF=98, and p-value=0.0001. -
+corresponding contrast's t-statistic in order to indicate the directionality of the test result. For example, suppose we are performing a two sample ttest with Group1 (N1=50) vs Group2 (N2=50), t-statistic=5, DF=98, and p-value=0.0001. -
 Sign(t)log10(p) will be -3.999 indicating that Group1's variable values of interest is significantly less than Group2's.
-Group ICA/IVA Of fMRI Toolbox 67
+
 Figure 3.44: Mancovan display GUI
-Group ICA/IVA Of fMRI Toolbox 68
+
 Figure 3.45: T-map and Spectra
-Group ICA/IVA Of fMRI Toolbox 69
+
 Figure 3.46: FNC correlations
-Group ICA/IVA Of fMRI Toolbox 70
+
 Figure 3.47: Multivariate Results
+
 Figure 3.48: Spatial maps univariate results
-Group ICA/IVA Of fMRI Toolbox 71
+
 3.49: FNC univariate results
-Group ICA/IVA Of fMRI Toolbox 72
+
 3.50: Connectogram of FNC univariate results
-Group ICA/IVA Of fMRI Toolbox 73
+
 Figure 3.51: Spectra univariate results
-Group ICA/IVA Of fMRI Toolbox 74
+
 Figure 3.52: Temporal dFNC Toolbox
+
 Figure 3.53: Temporal dFNC Setup Analysis
+
 Figure 3.54: Temporal dFNC Defaults
-Group ICA/IVA Of fMRI Toolbox 75
+
+
 3.13.3 Temporal dFNC
 Temporal dynamic FNC toolbox (dFNC) is used to study function network connectivity dynamics
 using the component timecourses. dFNC toolbox computes windowed correlation matrices from
@@ -989,7 +1027,8 @@ After completing the parameters selection, use Run (Figure 3.53) to run the dyna
 correlation matrices are saved for each subject in variable FNCdyn in file prefix_sub_*_results.mat.
 dFNC parameters are saved in variable dfncInfo in file prefix_dfnc.mat where prefix is the same prefix
 you gave during the ICA analysis.
-Group ICA/IVA Of fMRI Toolbox 77
+
+
 Figure 3.55: Postprocessing
 Post-processing
 Figure 3.55 will open when you click on Post-processing button (Figure 3.55). Before proceeding
@@ -999,15 +1038,14 @@ number of subjects by number of covariates. Post-processing is divided into two 
 standard dFNC and meta state dFNC. Options in each panel are explained as follows:
 Standard dFNC: Prior to K-means clustering on all subject time windows and connectivity pairs,
 time windows were sub-sampled for each subject and only those windows with local maxima in
-functional connectivity variance are chosen (E. Allen, E. Damaraju, S. M. Plis, E. Erhardt, T. Eichele,
-Group ICA/IVA Of fMRI Toolbox and V. D.Calhoun, 2012). K-means is computed on the subject exemplars. “Cluster options” menu
+functional connectivity variance are chosen (E. Allen, E. Damaraju, S. M. Plis, E. Erhardt, T. Eichele, and V. D.Calhoun, 2012). K-means is computed on the subject exemplars. “Cluster options” menu
 contains options to run k-means multiple times, change distance metric, set maximum number of
 iterations and number of reference data-sets for using gap statistic. Option is provided to estimate
 the number of clusters using Gap statistic and Silhouette algorithms. To speed up the process,
 estimate clusters step is done only on the subject exemplars. If you skip this part, enter the number
 of k-means clusters in the edit box. Resulting centroids are used in the initialization of k-means on
 the windowed FNC correlations across all subjects.
-78
+
 Meta states dFNC: Meta state dynamics method (Robyn L. Miller, 2016) relies on reducing the
 number of windowed FNC correlations to a few components/clusters using methods like k-means,
 temporal ICA, spatial ICA and PCA (User specified). Dynamic FNC correlations are basically
@@ -1041,14 +1079,16 @@ will be shown similar to Figure 3.58.
 Note: HTML report is created in html directory when you click on ”HTML” menu in display GUI shown
 below.
 Figure 3.56: Display dFNC Results
-Group ICA/IVA Of fMRI Toolbox 80
+
 Figure 3.57: Average standard deviation of FNC Spectra across subjects
+
 Figure 3.58: Cluster centroid
-Group ICA/IVA Of fMRI Toolbox 81
+
 Figure 3.59: State Vector Stats
+
 Figure 3.60: State vector for each subject
 Stats
-Group ICA/IVA Of fMRI Toolbox 82
+
 Option is now provided to compute statistics on median of dFNC correlations when you click on Stats
 button (Figure 3.52). The following are the parameters in Figure 3.61:
 “Select design criteria” – Options are “one sample t-test”, “two sample t-test” and “paired t-test”. When
@@ -1060,10 +1100,11 @@ ttest_results.mat. Median of dFNC correlations and state vector stats informatio
 suffix cluster_stats.mat. To view the results in a web browser, click on “HTML results” menu (Figure 3.61).
 Note: T-tests are done on meta-state metrics and also summarized in the HTML report. Option to use
 select threshold criteria (FDR or un-corrected) and threshold are available in “Stats-Defaults” menu.
+
 Figure 3.61: dFNC Stats GUI
-Group ICA/IVA Of fMRI Toolbox 83
+
 Figure 3.62: Spatial dFNC Toolbox
-Group ICA/IVA Of fMRI Toolbox 84
+
 Figure 3.63: Setup spatial dFNC
 3.13.4 Spatial dFNC
 We now provide an option to do dynamic functional connectivity using the component maps. Spatial dFNC
@@ -1098,7 +1139,7 @@ decreased and large subjects are analyzed.
 components to be extracted from the data using the IVA-GL algorithm.
 • “Enter number of times IVA is run” - Stability analysis using MST (3.9.1) is done if more than one
 IVA run is selected.
-Group ICA/IVA Of fMRI Toolbox 85
+
 After you click on Run button (Figure 3.63), IVA-GL analysis is performed on all windows and data-sets. File
 with suffix _sdfnc.mat is written to the analysis output directory. Back-reconstructed IVA components are
 written for each data-set in *sub*results*mat. Also, voxel-wise univariate component t-maps across all
@@ -1126,25 +1167,28 @@ values as computed in MIStdVals.
 • ttest_results – Two sample t-test is computed between groups at each window.
 Write HTML Report
 All the spatial dFNC results discussed above are summarized in HTML page and shown in web browser.
+
 Figure 3.65 shows one of the component t-map across all data-sets and windows. T-test results at each
 window are shown in Figure 3.66. KL divergence results are summarized in Figure 3.67.
+
 Figure 3.65: T-map across all data-sets and windows
-Group ICA/IVA Of fMRI Toolbox 87
+
 Figure 3.66: Two sample t-test between groups at each window
 Figure 3.67: KL divergence between sequential windows for each group
-Group ICA/IVA Of fMRI Toolbox 3.13.5 Noise cloud
-88
+3.13.5 Noise cloud
+
 Noise cloud uses both spatial and temporal features to identify noise/artifact components from the
 specified components. This toolbox is based on https://github.com/vsoch/noisecloud. SPM toolbox must
 be installed on path in order to proceed with the noise cloud. To invoke the toolbox, use noisecloud_gui or
 select noise cloud from the toolboxes drop down box in the GIFT (Figure 3.2).
+
 Figure 3.68: Noise Cloud
 Noise cloud toolbox is divided into two panels like training and testing. Each option is explained below:
 Training set: Select known subject component spatial maps and timecourses in the training data
 parameters. You could select multiple subject component nifti files (*sub*comp*nii). Number of total
 components (subjects x components) must match when selecting training timecourses (*sub*time*nii).
 You could optionally remove the variance associated with the motion parameters from the timecourses in
-Group ICA/IVA Of fMRI Toolbox 89
+
 “Regress Covariates” option. Enter experimental TR in seconds. You need to select labels associated with
 the training set. Labels must be specified in a text file containing zeros and ones where ones correspond to
 noise and zeros correspond to component networks. For example, if you selected 10 subjects each
@@ -1176,7 +1220,7 @@ o 1 - Maximize performance.
 o 2 - Use less memory.
 o 3 - User specified settings will be selected based on the PCA options.
 • which_analysis - Options are 1, 2 and 3.
-Group ICA/IVA Of fMRI Toolbox 90
+
 o 1 - Group ICA is run only once. If you have set NUM_RUNS_GICA to more than 1, ICA is run
 multiple times and averaged across ICA runs. Better options to do stability analysis are
 ICASSO or MST.
@@ -1394,7 +1438,7 @@ The display parameters in the input file are as follows:
 • outputDir - Directory where the component images are located.
 • compNumbers - Component numbers to plot.
 • structFile - All the component images will be overlaid on this anatomical file.
-Group ICA/IVA Of fMRI Toolbox 95
+
 • returnValue - Variable used for plotting activations or deactivations or activations and deactivations
 on spatial map. There are four options like 1, 2, 3 and 4.
 o 1 - ‘Positive and Negative’
@@ -1421,7 +1465,7 @@ of sessions will be set to 1.
 – 4 - One way anova between the regressors
 – 5 - Two way anova where groups and regressors are used as independent variables
 – 6 - Multiple Regression
-Group ICA/IVA Of fMRI Toolbox 96
+
 • groupInfo - Variable containing information about the groups. This variable must be a cell array of size
 number of groups by 3. Each row must contain a name for group, subject numbers and session
 numbers. You can also use commands like load(’c:\healthy.asc’) in place of subject or session
@@ -1451,8 +1495,8 @@ parameters text file and userInputFile is the batch file.
 Batch template for mancova is located at icatb\icatb_batch_files\input_mancovan.m. The following are
 the variables:
 • outputDir - Output directory to place the analysis results.
-Group ICA/IVA Of fMRI Toolbox • ica_param_file - Full path to ICA parameter file.
-97
+• ica_param_file - Full path to ICA parameter file.
+
 • features - Options are spatial maps, timecourses spectra and FNC correlations.
 • covariates - Enter covariates information in a cell array of dimensions no. of covariates by 4. The four
 columns are covariate name, type, vector and transformation function. You could use file name
@@ -1476,7 +1520,7 @@ the variables:
 • comp_network_names - Component networks. Enter name followed by values where values are
 component numbers. The names information will be used in future release for advanced plotting.
 • TR - TR of the experiment in seconds.
-Group ICA/IVA Of fMRI Toolbox 98
+
 • dfnc_params – Parameters used for despiking and filtering. Option is also provided to use L1
 regularization when computing dFNC correlations.
 3.15 GICA COMMAND LINE
@@ -1508,14 +1552,16 @@ reduction files.
 images are written in Analyze or Nifti format with the suffix _agg__component_ica_.
 • Back reconstruction step file - After back reconstruction step, the information is stored in a MAT file
 with the suffix _ica_br.
-Group ICA/IVA Of fMRI Toolbox • Calibrate step file - After scaling, the information is stored in a MAT file with the suffix _ica_c.
-99
+• Calibrate step file - After scaling, the information is stored in a MAT file with the suffix _ica_c.
+
 • Component map file - Component maps are stored with the suffix _component_ica_ in Analyze or
 Nifti format. Subject component maps are stored as *sub*component_ica*nii.
 • Component time course file - Component time course for a particular data-set is stored with the suffix
 _timecourses_ica_ in Analyze or Nifti format.
 Note: To load the image files, use icatb_loadData(file_name).
+
 Figure 3.69: Source Based Morphometry
+
 3.17 SOURCE BASED MORPHOMETRY
 Source Based Morphometry (SBM) is a multivariate tool to study the gray matter differences between
 the patients and controls (A. Caprihan, C. Abbott, J. Yamamoto, G. D. Pearlson, N. Bizzozero, J. Sui, and
@@ -1525,7 +1571,7 @@ data into subject loading coefficients and component maps. It is similar to doin
 session analysis in the GIFT except the timepoints are subject images. To invoke SBM (Figure 3.69),
 type sbm or groupica smri at the MATLAB command prompt. The following are the differences
 between the GIFT and SBM:
-Group ICA/IVA Of fMRI Toolbox 100
+
 • Setup ICA - Default mask used in the SBM includes voxels greater than or equal to 1% of mean of
 the data.
 • Display - Subject explorer is excluded in the display GUI.
@@ -1544,8 +1590,9 @@ coefficients file (*group*coeff*). Figure 3.70 will open after selecting the loa
 enter categorical covariates for anova and continuous covariates for multiple regression. Please see
 Section 3.13.2 for adding covariates. When you click on Calculate button, statistics summary text
 (*stats*summary*txt) file will be written to the disk.
-Group ICA/IVA Of fMRI Toolbox 101
+
 Figure 3.70: SBM Stats GUI
+
 3.18 INDEPENDENT VECTOR ANALYSIS
 IVA-GL is based on a two-step procedure using IVA with multivariate Gaussian priors (IVA-G) (M.
 Anderson, T. Adali and X.-L. Li, 2012) and IVA algorithm with a Laplacian prior (T. Kim, H. T. Attias, S.-Y. Lee,
@@ -1560,9 +1607,10 @@ weights from the group PCA. We confirm our findings using a simulated data-set (
 shows individual subject components from a simulation and estimated subject components using IVA-GL.
 Bottom row shows components estimated using IVA-L algorithm with group PCA initialization. IVA-L using
 weights from the group PCA is comparable to IVA-GL (Figure 3.72).
-Group ICA/IVA Of fMRI Toolbox 102
+
 Figure 3.71: IVA Analysis
-Group ICA/IVA Of fMRI Toolbox 103
+
+
 3.72: IVA Simulation
 3.19 DISPLAY TOOLS
 Display tools like ‘Image Viewer’, ‘Component Explorer’, ‘Composite Viewer’, ‘Orthogonal Explorer’,
@@ -1578,7 +1626,7 @@ described in Section 3.10.1. We selected ‘Render’ for option “Select displ
 selected for rendering is icatb_templates\render_single_subj.mat (Statistical Parameteric Mapping, 1991).
 It is advised not to convert images to Z-scores if you are using T-maps. Figure 3.74 shows two task-related
 components and a transiently task related component from visuomotor task in a composite plot. Also,
-Group ICA/IVA Of fMRI Toolbox 104
+
 orthogonal slices are shown in Figure 3.75. You could also invoke ‘Image Viewer’ using the following
 commands:
 • Montage:
@@ -1597,11 +1645,14 @@ Orthogonal viewer gives user the options to move the cursor interactively around
 use right click on the figure (Figure 3.75), context menu is shown which lets you set the voxel position in
 millimeters, go to maximum voxel for each component or voxels where maximum number of components
 are found.
+
 Figure 3.73: Image Viewer GUI
-Group ICA/IVA Of fMRI Toolbox 105
+
 Figure 3.74: Rendered Image
+
 Figure 3.75: Composite ortho-slices
-Group ICA/IVA Of fMRI Toolbox 106
+
+
 Figure 3.76: Component Viewer GUI
 3.19.2 Component Viewer
 Component viewer displays orthogonal slices of the selected viewing set and mean with standard error of
@@ -1618,13 +1669,13 @@ than higher limit are used respectively.
 preferred. If your design is event related or resting state, it is preferred not to average timecourses across
 sessions.
 “Select Results Format” – Option is now provided to export results to HTML or PDF file.
-Group ICA/IVA Of fMRI Toolbox 107
+
 Figure 3.77: Component Viewer
 3.19.3 Network Summary
 Network summary tool lets you organize components by network names. Optionally, you could also
 provide FNC matrix. FNC matrix is a 2D numeric array containing correlations and is of dimensions
 components by components. The following GUI will open and the options in the GUI are shown below:
-Group ICA/IVA Of fMRI Toolbox 108
+
 Figure 3.78: Network summary GUI
 • Add components: Enter network name and select components corresponding to the network name
 (Similar to ‘Add Components’ button in Figure 3.41).
@@ -1646,7 +1697,7 @@ Figure 3.79: Composite ortho-slices
 2 Components are plotted in a circle and are color coded based on the network names. Correlations are plotted using bezier
 curves (Komarov, 2013) and color of the curves is based on the colormap defined at the bottom. Component spatial maps are
 plotted outside the circle in sagittal view.
-Group ICA/IVA Of fMRI Toolbox 110
+
 Figure 3.80: Connectogram of FNC correlations
 
 4 PROCESS INVOLVED IN GROUP ICA
@@ -1938,7 +1989,7 @@ objectives in optimization for source separation with application to fMRI analys
 Institute, 2017.
 
 6 APPENDIX
-120
+
 6.1 EXPERIMENTAL PARADIGMS
 The GIFT contains an example data-set which employs visuomotor paradigm (Figure 6.1). The paradigm
 contains two identical but spatially offset, periodic, visual stimuli, shifted by 20 seconds from one another.
@@ -2032,6 +2083,7 @@ distribution.
 – 3 - Scaling in Timecourses
 – 4 - Scaling in Maps and Timecourses
 
+
 Figure 6.2: Timecourse Options
 
 6.3 OPTIONS WINDOW
@@ -2055,6 +2107,7 @@ o Interpolation factor: Factor to interpolate the ICA time course.
 When you click OK button, the values in the controls are used and the time courses are plotted in the
 expanded view of time course (Figure 3.18). Cancel button closes the figure window. Default button uses the
 defaults from icatb_defaults.m file.
+
 
 Figure 6.3: Defaults GUI
 
