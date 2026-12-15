@@ -265,7 +265,7 @@ o	Results summary - Results are summarized using HTML or PDF report. Report incl
 
 Figure 3.1: Group ICA/IVA Toolbox
 
-![](./Fig/F6.png)
+![](./Fig/F6.jpg)
 
 Figure 3.2: GIFT Toolbox
 
