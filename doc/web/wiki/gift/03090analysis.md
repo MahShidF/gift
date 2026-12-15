@@ -1,5 +1,6 @@
 3.9	ANALYSIS FUNCTIONS
 
+
 3.9.1	Setup ICA  Analysis
 
 When you click Setup ICA button (Figure 3.2), Setup ICA GUI (Figure 3.3) will open after you have selected the output directory for the analysis. Setup ICA is the GUI used for entering parameters required for group ICA. Figure 3.3 shows the main user interface controls. Some of the parameters are plotted in ”Setup ICA-Defaults” menu (Figure 3.4). It is recommended that after entering the parameters in the main figure window parameters plotted in menu be changed. The parameters are explained below:
@@ -20,11 +21,16 @@ o	Note: If you have selected Constrained ICA (Spatial) and GIG-ICA algorithms, t
 
 Note: If the auto fill data reduction steps drop down box is set to ’No’ after entering the prefix, check the numbers for principal components by clicking the ”Setup-ICA Defaults” menu. (Figure 3.4).
 
- 
+<div align="center">
+  <img src="./Fig/F7.png" alt="Alt text" width="600">
+  <p><em>Figure 3.3: Initial Parameter Window.</em></p>
+</div>
 
-Figure 3.3: Initial Parameter Window
- 
-Figure 3.4: Setup ICA Defaults
+<div align="center">
+  <img src="./Fig/F8.png" alt="Alt text" width="600">
+  <p><em>Figure 3.4: Setup ICA Defaults.</em></p>
+</div>
+
 Setup ICA Defaults
 •	’Select Type Of Data Pre-processing’ - Data is pre-processed prior to the first data reduction. Options are discussed below: 
 o	’Remove Mean Per Timepoint’ - At each time point, image mean is removed.
@@ -35,8 +41,12 @@ o	‘Variance Normalization’ - At each voxel, time-series is linearly detrende
 o	‘Default Mask’ - Mask is calculated using all the files for subjects and sessions or only the first file for each subject and session depending upon the variable DEFAULT_MASK_OPTION value in defaults. Boolean AND operation is done to include the voxels that surpass the mean of each subject’s session.
 	Note: By default first file for each subject session is selected because using all the files is time consuming. You can use all the files for each subject and session by setting variable DEFAULT_MASK_OPTION value to ‘all_files’. 
 o	’Select Mask’ - You can specify a mask containing the selected regions for the analysis. This mask must be in Analyze or Nifti format.
- 
-Figure 3.5: PCA Options
+
+<div align="center">
+  <img src="./Fig/F9.png" alt="Alt text" width="600">
+  <p><em>Figure 3.5: PCA Options.</em></p>
+</div>
+
 •	’Select Type Of PCA’ - There are five options like ’Standard’, ’Expectation Maximization’, ’SVD’, ‘MPOWIT’ and ‘STP’. PCA options window (Figure 3.5) will change depending on the type of PCA selected. 
 o	Standard 
 	’Do You Want To Stack Datasets?’ - Options are ’Yes’ and ’No’.
@@ -102,60 +112,120 @@ Figure 3.6 shows the completed parameters window. Press Done button after select
 Note:
 •	Different analyses for the same functional data can be run by copying subject and parameter files to a different directory.
 •	All the parameters can also be entered by using an input file (3.14.1) or using the GICA command line (Section 3.15). Batch option is very useful for analyzing large data-sets.
- 
-Figure 3.6: Completed parameters window
- 
-Figure 3.7: ICA Options
- 
-Figure 3.8: Run Analysis
-3.9.2	Run Analysis
 
-Run Analysis is the step used to perform the group ICA on fMRI data. 
-•	The parameter file required for the analysis should be selected (*ica_parameter_info.mat). This file is the same file where you entered all the analysis information. Once the parameter file is selected, a figure (Figure 3.8) will pop up showing the options for run analysis. The options are as follows:
-o	’All***’ - All the group ICA steps are run at once. The analysis can also be run by selecting steps from ’Parameter Initialization’ to ’Group Stats’ in order. 
-o	’Resume’ - Resume option is used to handle interrupted analysis. Resume option also detects changes in the user input and runs the appropriate group ICA steps. For example, if you changed back-reconstruction approach resume option runs the steps from back-reconstruction to group stats. Resume option is currently disabled if you have run analysis in parallel. 
-o	’Parameter Initialization’ - All the variables that are needed later on or during the analysis are declared and initialized. A parameter error check is also preformed to try and catch errors before the group analysis begins.
-o	’Data Reduction’ – Depending on the number of data reduction steps and number of data-sets, there is difference in how the common group PCA space is obtained. Please see Section 4.1 for more information. Each reduced data is saved in a MAT file and will be used in both ICA and back reconstruction steps. 
-o	’Calculate ICA’ - The concatenated data from the data reduction step is used and the aggregate ICA components are saved in both MAT and Analyze (or Nifti) format. 
-o	’Back Reconstruction’ - For ’GICA’, ’GICA2’ and ’GICA3’, the aggregate components and the results from data reduction are used to compute the individual subject components. ’Spatial-temporal Regression’ - The aggregate components and the original data are used to compute the individual subject components. The individual subject components are saved in Analyze (or Nifti) format. 
-o	’Calibrating Components’ - By default, components are in arbitrary units. Components are scaled to percent signal change, Z-scores, scaling in timecourses or scaling in maps and timecourses. 
-o	’Group Stats’ -  The individual back reconstructed components are used to compute a mean spatial map and time course, a standard deviation spatial map and time course and a t-statistic spatial map. The time course used for the t-statistic component is the mean time course. These group stats components are calculated for each session and are saved in Analyze (or Nifti) format. Results during each of the steps are printed to the MATLAB command window. After the analysis is completed, Display GUI (Figure 3.10) will open automatically for visualizing components.
-•	Group PCA Performance Settings - There are three options like ’Maximize Performance’, ’Less Memory Usage’ and ’User Specified Settings’. Best match for each option is selected based on the variable MAX_AVAILABLE_RAM. 
-o	’Maximize Performance’ - Reduced data-sets from the first data reduction step are stacked by default.
-o	’Less Memory Usage’ – Small groups of data-sets are loaded at a time in a memory.
-o	’User Specified Settings’ - User specified PCA options are selected.
+<div align="center">
+  <img src="./Fig/F10.png" alt="Alt text" width="600">
+  <p><em>Figure 3.6: Completed parameters window.</em></p>
+</div>
+
+<div align="center">
+  <img src="./Fig/F11.png" alt="Alt text" width="600">
+  <p><em>Figure 3.7: ICA Options.</em></p>
+</div>
+
+<div align="center">
+  <img src="./Fig/F12.png" alt="Alt text" width="600">
+  <p><em>Figure 3.8: Run Analysis.</em></p>
+</div>
+
+
+3.9.2 Run Analysis
+Run Analysis is the step used to perform the group ICA on fMRI data.
+• The parameter file required for the analysis should be selected (*ica_parameter_info.mat). This
+file is the same file where you entered all the analysis information. Once the parameter file is
+selected, a figure (Figure 3.8) will pop up showing the options for run analysis. The options are
+as follows:
+o ’All***’ - All the group ICA steps are run at once. The analysis can also be run by
+selecting steps from ’Parameter Initialization’ to ’Group Stats’ in order.
+o ’Resume’ - Resume option is used to handle interrupted analysis. Resume option also
+detects changes in the user input and runs the appropriate group ICA steps. For
+example, if you changed back-reconstruction approach resume option runs the steps
+from back-reconstruction to group stats. Resume option is currently disabled if you have
+run analysis in parallel.
+o ’Parameter Initialization’ - All the variables that are needed later on or during the
+analysis are declared and initialized. A parameter error check is also preformed to try
+and catch errors before the group analysis begins.
+o ’Data Reduction’ – Depending on the number of data reduction steps and number of
+data-sets, there is difference in how the common group PCA space is obtained. Please
+see Section 4.1 for more information. Each reduced data is saved in a MAT file and will
+be used in both ICA and back reconstruction steps.
+Group ICA/IVA Of fMRI Toolbox
+o ’Calculate ICA’ - The concatenated data from the data reduction step is used and the
+aggregate ICA components are saved in both MAT and Analyze (or Nifti) format.
+o ’Back Reconstruction’ - For ’GICA’, ’GICA2’ and ’GICA3’, the aggregate components and
+the results from data reduction are used to compute the individual subject components.
+’Spatial-temporal Regression’ - The aggregate components and the original data are
+used to compute the individual subject components. The individual subject components
+are saved in Analyze (or Nifti) format.
+o ’Calibrating Components’ - By default, components are in arbitrary units. Components
+are scaled to percent signal change, Z-scores, scaling in timecourses or scaling in maps
+and timecourses.
+o ’Group Stats’ - The individual back reconstructed components are used to compute a
+mean spatial map and time course, a standard deviation spatial map and time course
+and a t-statistic spatial map. The time course used for the t-statistic component is the
+mean time course. These group stats components are calculated for each session and
+are saved in Analyze (or Nifti) format. Results during each of the steps are printed to the
+MATLAB command window. After the analysis is completed, Display GUI (Figure 3.10)
+will open automatically for visualizing components.
+• Group PCA Performance Settings - There are three options like ’Maximize Performance’, ’Less
+Memory Usage’ and ’User Specified Settings’. Best match for each option is selected based on
+the variable MAX_AVAILABLE_RAM.
+o ’Maximize Performance’ - Reduced data-sets from the first data reduction step are
+stacked by default.
+o ’Less Memory Usage’ – Small groups of data-sets are loaded at a time in a memory.
+o ’User Specified Settings’ - User specified PCA options are selected.
 Note:
-•	All the analysis information is stored in the _results.log file. This file gets appended each time the analysis is run with the same prefix for the output files.
-•	Run analysis steps can also be accessed from the command line.
-•	load(param_file); % Load parameter file (*ica*param*mat) 
-•	sesInfo = icatb_runAnalysis(sesInfo, 1); % Run All Steps 
-•	sesInfo = icatb_runAnalysis(sesInfo, 2); % Parameter Initialization 
-•	sesInfo = icatb_runAnalysis(sesInfo, 3); % Data Reduction 
-•	sesInfo = icatb_runAnalysis(sesInfo, 4); % ICA 
-•	sesInfo = icatb_runAnalysis(sesInfo, 5); % Back reconstruction 
-•	sesInfo = icatb_runAnalysis(sesInfo, 6); % Scaling components 
-•	sesInfo = icatb_runAnalysis(sesInfo, 7); % Group Stats
-•	sesInfo = icatb_runAnalysis(sesInfo, 8); % Resume interrupted analysis
-•	Option is provided in the GIFT to run a particular data reduction step. This is useful when a particular data reduction step was already done and you would like to go to the next step without re-running the earlier step.
-•	load(param_file); % Load parameter file (*ica*param*mat) sesInfo.reductionStepsToRun = 2;  %Run 2nd reduction only
-•	sesInfo = icatb_runAnalysis(sesInfo, 3); % Call Data Reduction
-•	You could also switch between PCA types using command line. For example, the first data reduction could be done using standard PCA and the memory intensive second data reduction could be done using MPOWIT algorithm.
-•	load(param_file); % Load parameter file (*ica*param*mat)
-•	%% Run 1st data reduction using Standard PCA
-•	sesInfo.pcaType = ’standard’; % Standard PCA sesInfo.reductionStepsToRun = 1; % First reduction 
-•	sesInfo = icatb_runAnalysis(sesInfo, 3); % Call data reduction
+• All the analysis information is stored in the _results.log file. This file gets appended each time the
+analysis is run with the same prefix for the output files.
+• Run analysis steps can also be accessed from the command line.
+• load(param_file); % Load parameter file (*ica*param*mat)
+• sesInfo = icatb_runAnalysis(sesInfo, 1); % Run All Steps
+• sesInfo = icatb_runAnalysis(sesInfo, 2); % Parameter
+Initialization
+• sesInfo = icatb_runAnalysis(sesInfo, 3); % Data Reduction
+• sesInfo = icatb_runAnalysis(sesInfo, 4); % ICA
+• sesInfo = icatb_runAnalysis(sesInfo, 5); % Back reconstruction
+• sesInfo = icatb_runAnalysis(sesInfo, 6); % Scaling components
+• sesInfo = icatb_runAnalysis(sesInfo, 7); % Group Stats
+• sesInfo = icatb_runAnalysis(sesInfo, 8); % Resume interrupted analysis
 
-•	%% Run 2nd data reduction using MPOWIT 
-•	sesInfo.pcaType = ’mpowit’; % MPOWIT
-•	sesInfo.reductionStepsToRun = 2; % Second reduction
-•	sesInfo=icatb_runAnalysis(sesInfo, 3); % Call data reduction
-• By default, the component spatial maps and time courses will be written as Nifti files. You have the option to compress image files according to their viewing set name like subject 1 session 1, mean for session 1, etc. The variable used for compressing files is ZIP_IMAGE_FILES (Appendix 6.2).
-3.9.3	Analysis Info
+• Option is provided in the GIFT to run a particular data reduction step. This is useful when a
+particular data reduction step was already done and you would like to go to the next step without
+re-running the earlier step.
+• load(param_file); % Load parameter file (*ica*param*mat)
+sesInfo.reductionStepsToRun = 2; %Run 2nd reduction only
+• sesInfo = icatb_runAnalysis(sesInfo, 3); % Call Data
+Reduction
+• You could also switch between PCA types using command line. For example, the first data
+reduction could be done using standard PCA and the memory intensive second data reduction
+could be done using MPOWIT algorithm.
+• load(param_file); % Load parameter file (*ica*param*mat)
+• %% Run 1st data reduction using Standard PCA
+• sesInfo.pcaType = ’standard’; % Standard PCA
+sesInfo.reductionStepsToRun = 1; % First reduction
+• sesInfo = icatb_runAnalysis(sesInfo, 3); % Call data
+reduction
+• %% Run 2nd data reduction using MPOWIT
+• sesInfo.pcaType = ’mpowit’; % MPOWIT
+• sesInfo.reductionStepsToRun = 2; % Second reduction
+• sesInfo=icatb_runAnalysis(sesInfo, 3); % Call data
+reduction
+• By default, the component spatial maps and time courses will be written as Nifti files. You have
+the option to compress image files according to their viewing set name like subject 1 session 1,
+mean for session 1, etc. The variable used for compressing files is ZIP_IMAGE_FILES (Appendix
+6.2).
+3.9.3 Analysis Info
+Analysis Info contains the information about the parameters, data reduction and the output files. Once
+the analysis is done, click on the Analysis Info button on the GIFT main window and select the
+parameter file that you want to look at. Then a figure (Figure 3.9) will pop up showing the information
+contained within this window.
 
-Analysis Info contains the information about the parameters, data reduction and the output files. Once the analysis is done, click on the Analysis Info button on the GIFT main window and select the parameter file that you want to look at. Then a figure (Figure 3.9) will pop up showing the information contained within this window.
+<div align="center">
+  <img src="./Fig/F13.png" alt="Alt text" width="600">
+  <p><em>Figure 3.9: Analysis Info.</em></p>
+</div>
 
- 
-Figure 3.9: Analysis Info
- 
-Figure 3.10: Display GUI
-3.10	VISUALIZATION METHODS
+<div align="center">
+  <img src="./Fig/F14.png" alt="Alt text" width="600">
+  <p><em>Figure 3.10: Display GUI.</em></p>
+</div>
