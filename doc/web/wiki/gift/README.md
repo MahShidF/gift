@@ -612,7 +612,7 @@ command prompt. Option (Click on ”Options” menu) is provided in the Figure 3
 voxel (real world coordinates) instead of navigating around the brain.
 
 
-![](./Fig/F18.jpg)
+![](./Fig/F18.png)
 
 Figure 3.14: Orthogonal Explorer
 
