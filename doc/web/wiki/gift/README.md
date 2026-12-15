@@ -261,7 +261,7 @@ o	Toolboxes
 o	Results summary - Results are summarized using HTML or PDF report. Report includes ICASSO plots, components (maps, timecourses and spectra), statistics on beta weights obtained from temporal sorting, kurtosis values of components, FNC correlations and FNC values of spatial maps. To get accurate values for spectra, you need to set EXPERIMENTAL_TR in icatb_defaults.m for your experiment before doing group ICA.
 
  
-![](./Fig/F5.png)
+![](./Fig/F5.jpg)
 
 Figure 3.1: Group ICA/IVA Toolbox
 
