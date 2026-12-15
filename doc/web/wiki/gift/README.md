@@ -386,6 +386,7 @@ Note:
 •	Different analyses for the same functional data can be run by copying subject and parameter files to a different directory.
 •	All the parameters can also be entered by using an input file (3.14.1) or using the GICA command line (Section 3.15). Batch option is very useful for analyzing large data-sets.
 
+
 ![](./Fig/F10.png)
 
 Figure 3.6: Completed parameters window
@@ -491,6 +492,7 @@ Analysis Info contains the information about the parameters, data reduction and 
 the analysis is done, click on the Analysis Info button on the GIFT main window and select the
 parameter file that you want to look at. Then a figure (Figure 3.9) will pop up showing the information
 contained within this window.
+
 
 ![](./Fig/F13.png)
 
