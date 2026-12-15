@@ -7,7 +7,7 @@
 <div align="center">
   <table>
     <tr>
-      <td align="center"><img src="./Fig/F1.png" alt="Part A" width="350"></td>
+      <td align="center"><img src=(./Fig/F1.png) alt="Part A" width="350"></td>
       <td align="center"><img src="./Fig/F2.png" alt="Part B" width="350"></td>
     </tr>
   </table>
