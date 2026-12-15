@@ -1,8 +1,8 @@
 # Group ICA/IVA of fMRI Toolbox (GIFT) Manual
 ### The GIFT Documentation Team
 
-<!--  ![](./Fig/F1.jpg)
-<!--  ![](./Fig/F2.jpg)
+//  ![](./Fig/F1.jpg)
+//  ![](./Fig/F2.jpg)
 
 <div align="center">
   <table>
