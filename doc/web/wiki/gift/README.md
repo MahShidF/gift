@@ -611,7 +611,7 @@ the selected voxel will be displayed. The maximum voxel and the location will be
 command prompt. Option (Click on ”Options” menu) is provided in the Figure 3.14 to enter the
 voxel (real world coordinates) instead of navigating around the brain.
 
-![](./Fig/F18.png)
+![](./Fig/F18.jpg)
 
 Figure 3.14: Orthogonal Explorer
 
