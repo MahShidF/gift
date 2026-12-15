@@ -1108,7 +1108,7 @@ Sign(t)log10(p) will be -3.999 indicating that Group1's variable values of inter
 </div
 
 <div align="center">
-  <img src="./Fig/F52.jpg" alt="Alt text" width="600">
+  <img src="./Fig/F52.png" alt="Alt text" width="600">
   <p><em>Figure 3.48: Spatial maps univariate results.</em></p>
 </div
 
@@ -1118,7 +1118,7 @@ Sign(t)log10(p) will be -3.999 indicating that Group1's variable values of inter
 </div
 
 <div align="center">
-  <img src="./Fig/F54.png" alt="Alt text" width="600">
+  <img src="./Fig/F54.jpg" alt="Alt text" width="600">
   <p><em>3.50: Connectogram of FNC univariate results.</em></p>
 </div
 
@@ -1827,7 +1827,12 @@ weights from the group PCA is comparable to IVA-GL (Figure 3.72).
   <p><em>Figure 3.71: IVA Analysis.</em></p>
 </div
 
-3.72: IVA Simulation
+<div align="center">
+  <img src="./Fig/F76.png" alt="Alt text" width="600">
+  <p><em>3.72: IVA Simulation.</em></p>
+</div
+  
+
 3.19 DISPLAY TOOLS
 Display tools like ‘Image Viewer’, ‘Component Explorer’, ‘Composite Viewer’, ‘Orthogonal Explorer’,
 ‘Component Viewer’ and ‘Group Networks’ are available. ‘Component Explorer’, ‘Orthogonal Explorer’ and
@@ -1862,22 +1867,22 @@ millimeters, go to maximum voxel for each component or voxels where maximum numb
 are found.
 
 <div align="center">
-  <img src="./Fig/F76.png" alt="Alt text" width="600">
+  <img src="./Fig/F77.png" alt="Alt text" width="600">
   <p><em>Figure 3.73: Image Viewer GUI.</em></p>
 </div
 
 <div align="center">
-  <img src="./Fig/F77.png" alt="Alt text" width="600">
+  <img src="./Fig/F78.png" alt="Alt text" width="600">
   <p><em>Figure 3.74: Rendered Image.</em></p>
 </div
 
 <div align="center">
-  <img src="./Fig/F78.png" alt="Alt text" width="600">
+  <img src="./Fig/F79.png" alt="Alt text" width="600">
   <p><em>Figure 3.75: Composite ortho-slices.</em></p>
 </div
 
 <div align="center">
-  <img src="./Fig/F79.png" alt="Alt text" width="600">
+  <img src="./Fig/F80.png" alt="Alt text" width="600">
   <p><em>Figure 3.76: Component Viewer GUI.</em></p>
 </div
 
@@ -1898,7 +1903,7 @@ sessions.
 “Select Results Format” – Option is now provided to export results to HTML or PDF file.
 
 <div align="center">
-  <img src="./Fig/F80.png" alt="Alt text" width="600">
+  <img src="./Fig/F81.png" alt="Alt text" width="600">
   <p><em>Figure 3.77: Component Viewer.</em></p>
 </div
 
@@ -1908,7 +1913,7 @@ provide FNC matrix. FNC matrix is a 2D numeric array containing correlations and
 components by components. The following GUI will open and the options in the GUI are shown below:
 
 <div align="center">
-  <img src="./Fig/F81.png" alt="Alt text" width="600">
+  <img src="./Fig/F82.png" alt="Alt text" width="600">
   <p><em>Figure 3.78: Network summary GUI.</em></p>
 </div
 
@@ -1930,7 +1935,7 @@ Figure 3.80 show composite orthogonal views, connectogram of FNC correlations an
 slices.
 
 <div align="center">
-  <img src="./Fig/F82.png" alt="Alt text" width="600">
+  <img src="./Fig/F83.png" alt="Alt text" width="600">
   <p><em>Figure 3.79: Composite ortho-slices.</em></p>
 </div
 
@@ -1939,7 +1944,7 @@ curves (Komarov, 2013) and color of the curves is based on the colormap defined 
 plotted outside the circle in sagittal view.
 
 <div align="center">
-  <img src="./Fig/F83.png" alt="Alt text" width="600">
+  <img src="./Fig/F84.png" alt="Alt text" width="600">
   <p><em>Figure 3.80: Connectogram of FNC correlations.</em></p>
 </div
 
@@ -2248,7 +2253,7 @@ stimulus is presented. fMRI data from this paradigm, when analyzed with standard
 different task-related components (one in left visual and motor cortex, one in right visual and motor cortex).
 
 <div align="center">
-  <img src="./Fig/F83.png" alt="Alt text" width="600">
+  <img src="./Fig/F85.png" alt="Alt text" width="600">
   <p><em>Figure 6.1: Visuomotor Paradim.</em></p>
 </div
   
@@ -2334,7 +2339,7 @@ distribution.
 – 4 - Scaling in Maps and Timecourses
 
 <div align="center">
-  <img src="./Fig/F84.png" alt="Alt text" width="600">
+  <img src="./Fig/F86.png" alt="Alt text" width="600">
   <p><em>Figure 6.2: Timecourse Options.</em></p>
 </div
 
@@ -2362,7 +2367,7 @@ expanded view of time course (Figure 3.18). Cancel button closes the figure wind
 defaults from icatb_defaults.m file.
 
 <div align="center">
-  <img src="./Fig/F85.png" alt="Alt text" width="600">
+  <img src="./Fig/F87.png" alt="Alt text" width="600">
   <p><em>Figure 6.3: Defaults GUI.</em></p>
 </div
 
@@ -2395,7 +2400,7 @@ M8710g45_aod, etc.
 • ^S1.*V1$ - Match strings that start with ‘S1’ and end with ‘V1’.
 
 <div align="center">
-  <img src="./Fig/F86.png" alt="Alt text" width="600">
+  <img src="./Fig/F88.png" alt="Alt text" width="600">
   <p><em>Figure 6.4: Interactive Figure Window.</em></p>
 </div
   
