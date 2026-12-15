@@ -903,18 +903,15 @@ estimates are calculated using stability index, minimum and maximum cluster size
 completed, subsequent group ICA analysis steps like Back Reconstruction, Scaling Components and Group
 Stats are run.
 
-
 <div align="center">
-  <img src="./Fig/F40.png" alt="Alt text" width="300">
+  <img src="./Fig/F40.png" alt="Alt text" width="600">
   <p><em>Figure 3.36: ICASSO GUI.</em></p>
-</div
-
+</div>
 
 <div align="center">
-  <img src="./Fig/F41.png" alt="Alt text" width="300">
+  <img src="./Fig/F41.png" alt="Alt text" width="600">
   <p><em>Figure 3.37: ICASSO Results.</em></p>
 </div
-
 
 
 3.13.2 Mancovan
