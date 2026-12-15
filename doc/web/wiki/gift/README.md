@@ -379,15 +379,15 @@ Note:
 •	Different analyses for the same functional data can be run by copying subject and parameter files to a different directory.
 •	All the parameters can also be entered by using an input file (3.14.1) or using the GICA command line (Section 3.15). Batch option is very useful for analyzing large data-sets.
 
-![](./Fig/F10.jpg)
+![](./Fig/F10.png)
 
 Figure 3.6: Completed parameters window
 
-![](./Fig/F11.jpg)
+![](./Fig/F11.png)
 
 Figure 3.7: ICA Options
 
-![](./Fig/F12.jpg)
+![](./Fig/F12.png)
 
 Figure 3.8: Run Analysis
 
@@ -482,15 +482,15 @@ the analysis is done, click on the Analysis Info button on the GIFT main window 
 parameter file that you want to look at. Then a figure (Figure 3.9) will pop up showing the information
 contained within this window.
 
-![](./Fig/F13.jpg)
+![](./Fig/F13.png)
 
 Figure 3.9: Analysis Info
 
-![](./Fig/F14.jpg)
+![](./Fig/F14.png)
 
 Figure 3.10: Display GUI
 
-![](./Fig/F15.jpg)
+![](./Fig/F15.png)
 
 3.10 VISUALIZATION METHODS
 3.10.1 Display GUI
@@ -546,7 +546,7 @@ You can change this setting to not use the slices based on the anatomical data b
 USE_DEFAULT_SLICE_RANGE variable value to 1 and specify the slices you want to plot in variable
 SLICE_RANGE.
 
-![](./Fig/F16.jpg)
+![](./Fig/F16.png)
 
 Figure 3.11: Display defaults
 
@@ -565,7 +565,7 @@ components and one transiently related component. The task related components sh
 activation in the visual cortex. The act of classifying components becomes more difficult with
 more complex tasks and is the motivation for adding the sorting option.
 
-![](./Fig/F17.jpg)
+![](./Fig/F17.png)
 
 Figure 3.12: Component Explorer
 3.10.2 Subject Component Explorer
