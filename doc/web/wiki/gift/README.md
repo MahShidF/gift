@@ -272,15 +272,15 @@ o	Toolboxes
 	Spatial dFNC – Dynamic FNC is computed in space using the mutual information between component maps. Please see Section 3.13.4 for more information.
 o	Results summary - Results are summarized using HTML or PDF report. Report includes ICASSO plots, components (maps, timecourses and spectra), statistics on beta weights obtained from temporal sorting, kurtosis values of components, FNC correlations and FNC values of spatial maps. To get accurate values for spectra, you need to set EXPERIMENTAL_TR in icatb_defaults.m for your experiment before doing group ICA.
 
- 
-![](./Fig/F5.jpg)
+<div align="center">
+  <img src="./Fig/F5.jpg" alt="Alt text" width="600">
+  <p><em>Figure 3.1: Group ICA/IVA Toolbox.</em></p>
+</div>
 
-Figure 3.1: Group ICA/IVA Toolbox
-
-
-![](./Fig/F6.jpg)
-
-Figure 3.2: GIFT Toolbox
+<div align="center">
+  <img src="./Fig/F6.jpg" alt="Alt text" width="600">
+  <p><em>Figure 3.2: GIFT Toolbox.</em></p>
+</div>
 
 
 3.9	ANALYSIS FUNCTIONS
@@ -306,15 +306,15 @@ o	Note: If you have selected Constrained ICA (Spatial) and GIG-ICA algorithms, t
 
 Note: If the auto fill data reduction steps drop down box is set to ’No’ after entering the prefix, check the numbers for principal components by clicking the ”Setup-ICA Defaults” menu. (Figure 3.4).
 
- ![](./Fig/F7.png)
+<div align="center">
+  <img src="./Fig/F7.png" alt="Alt text" width="600">
+  <p><em>Figure 3.3: Initial Parameter Window.</em></p>
+</div>
 
-Figure 3.3: Initial Parameter Window
-
-
-![](./Fig/F8.png)
-
-Figure 3.4: Setup ICA Defaults
-
+<div align="center">
+  <img src="./Fig/F8.png" alt="Alt text" width="600">
+  <p><em>Figure 3.4: Setup ICA Defaults.</em></p>
+</div>
 
 Setup ICA Defaults
 •	’Select Type Of Data Pre-processing’ - Data is pre-processed prior to the first data reduction. Options are discussed below: 
@@ -327,10 +327,10 @@ o	‘Default Mask’ - Mask is calculated using all the files for subjects and s
 	Note: By default first file for each subject session is selected because using all the files is time consuming. You can use all the files for each subject and session by setting variable DEFAULT_MASK_OPTION value to ‘all_files’. 
 o	’Select Mask’ - You can specify a mask containing the selected regions for the analysis. This mask must be in Analyze or Nifti format.
 
-![](./Fig/F9.png)
-
-Figure 3.5: PCA Options
-
+<div align="center">
+  <img src="./Fig/F9.png" alt="Alt text" width="600">
+  <p><em>Figure 3.5: PCA Options.</em></p>
+</div>
 
 •	’Select Type Of PCA’ - There are five options like ’Standard’, ’Expectation Maximization’, ’SVD’, ‘MPOWIT’ and ‘STP’. PCA options window (Figure 3.5) will change depending on the type of PCA selected. 
 o	Standard 
@@ -398,20 +398,20 @@ Note:
 •	Different analyses for the same functional data can be run by copying subject and parameter files to a different directory.
 •	All the parameters can also be entered by using an input file (3.14.1) or using the GICA command line (Section 3.15). Batch option is very useful for analyzing large data-sets.
 
+<div align="center">
+  <img src="./Fig/F10.png" alt="Alt text" width="600">
+  <p><em>Figure 3.6: Completed parameters window.</em></p>
+</div>
 
-![](./Fig/F10.png)
+<div align="center">
+  <img src="./Fig/F11.png" alt="Alt text" width="600">
+  <p><em>Figure 3.7: ICA Options.</em></p>
+</div>
 
-Figure 3.6: Completed parameters window
-
-
-![](./Fig/F11.png)
-
-Figure 3.7: ICA Options
-
-
-![](./Fig/F12.png)
-
-Figure 3.8: Run Analysis
+<div align="center">
+  <img src="./Fig/F12.png" alt="Alt text" width="600">
+  <p><em>Figure 3.8: Run Analysis.</em></p>
+</div>
 
 
 3.9.2 Run Analysis
@@ -505,17 +505,15 @@ the analysis is done, click on the Analysis Info button on the GIFT main window 
 parameter file that you want to look at. Then a figure (Figure 3.9) will pop up showing the information
 contained within this window.
 
+<div align="center">
+  <img src="./Fig/F13.png" alt="Alt text" width="600">
+  <p><em>Figure 3.9: Analysis Info.</em></p>
+</div>
 
-![](./Fig/F13.png)
-
-Figure 3.9: Analysis Info
-
-
-
-![](./Fig/F14.png)
-
-Figure 3.10: Display GUI
-
+<div align="center">
+  <img src="./Fig/F14.png" alt="Alt text" width="600">
+  <p><em>Figure 3.10: Display GUI.</em></p>
+</div>
 
 
 3.10 VISUALIZATION METHODS
@@ -573,11 +571,10 @@ You can change this setting to not use the slices based on the anatomical data b
 USE_DEFAULT_SLICE_RANGE variable value to 1 and specify the slices you want to plot in variable
 SLICE_RANGE.
 
-
-![](./Fig/F15.png)
-
-Figure 3.11: Display defaults
-
+<div align="center">
+  <img src="./Fig/F15.png" alt="Alt text" width="600">
+  <p><em>Figure 3.11: Display defaults.</em></p>
+</div>
 
 3.10.1.1 Component Explorer
 • Component Explorer is used to display all components of a particular viewing set. Therefore,
@@ -594,21 +591,20 @@ components and one transiently related component. The task related components sh
 activation in the visual cortex. The act of classifying components becomes more difficult with
 more complex tasks and is the motivation for adding the sorting option.
 
-
-![](./Fig/F16.png)
-
-Figure 3.12: Component Explorer
-
+<div align="center">
+  <img src="./Fig/F16.png" alt="Alt text" width="600">
+  <p><em>Figure 3.12: Component Explorer.</em></p>
+</div>
 
 3.10.2 Subject Component Explorer
 • Displays a specific component for all subjects, sessions, mean etc.
 • When you click Subject button, the ’Component Number’ user interface control will be enabled.
 • Click Display button. Figure 3.13 shows the component ’002’ of all the entries in the ’viewing set’.
 
-
-![](./Fig/F17.png)
-
-Figure 3.13: Subject Component Explorer
+<div align="center">
+  <img src="./Fig/F17.png" alt="Alt text" width="600">
+  <p><em>Figure 3.13: Subject Component Explorer.</em></p>
+</div>
 
 
 3.10.3 Orthogonal Explorer
@@ -623,11 +619,10 @@ the selected voxel will be displayed. The maximum voxel and the location will be
 command prompt. Option (Click on ”Options” menu) is provided in the Figure 3.14 to enter the
 voxel (real world coordinates) instead of navigating around the brain.
 
-
-![](./Fig/F18.png)
-
-Figure 3.14: Orthogonal Explorer
-
+<div align="center">
+  <img src="./Fig/F18.png" alt="Alt text" width="600">
+  <p><em>Figure 3.14: Orthogonal Explorer.</em></p>
+</div>
 
 
 3.10.4 Composite Viewer
@@ -638,17 +633,15 @@ components that are task related. At most five different components can be overl
 We used anatomical image ch2bet.nii from folder icatb/icatb_templates. Slices -40:4:72 mm are
 selected (Figure 3.11). When you click Display button, Figure 3.15 will open in a new window.
 
+<div align="center">
+  <img src="./Fig/F19.png" alt="Alt text" width="600">
+  <p><em>Figure 3.15: Composite Viewer.</em></p>
+</div>
 
-![](./Fig/F19.png)
-
-Figure 3.15: Composite Viewer
-
-
-
-![](./Fig/F20.png)
-
-Figure 3.16: Selected parameters for sorting the components temporally.
-
+<div align="center">
+  <img src="./Fig/F20.png" alt="Alt text" width="600">
+  <p><em>Figure 3.16: Selected parameters for sorting the components temporally.</em></p>
+</div>
 
 
 3.11 SORTING COMPONENTS
@@ -662,37 +655,41 @@ o	Timecourse Options: When you click on sub menu ”Timecourse Options”, a new
 o	Adjust ICA: Option is provided in this sub-menu to remove the variance of other than selected regressor. When you click on sub menu ”Adjust ICA”, a list dialog box will open to select the reference function. For now select the ”right*bf(1)” time course. The ICA time course is adjusted by removing the line fit of the model with the ICA time course where model contains nuisance parameters and other than the selected reference function. After the ICA time course is adjusted the plot is shown in the expanded view time course plot (Figure 3.21). When you click on the sub menu ”Split-time courses” in ”Utilities” menu, a new figure window (Figure 3.22) showing the split of the adjusted ICA time courses will be shown. Similarly click on sub menu ”Event-Average” in ”Utilities” menu and select the ”right*bf(1)” reference function to view the event averages (Figure 3.23) of the new ICA time courses.
 Note: Event average can also be done without sorting components (Section 3.12.10). Please see Appendix 6.2 for entering regressors through a text file for large data-sets.
 
-![](./Fig/F21.png)
- 
-Figure 3.17: Components are sorted based on Multiple Regression criteria in groupings of four. 
+<div align="center">
+  <img src="./Fig/F21.png" alt="Alt text" width="600">
+  <p><em>Figure 3.17: Components are sorted based on Multiple Regression criteria in groupings of four.</em></p>
+</div>
 
-![](./Fig/F22.png)
- 
-Figure 3.18: Enlarged view of task related timecourse.
+<div align="center">
+  <img src="./Fig/F22.png" alt="Alt text" width="600">
+  <p><em>Figure 3.18: Enlarged view of task related timecourse.</em></p>
+</div>
 
+<div align="center">
+  <img src="./Fig/F23.png" alt="Alt text" width="600">
+  <p><em>Figure 3.19: Figure shows the split of the concatenated time courses of all the data-sets. Mean is calculated over all data-sets</em></p>
+</div>
 
-![](./Fig/F23.png)
- 
-Figure 3.19: Figure shows the split of the concatenated time courses of all the data-sets. Mean is calculated over all data-sets
+<div align="center">
+  <img src="./Fig/F24.png" alt="Alt text" width="600">
+  <p><em>Figure 3.20: Event average.</em></p>
+</div>
 
+<div align="center">
+  <img src="./Fig/F25.png" alt="Alt text" width="600">
+  <p><em>Figure 3.21: Enlarged view of task related timecourse after removing variance of other than the selected regressor (“right*bf(1)”).</em></p>
+</div>
 
-![](./Fig/F24.png)
-Figure 3.20: Event average
+<div align="center">
+  <img src="./Fig/F26.png" alt="Alt text" width="600">
+  <p><em>Figure 3.22: Figure shows the split of the concatenated time courses of all the data-sets after adjusting.</em></p>
+</div>
 
+<div align="center">
+  <img src="./Fig/F27.png" alt="Alt text" width="600">
+  <p><em>Figure 3.23: Figure shows the event averages of the adjusted ICA time courses.</em></p>
+</div>
 
-![](./Fig/F17.png)
- 
-Figure 3.21: Enlarged view of task related timecourse after removing variance of other than the selected regressor (“right*bf(1)”).
-
-
-![](./Fig/F17.png)
-
-Figure 3.22: Figure shows the split of the concatenated time courses of all the data-sets after adjusting.
-
-
-![](./Fig/F17.png)
-
-Figure 3.23: Figure shows the event averages of the adjusted ICA time courses.
 
 
 
