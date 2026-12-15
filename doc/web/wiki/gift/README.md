@@ -1867,12 +1867,12 @@ millimeters, go to maximum voxel for each component or voxels where maximum numb
 are found.
 
 <div align="center">
-  <img src="./Fig/F77.png" alt="Alt text" width="600">
+  <img src="./Fig/F77.jpg" alt="Alt text" width="600">
   <p><em>Figure 3.73: Image Viewer GUI.</em></p>
 </div
 
 <div align="center">
-  <img src="./Fig/F78.png" alt="Alt text" width="600">
+  <img src="./Fig/F78.jpg" alt="Alt text" width="600">
   <p><em>Figure 3.74: Rendered Image.</em></p>
 </div
 
@@ -2253,7 +2253,7 @@ stimulus is presented. fMRI data from this paradigm, when analyzed with standard
 different task-related components (one in left visual and motor cortex, one in right visual and motor cortex).
 
 <div align="center">
-  <img src="./Fig/F85.png" alt="Alt text" width="600">
+  <img src="./Fig/F85.jpg" alt="Alt text" width="600">
   <p><em>Figure 6.1: Visuomotor Paradim.</em></p>
 </div
   
