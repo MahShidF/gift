@@ -291,11 +291,11 @@ o	Note: If you have selected Constrained ICA (Spatial) and GIG-ICA algorithms, t
 
 Note: If the auto fill data reduction steps drop down box is set to ’No’ after entering the prefix, check the numbers for principal components by clicking the ”Setup-ICA Defaults” menu. (Figure 3.4).
 
- ![](./Fig/F7.jpg)
+ ![](./Fig/F7.png)
 
 Figure 3.3: Initial Parameter Window
 
-![](./Fig/F8.jpg)
+![](./Fig/F8.png)
 
 Figure 3.4: Setup ICA Defaults
 Setup ICA Defaults
@@ -309,7 +309,7 @@ o	‘Default Mask’ - Mask is calculated using all the files for subjects and s
 	Note: By default first file for each subject session is selected because using all the files is time consuming. You can use all the files for each subject and session by setting variable DEFAULT_MASK_OPTION value to ‘all_files’. 
 o	’Select Mask’ - You can specify a mask containing the selected regions for the analysis. This mask must be in Analyze or Nifti format.
 
-![](./Fig/F9.jpg)
+![](./Fig/F9.png)
 
 Figure 3.5: PCA Options
 
