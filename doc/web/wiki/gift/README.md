@@ -273,6 +273,7 @@ Figure 3.2: GIFT Toolbox
 
 3.9	ANALYSIS FUNCTIONS
 
+
 3.9.1	Setup ICA  Analysis
 
 When you click Setup ICA button (Figure 3.2), Setup ICA GUI (Figure 3.3) will open after you have selected the output directory for the analysis. Setup ICA is the GUI used for entering parameters required for group ICA. Figure 3.3 shows the main user interface controls. Some of the parameters are plotted in ”Setup ICA-Defaults” menu (Figure 3.4). It is recommended that after entering the parameters in the main figure window parameters plotted in menu be changed. The parameters are explained below:
@@ -301,6 +302,7 @@ Figure 3.3: Initial Parameter Window
 ![](./Fig/F8.png)
 
 Figure 3.4: Setup ICA Defaults
+
 
 Setup ICA Defaults
 •	’Select Type Of Data Pre-processing’ - Data is pre-processed prior to the first data reduction. Options are discussed below: 
@@ -495,6 +497,7 @@ contained within this window.
 Figure 3.9: Analysis Info
 
 
+
 ![](./Fig/F14.png)
 
 Figure 3.10: Display GUI
@@ -577,6 +580,7 @@ components and one transiently related component. The task related components sh
 activation in the visual cortex. The act of classifying components becomes more difficult with
 more complex tasks and is the motivation for adding the sorting option.
 
+
 ![](./Fig/F16.png)
 
 Figure 3.12: Component Explorer
@@ -586,6 +590,7 @@ Figure 3.12: Component Explorer
 • Displays a specific component for all subjects, sessions, mean etc.
 • When you click Subject button, the ’Component Number’ user interface control will be enabled.
 • Click Display button. Figure 3.13 shows the component ’002’ of all the entries in the ’viewing set’.
+
 
 ![](./Fig/F17.png)
 
@@ -609,6 +614,7 @@ voxel (real world coordinates) instead of navigating around the brain.
 Figure 3.14: Orthogonal Explorer
 
 
+
 3.10.4 Composite Viewer
 
 Composite viewer is used to look at multiple components of interest. Use the component explorer to
@@ -617,14 +623,17 @@ components that are task related. At most five different components can be overl
 We used anatomical image ch2bet.nii from folder icatb/icatb_templates. Slices -40:4:72 mm are
 selected (Figure 3.11). When you click Display button, Figure 3.15 will open in a new window.
 
+
 ![](./Fig/F19.png)
 
 Figure 3.15: Composite Viewer
 
 
+
 ![](./Fig/F20.png)
 
 Figure 3.16: Selected parameters for sorting the components temporally.
+
 
 
 3.11 SORTING COMPONENTS
@@ -637,21 +646,41 @@ Multiple regression sorting criteria is used to explain the temporal sorting. We
 o	Timecourse Options: When you click on sub menu ”Timecourse Options”, a new figure window will open that has options for detrending the ICA time course, model time course and options for event average. Explanation of this figure window is given in the Appendix 6.3. Leave the defaults as shown in the figure.
 o	Adjust ICA: Option is provided in this sub-menu to remove the variance of other than selected regressor. When you click on sub menu ”Adjust ICA”, a list dialog box will open to select the reference function. For now select the ”right*bf(1)” time course. The ICA time course is adjusted by removing the line fit of the model with the ICA time course where model contains nuisance parameters and other than the selected reference function. After the ICA time course is adjusted the plot is shown in the expanded view time course plot (Figure 3.21). When you click on the sub menu ”Split-time courses” in ”Utilities” menu, a new figure window (Figure 3.22) showing the split of the adjusted ICA time courses will be shown. Similarly click on sub menu ”Event-Average” in ”Utilities” menu and select the ”right*bf(1)” reference function to view the event averages (Figure 3.23) of the new ICA time courses.
 Note: Event average can also be done without sorting components (Section 3.12.10). Please see Appendix 6.2 for entering regressors through a text file for large data-sets.
+
+![](./Fig/F21.png)
  
 Figure 3.17: Components are sorted based on Multiple Regression criteria in groupings of four. 
+
+![](./Fig/F22.png)
  
-Figure 3.18: Enlarged view of task related timecourse
+Figure 3.18: Enlarged view of task related timecourse.
+
+
+![](./Fig/F23.png)
  
 Figure 3.19: Figure shows the split of the concatenated time courses of all the data-sets. Mean is calculated over all data-sets
 
- 
+
+![](./Fig/F24.png)
 Figure 3.20: Event average
+
+
+![](./Fig/F17.png)
  
 Figure 3.21: Enlarged view of task related timecourse after removing variance of other than the selected regressor (“right*bf(1)”).
-  
+
+
+![](./Fig/F17.png)
+
 Figure 3.22: Figure shows the split of the concatenated time courses of all the data-sets after adjusting.
- 
+
+
+![](./Fig/F17.png)
+
 Figure 3.23: Figure shows the event averages of the adjusted ICA time courses.
+
+
+
 3.11.2	Spatial Sorting
 
 Components can be spatially sorted by defining the regions of interest or a spatial template. Presently, there are four ways of sorting the components spatially like Multiple Regression, Correlation, Kurtosis and Maximum Voxel.
