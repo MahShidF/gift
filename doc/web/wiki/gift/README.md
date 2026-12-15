@@ -903,6 +903,7 @@ estimates are calculated using stability index, minimum and maximum cluster size
 completed, subsequent group ICA analysis steps like Back Reconstruction, Scaling Components and Group
 Stats are run.
 
+
 <div align="center">
   <img src="./Fig/F40.png" alt="Alt text" width="300">
   <p><em>Figure 3.36: ICASSO GUI.</em></p>
@@ -915,7 +916,9 @@ Stats are run.
 </div
 
 
+
 3.13.2 Mancovan
+
 Mancovan toolbox is based on the paper (E. Allen, E. Erhardt, E. Damaraju, W. Gruner, J. Segall, R.
 Silva, M. Havlicek, S. Rachakonda, J. Fries, R.Kalyanam, A. Michael, J. Turner, T. Eichele, S.
 Adelsheim, A. Bryan, J. R. Bustillo, V. P. Clark, S. Feldstein,F. M. Filbey, C. Ford, et al, 2011). This
