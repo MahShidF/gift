@@ -135,10 +135,13 @@ o	Toolboxes
 	Spatial dFNC – Dynamic FNC is computed in space using the mutual information between component maps. Please see Section 3.13.4 for more information.
 o	Results summary - Results are summarized using HTML or PDF report. Report includes ICASSO plots, components (maps, timecourses and spectra), statistics on beta weights obtained from temporal sorting, kurtosis values of components, FNC correlations and FNC values of spatial maps. To get accurate values for spectra, you need to set EXPERIMENTAL_TR in icatb_defaults.m for your experiment before doing group ICA.
 
- 
+<div align="center">
+  <img src="./Fig/F5.jpg" alt="Alt text" width="600">
+  <p><em>Figure 3.1: Group ICA/IVA Toolbox.</em></p>
+</div>
 
-Figure 3.1: Group ICA/IVA Toolbox
+<div align="center">
+  <img src="./Fig/F6.jpg" alt="Alt text" width="600">
+  <p><em>Figure 3.2: GIFT Toolbox.</em></p>
+</div>
 
- 
-
-Figure 3.2: GIFT Toolbox
