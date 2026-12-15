@@ -11,7 +11,7 @@
       <td align="center"><img src="./Fig/F2.png" alt="Part B" width="350"></td>
     </tr>
   </table>
-  <p><em> (</em></p>
+  <p><em> -------- </em></p>
 </div>
 
 1	TABLE OF CONTENTS
