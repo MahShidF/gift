@@ -1080,71 +1080,60 @@ corresponding contrast's t-statistic in order to indicate the directionality of 
 Sign(t)log10(p) will be -3.999 indicating that Group1's variable values of interest is significantly less than Group2's.
 
 <div align="center">
-  <img src="./Fig/F46.png" alt="Alt text" width="600">
-  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+  <img src="./Fig/F47.png" alt="Alt text" width="600">
+  <p><em>Figure 3.44: Mancovan display GUI.</em></p>
 </div
-  Figure 3.44: Mancovan display GUI
+
 
 <div align="center">
-  <img src="./Fig/F46.png" alt="Alt text" width="600">
-  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+  <img src="./Fig/F48.png" alt="Alt text" width="600">
+  <p><em>Figure 3.45: T-map and Spectra.</em></p>
 </div
-Figure 3.45: T-map and Spectra
 
 <div align="center">
-  <img src="./Fig/F46.png" alt="Alt text" width="600">
-  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+  <img src="./Fig/F49.jpg" alt="Alt text" width="600">
+  <p><em>Figure 3.46: FNC correlations.</em></p>
 </div
-Figure 3.46: FNC correlations
 
 <div align="center">
-  <img src="./Fig/F46.png" alt="Alt text" width="600">
-  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+  <img src="./Fig/F50.jpg" alt="Alt text" width="600">
+  <p><em>Figure 3.47: Multivariate Results.</em></p>
 </div
-Figure 3.47: Multivariate Results
 
 <div align="center">
-  <img src="./Fig/F46.png" alt="Alt text" width="600">
-  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+  <img src="./Fig/F51.jpg" alt="Alt text" width="600">
+  <p><em>Figure 3.48: Spatial maps univariate results.</em></p>
 </div
-Figure 3.48: Spatial maps univariate results
 
 <div align="center">
-  <img src="./Fig/F46.png" alt="Alt text" width="600">
-  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+  <img src="./Fig/F52.png" alt="Alt text" width="600">
+  <p><em>3.49: FNC univariate results.</em></p>
 </div
-3.49: FNC univariate results
 
 <div align="center">
-  <img src="./Fig/F46.png" alt="Alt text" width="600">
-  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+  <img src="./Fig/F53.png" alt="Alt text" width="600">
+  <p><em>3.50: Connectogram of FNC univariate results.</em></p>
 </div
-3.50: Connectogram of FNC univariate results
 
 <div align="center">
-  <img src="./Fig/F46.png" alt="Alt text" width="600">
-  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+  <img src="./Fig/F54.png" alt="Alt text" width="600">
+  <p><em>Figure 3.51: Spectra univariate results.</em></p>
 </div
-Figure 3.51: Spectra univariate results
 
 <div align="center">
-  <img src="./Fig/F46.png" alt="Alt text" width="600">
-  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+  <img src="./Fig/F55.png" alt="Alt text" width="600">
+  <p><em>Figure 3.52: Temporal dFNC Toolbox.</em></p>
 </div
-Figure 3.52: Temporal dFNC Toolbox
 
 <div align="center">
-  <img src="./Fig/F46.png" alt="Alt text" width="600">
-  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+  <img src="./Fig/F56.png" alt="Alt text" width="600">
+  <p><em>Figure 3.53: Temporal dFNC Setup Analysis.</em></p>
 </div
-Figure 3.53: Temporal dFNC Setup Analysis
 
 <div align="center">
-  <img src="./Fig/F46.png" alt="Alt text" width="600">
-  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+  <img src="./Fig/F57.png" alt="Alt text" width="600">
+  <p><em>Figure 3.54: Temporal dFNC Defaults.</em></p>
 </div
-Figure 3.54: Temporal dFNC Defaults
-
 
 3.13.3 Temporal dFNC
 Temporal dynamic FNC toolbox (dFNC) is used to study function network connectivity dynamics
@@ -1189,8 +1178,11 @@ correlation matrices are saved for each subject in variable FNCdyn in file prefi
 dFNC parameters are saved in variable dfncInfo in file prefix_dfnc.mat where prefix is the same prefix
 you gave during the ICA analysis.
 
+<div align="center">
+  <img src="./Fig/F58.png" alt="Alt text" width="600">
+  <p><em>Figure 3.55: Postprocessing.</em></p>
+</div
 
-Figure 3.55: Postprocessing
 Post-processing
 Figure 3.55 will open when you click on Post-processing button (Figure 3.55). Before proceeding
 with the post-processing part, an option is provided to remove the variance associated with the
@@ -1240,35 +1232,31 @@ will be shown similar to Figure 3.58.
 Note: HTML report is created in html directory when you click on ”HTML” menu in display GUI shown
 below.
 
- <div align="center">
-  <img src="./Fig/F46.png" alt="Alt text" width="600">
-  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+<div align="center">
+  <img src="./Fig/F59.png" alt="Alt text" width="600">
+  <p><em>Figure 3.56: Display dFNC Results.</em></p>
 </div
-Figure 3.56: Display dFNC Results
 
 <div align="center">
-  <img src="./Fig/F46.png" alt="Alt text" width="600">
-  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+  <img src="./Fig/F60.png" alt="Alt text" width="600">
+  <p><em>Figure 3.57: Average standard deviation of FNC Spectra across subjects.</em></p>
 </div
-Figure 3.57: Average standard deviation of FNC Spectra across subjects
 
 <div align="center">
-  <img src="./Fig/F46.png" alt="Alt text" width="600">
-  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+  <img src="./Fig/F61.png" alt="Alt text" width="600">
+  <p><em>Figure 3.58: Cluster centroid.</em></p>
 </div
-Figure 3.58: Cluster centroid
 
 <div align="center">
-  <img src="./Fig/F46.png" alt="Alt text" width="600">
-  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+  <img src="./Fig/F62.png" alt="Alt text" width="600">
+  <p><em>Figure 3.59: State Vector Stats.</em></p>
 </div
-Figure 3.59: State Vector Stats
 
 <div align="center">
-  <img src="./Fig/F46.png" alt="Alt text" width="600">
-  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+  <img src="./Fig/F63.png" alt="Alt text" width="600">
+  <p><em>Figure 3.60: State vector for each subject.</em></p>
 </div
-Figure 3.60: State vector for each subject
+
 
 Stats
 
@@ -1284,11 +1272,21 @@ suffix cluster_stats.mat. To view the results in a web browser, click on “HTML
 Note: T-tests are done on meta-state metrics and also summarized in the HTML report. Option to use
 select threshold criteria (FDR or un-corrected) and threshold are available in “Stats-Defaults” menu.
 
-Figure 3.61: dFNC Stats GUI
+<div align="center">
+  <img src="./Fig/F64.png" alt="Alt text" width="600">
+  <p><em>Figure 3.61: dFNC Stats GUI.</em></p>
+</div
 
-Figure 3.62: Spatial dFNC Toolbox
+<div align="center">
+  <img src="./Fig/F65.png" alt="Alt text" width="600">
+  <p><em>Figure 3.62: Spatial dFNC Toolbox.</em></p>
+</div
 
-Figure 3.63: Setup spatial dFNC
+<div align="center">
+  <img src="./Fig/F66.png" alt="Alt text" width="600">
+  <p><em>Figure 3.63: Setup spatial dFNC.</em></p>
+</div
+
 3.13.4 Spatial dFNC
 We now provide an option to do dynamic functional connectivity using the component maps. Spatial dFNC
 toolbox is based on paper (S. Ma, V. Calhoun, R. Phlypo and T. Adali, 2014) . We provide a brief description
@@ -1327,7 +1325,12 @@ After you click on Run button (Figure 3.63), IVA-GL analysis is performed on all
 with suffix _sdfnc.mat is written to the analysis output directory. Back-reconstructed IVA components are
 written for each data-set in *sub*results*mat. Also, voxel-wise univariate component t-maps across all
 data-sets and windows is written in *sdfnc*tmap*nii file.
-Figure 3.64: Spatial dFNC Post-processing GUI
+
+<div align="center">
+  <img src="./Fig/F67.png" alt="Alt text" width="600">
+  <p><em>Figure 3.64: Spatial dFNC Post-processing GUI.</em></p>
+</div
+  
 Post-processing
 When you click on post-processing button (Figure 3.62) and select the spatial dFNC information file
 (*sdfnc.mat), Figure 3.64 will open to do post-processing as discussed in setup analysis. You need to select
@@ -1336,7 +1339,7 @@ and threshold for doing t-tests. After you click on Ok button, post-processing r
 suffix *sdfnc_post_process.mat. Variables stored in post-processing results file are as follows:
 • KL – Kullback-Liebler (KL) divergence is computed between sequential windows for each group in a
 cell array. Each cell is of dimensions number of subjects in current group by number of windows - 1.
-Group ICA/IVA Of fMRI Toolbox 86
+
 • MI – Mutual information is computed for each component pair for all subjects, sessions and
 windows. Dimensions of variable are components by components by subjects by sessions by
 windows.
@@ -1354,10 +1357,21 @@ All the spatial dFNC results discussed above are summarized in HTML page and sho
 Figure 3.65 shows one of the component t-map across all data-sets and windows. T-test results at each
 window are shown in Figure 3.66. KL divergence results are summarized in Figure 3.67.
 
-Figure 3.65: T-map across all data-sets and windows
+<div align="center">
+  <img src="./Fig/F68.png" alt="Alt text" width="600">
+  <p><em>Figure 3.65: T-map across all data-sets and windows.</em></p>
+</div
 
-Figure 3.66: Two sample t-test between groups at each window
-Figure 3.67: KL divergence between sequential windows for each group
+<div align="center">
+  <img src="./Fig/F69.png" alt="Alt text" width="600">
+  <p><em>Figure 3.66: Two sample t-test between groups at each window.</em></p>
+</div
+
+<div align="center">
+  <img src="./Fig/F70.png" alt="Alt text" width="600">
+  <p><em>Figure 3.67: KL divergence between sequential windows for each group.</em></p>
+</div
+  
 3.13.5 Noise cloud
 
 Noise cloud uses both spatial and temporal features to identify noise/artifact components from the
@@ -1365,7 +1379,11 @@ specified components. This toolbox is based on https://github.com/vsoch/noiseclo
 be installed on path in order to proceed with the noise cloud. To invoke the toolbox, use noisecloud_gui or
 select noise cloud from the toolboxes drop down box in the GIFT (Figure 3.2).
 
-Figure 3.68: Noise Cloud
+<div align="center">
+  <img src="./Fig/F71.png" alt="Alt text" width="600">
+  <p><em>Figure 3.68: Noise Cloud.</em></p>
+</div
+
 Noise cloud toolbox is divided into two panels like training and testing. Each option is explained below:
 Training set: Select known subject component spatial maps and timecourses in the training data
 parameters. You could select multiple subject component nifti files (*sub*comp*nii). Number of total
@@ -1386,6 +1404,7 @@ end of the analysis, confusion matrix is shown in the graphical window. Also, re
 • testing_opts - Testing options
 Alternatively, you could invoke noise cloud from the command line using the function noisecloud_run.
 Please see help noisecloud_run or “noisecloud_demo.m” for more details.
+
 3.14 BATCH SCRIPT
 3.14.1 Analysis
 Batch script is an alternative way to run the group ICA. You could run group ICA in batch in two ways. We
@@ -1546,7 +1565,7 @@ o pca_opts.precision - Options are ’Double’ and ’Single’.
 o pca_opts.tolerance - Enter stopping tolerance. Default is 1e-6.
 o pca_opts.max_iter - Enter maximum number of iterations to use.
 o pca_opts.block_multiplier - Enter block multiplier. Default is set to 10.
-93
+
 • ‘STP’:
 o pca_opts.precision - Options are ’Double’ and ’Single’.
 o pca_opts.num_comp - Enter number of intermediate components to retain. Default is set to
@@ -1635,6 +1654,7 @@ o 4 - ‘Negative’
 Options used are ’axial’, ’sagittal’ and ’coronal’.
 • displayType - Display method to use. Options are ’component explorer’, ’composite viewer’ and
 ’orthogonal viewer’.
+
 3.14.3 Stats On Beta Weights
 Statistics on beta weights can also be done using a batch script. Example batch file
 (Input_data_stats_beta_weights.m) is in folder icatb/icatb_batch_files. The parameters in the batch file
@@ -1664,8 +1684,7 @@ example, you could do a one way anova between groups by subtracting one conditio
 the number of rows of contrast matrix. Contrast matrix depends on the design criteria selected. The
 description is as follows:
 – One way anova (groups) - The length of contrast vector must equal the number of selected
-groups like
-[g1, g2, etc].
+groups like [g1, g2, etc].
 – One way anova (regressors) - The length of contrast vector must equal the number of selected
 regressors or conditions like [c1, c2, c3, c4, etc].
 – Two way anova (groups, regressors) - The length of contrast vector must equal the number of
@@ -1674,12 +1693,12 @@ After entering the values for the variables in a batch file, type the following 
 prompt:
 icatb_statistical_testing_TC(regressParamFile, userInputFile); where regressParamFile is the regression
 parameters text file and userInputFile is the batch file.
+
 3.14.4 Mancovan
 Batch template for mancova is located at icatb\icatb_batch_files\input_mancovan.m. The following are
 the variables:
 • outputDir - Output directory to place the analysis results.
 • ica_param_file - Full path to ICA parameter file.
-
 • features - Options are spatial maps, timecourses spectra and FNC correlations.
 • covariates - Enter covariates information in a cell array of dimensions no. of covariates by 4. The four
 columns are covariate name, type, vector and transformation function. You could use file name
@@ -1695,6 +1714,7 @@ which will be used in multivariate tests. The vector length must match the no. o
 • p_threshold - Significance threshold used in multivariate and univariate tests.
 • TR - TR of the experiment in seconds.
 After entering the parameters, use icatb_mancovan_batch(inputFile); at the command prompt.
+
 3.14.5 Temporal dFNC
 Batch template for temporal dFNC is located at icatb\icatb_batch_files\input_dfnc.m. The following are
 the variables:
@@ -1703,9 +1723,9 @@ the variables:
 • comp_network_names - Component networks. Enter name followed by values where values are
 component numbers. The names information will be used in future release for advanced plotting.
 • TR - TR of the experiment in seconds.
-
 • dfnc_params – Parameters used for despiking and filtering. Option is also provided to use L1
 regularization when computing dFNC correlations.
+
 3.15 GICA COMMAND LINE
 Option is now provided to run group ICA in batch mode using minimum number of input parameters. Each
 option should be preceded with “--“ prefix. Please use “help gica_cmd” at the MATLAB prompt for more
@@ -1736,14 +1756,16 @@ images are written in Analyze or Nifti format with the suffix _agg__component_ic
 • Back reconstruction step file - After back reconstruction step, the information is stored in a MAT file
 with the suffix _ica_br.
 • Calibrate step file - After scaling, the information is stored in a MAT file with the suffix _ica_c.
-
 • Component map file - Component maps are stored with the suffix _component_ica_ in Analyze or
 Nifti format. Subject component maps are stored as *sub*component_ica*nii.
 • Component time course file - Component time course for a particular data-set is stored with the suffix
 _timecourses_ica_ in Analyze or Nifti format.
 Note: To load the image files, use icatb_loadData(file_name).
 
-Figure 3.69: Source Based Morphometry
+<div align="center">
+  <img src="./Fig/F72.png" alt="Alt text" width="600">
+  <p><em>Figure 3.69: Source Based Morphometry.</em></p>
+</div
 
 3.17 SOURCE BASED MORPHOMETRY
 Source Based Morphometry (SBM) is a multivariate tool to study the gray matter differences between
@@ -1766,6 +1788,7 @@ icatb_loadData(file_name).
 ’smri’ and enter the parameters similar to one subject one session analysis as in the GIFT. After
 entering the parameters, use icatb_batch_file_run(inputFile) at the MATLAB command prompt.
 • Only remove components, write talairach tables and ICASSO utilities are included.
+
 3.17.1 SBM Stats
 We provide statistics tool to compute T-test, ANOVA and Multiple Regression on subject ICA loading
 coefficients. To access the tool, use ”Utilities” drop down box (Figure 3.69) and select the loading
@@ -1774,7 +1797,10 @@ enter categorical covariates for anova and continuous covariates for multiple re
 Section 3.13.2 for adding covariates. When you click on Calculate button, statistics summary text
 (*stats*summary*txt) file will be written to the disk.
 
-Figure 3.70: SBM Stats GUI
+<div align="center">
+  <img src="./Fig/F73.png" alt="Alt text" width="600">
+  <p><em>Figure 3.70: SBM Stats GUI.</em></p>
+</div
 
 3.18 INDEPENDENT VECTOR ANALYSIS
 IVA-GL is based on a two-step procedure using IVA with multivariate Gaussian priors (IVA-G) (M.
@@ -1791,8 +1817,10 @@ shows individual subject components from a simulation and estimated subject comp
 Bottom row shows components estimated using IVA-L algorithm with group PCA initialization. IVA-L using
 weights from the group PCA is comparable to IVA-GL (Figure 3.72).
 
-Figure 3.71: IVA Analysis
-
+<div align="center">
+  <img src="./Fig/F74.png" alt="Alt text" width="600">
+  <p><em>Figure 3.71: IVA Analysis.</em></p>
+</div
 
 3.72: IVA Simulation
 3.19 DISPLAY TOOLS
@@ -1801,6 +1829,7 @@ Display tools like ‘Image Viewer’, ‘Component Explorer’, ‘Composite Vi
 ‘Component Viewer’ are standalone tools and are independent of the ICA parameter file. For specific
 details about the display parameters, please see Section 3.10.1. We discuss below ‘Image Viewer’,
 ‘Component Viewer’ and ‘Group Networks’:
+
 3.19.1 Image Viewer
 Options to do image rendering and displaying components as montage or as orthogonal slices are
 provided. You also have the option to use composite plot. Figure 3.73 will open when you click on ‘Image
@@ -1808,9 +1837,7 @@ Viewer’ in ‘Display Tools’ (Figure 3.2) and select file to display. Displa
 described in Section 3.10.1. We selected ‘Render’ for option “Select display type”. By default, templated
 selected for rendering is icatb_templates\render_single_subj.mat (Statistical Parameteric Mapping, 1991).
 It is advised not to convert images to Z-scores if you are using T-maps. Figure 3.74 shows two task-related
-components and a transiently task related component from visuomotor task in a composite plot. Also,
-
-orthogonal slices are shown in Figure 3.75. You could also invoke ‘Image Viewer’ using the following
+components and a transiently task related component from visuomotor task in a composite plot. Also, orthogonal slices are shown in Figure 3.75. You could also invoke ‘Image Viewer’ using the following
 commands:
 • Montage:
 icatb_image_viewer('C:\Users\Srinivas\mrn\results\visuo\Visuo_agg__component_ica_.nii,2',
@@ -1829,14 +1856,26 @@ use right click on the figure (Figure 3.75), context menu is shown which lets yo
 millimeters, go to maximum voxel for each component or voxels where maximum number of components
 are found.
 
-Figure 3.73: Image Viewer GUI
+<div align="center">
+  <img src="./Fig/F75.png" alt="Alt text" width="600">
+  <p><em>Figure 3.73: Image Viewer GUI.</em></p>
+</div
 
-Figure 3.74: Rendered Image
+<div align="center">
+  <img src="./Fig/F76.png" alt="Alt text" width="600">
+  <p><em>Figure 3.74: Rendered Image.</em></p>
+</div
 
-Figure 3.75: Composite ortho-slices
+<div align="center">
+  <img src="./Fig/F77.png" alt="Alt text" width="600">
+  <p><em>Figure 3.75: Composite ortho-slices.</em></p>
+</div
 
+<div align="center">
+  <img src="./Fig/F78.png" alt="Alt text" width="600">
+  <p><em>Figure 3.76: Component Viewer GUI.</em></p>
+</div
 
-Figure 3.76: Component Viewer GUI
 3.19.2 Component Viewer
 Component viewer displays orthogonal slices of the selected viewing set and mean with standard error of
 mean of spectra across data-sets (Figure 3.77). The following GUI (Figure 3.76) will open when you
@@ -1853,13 +1892,21 @@ preferred. If your design is event related or resting state, it is preferred not
 sessions.
 “Select Results Format” – Option is now provided to export results to HTML or PDF file.
 
-Figure 3.77: Component Viewer
+<div align="center">
+  <img src="./Fig/F79.png" alt="Alt text" width="600">
+  <p><em>Figure 3.77: Component Viewer.</em></p>
+</div
+
 3.19.3 Network Summary
 Network summary tool lets you organize components by network names. Optionally, you could also
 provide FNC matrix. FNC matrix is a 2D numeric array containing correlations and is of dimensions
 components by components. The following GUI will open and the options in the GUI are shown below:
 
-Figure 3.78: Network summary GUI
+<div align="center">
+  <img src="./Fig/F80.png" alt="Alt text" width="600">
+  <p><em>Figure 3.78: Network summary GUI.</em></p>
+</div
+
 • Add components: Enter network name and select components corresponding to the network name
 (Similar to ‘Add Components’ button in Figure 3.41).
 • Enter prefix: Results HTML file will be saved with this prefix.
@@ -1876,12 +1923,21 @@ When you click on Ok button, composite rendered plots, composite orthogonal slic
 slices, FNC matrix viewer and connectogram2 of FNC correlations are generated. Figures Figure 3.79 and
 Figure 3.80 show composite orthogonal views, connectogram of FNC correlations and stacked orthogonal
 slices.
-Figure 3.79: Composite ortho-slices
+
+<div align="center">
+  <img src="./Fig/F81.png" alt="Alt text" width="600">
+  <p><em>Figure 3.79: Composite ortho-slices.</em></p>
+</div
+
 2 Components are plotted in a circle and are color coded based on the network names. Correlations are plotted using bezier
 curves (Komarov, 2013) and color of the curves is based on the colormap defined at the bottom. Component spatial maps are
 plotted outside the circle in sagittal view.
 
-Figure 3.80: Connectogram of FNC correlations
+<div align="center">
+  <img src="./Fig/F82.png" alt="Alt text" width="600">
+  <p><em>Figure 3.80: Connectogram of FNC correlations.</em></p>
+</div
+
 
 4 PROCESS INVOLVED IN GROUP ICA
 
@@ -2185,6 +2241,12 @@ of 220 seconds. The motor stimuli consisted of participants touching their right
 fingers sequentially, back and forth, at a self-paced rate using the hand on the same side on which the visual
 stimulus is presented. fMRI data from this paradigm, when analyzed with standard ICA, separates into two
 different task-related components (one in left visual and motor cortex, one in right visual and motor cortex).
+
+<div align="center">
+  <img src="./Fig/F83.png" alt="Alt text" width="600">
+  <p><em>Figure 6.1: Visuomotor Paradim.</em></p>
+</div
+  
 6.2 DEFAULTS
 Defaults used in GIFT toolbox are in icatb_defaults.m file. The variable names are in capital letters.
 Explanation of some of the variables is given below:
@@ -2266,8 +2328,11 @@ distribution.
 – 3 - Scaling in Timecourses
 – 4 - Scaling in Maps and Timecourses
 
+<div align="center">
+  <img src="./Fig/F84.png" alt="Alt text" width="600">
+  <p><em>Figure 6.2: Timecourse Options.</em></p>
+</div
 
-Figure 6.2: Timecourse Options
 
 6.3 OPTIONS WINDOW
 When you click ”Timecourse Options” sub menu in Options Menu (Figure 3.18), options window (Figure 6.2)
@@ -2291,8 +2356,11 @@ When you click OK button, the values in the controls are used and the time cours
 expanded view of time course (Figure 3.18). Cancel button closes the figure window. Default button uses the
 defaults from icatb_defaults.m file.
 
+<div align="center">
+  <img src="./Fig/F85.png" alt="Alt text" width="600">
+  <p><em>Figure 6.3: Defaults GUI.</em></p>
+</div
 
-Figure 6.3: Defaults GUI
 
 6.4 DEFAULTS GUI
 
@@ -2320,7 +2388,13 @@ M8710g45_aod, etc.
 • aod.* - Match strings that contain ‘aod’ followed by zero or more characters.
 • aod.+ - Match strings that contain ‘aod’ followed by one or more characters.
 • ^S1.*V1$ - Match strings that start with ‘S1’ and end with ‘V1’.
-Figure 6.4: Interactive Figure Window
+
+<div align="center">
+  <img src="./Fig/F86.png" alt="Alt text" width="600">
+  <p><em>Figure 6.4: Interactive Figure Window.</em></p>
+</div
+  
+
 6.6 INTERACTIVE FIGURE WINDOW
 Interactive figure window is used to select a directory, file or files for performing the group ICA. Figure 6.4
 shows the file selection window with the ability to select more than one file. The explanation for each user
