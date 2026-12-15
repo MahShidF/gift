@@ -130,10 +130,10 @@ ICA has been successfully applied to single subject and single session analyses.
 </div>
 
 
-
-![](./Fig/F4.jpg)
-Figure 2.2: A component consists of a spatial map and a timecourse
-
+<div align="center">
+  <img src="./Fig/F4.jpg" alt="Alt text" width="600">
+  <p><em>Figure 2.2: A component consists of a spatial map and a timecourse.</em></p>
+</div>
 
 3	GETTING STARTED WITH GIFT
 
