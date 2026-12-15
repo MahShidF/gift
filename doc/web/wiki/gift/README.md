@@ -691,8 +691,6 @@ Note: Event average can also be done without sorting components (Section 3.12.10
 </div>
 
 
-
-
 3.11.2	Spatial Sorting
 
 Components can be spatially sorted by defining the regions of interest or a spatial template. Presently, there are four ways of sorting the components spatially like Multiple Regression, Correlation, Kurtosis and Maximum Voxel.
@@ -706,25 +704,41 @@ o	Template is used to define the regions of interest. For ‘Maximum Voxel’ an
 o	Component set consists of individual subject’s sessions, mean over sessions and mean of all subjects and sessions.
 •	Figure 3.24 shows the components of subject 1 session 1 sorted based on the MLR sorting criteria in groupings of four. The templates used are RighTemplate.nii and LeftTemplate.nii. Here, you can see that the first two components are task related.
 •	Figure 3.25 shows the components of subject 1 session 1 sorted based on the Maximum Voxel sorting criteria in groupings of four. The template used is VisuomotorMask.img in the analysis directory. The results are stored in a file with the suffix max_voxel.txt.
- 
-Figure 3.24: Figure shows the components spatially sorted using Multiple Regression sorting criteria.
- 
-Figure 3.25: Figure shows the components spatially sorted using Maximum Voxel sorting criteria.
+
+<div align="center">
+  <img src="./Fig/F28.png" alt="Alt text" width="600">
+  <p><em>Figure 3.24: Figure shows the components spatially sorted using Multiple Regression sorting criteria.</em></p>
+</div>
+
+<div align="center">
+  <img src="./Fig/F29.png" alt="Alt text" width="600">
+  <p><em>Figure 3.25: Figure shows the components spatially sorted using Maximum Voxel sorting criteria.</em></p>
+</div>
+
 
 3.12	UTILITIES
 3.12.1	Generate Mask
 
 We now provide an option to generate average mask and exclude outlier subjects from the analysis by correlating an average mask with the individual masks. To invoke the tool, use “Generate mask” under “Utilities” (See Figure 3.2) drop down box. The following figure window will open after you have selected output directory:
  
-Figure 3.26: Data selection
+<div align="center">
+  <img src="./Fig/F30.png" alt="Alt text" width="600">
+  <p><em>Figure 3.26: Data selection.</em></p>
+</div>
+
 Select data for all the subjects. If data is in 3D analyze image format, enter the full file pattern using ED button. Input screen window (Figure 3.27) will open to enter mask specific defaults:
 •	Enter mask multiplier: Voxels above or equaling the multiplier times the mean is included for each subject. Only the first volume is used in the mask calculation for each subject.
 •	Enter average mask threshold: Binary masks are averaged across subjects and threshold is applied on the average mask.
 •	Enter output prefix: All the output files will have this prefix. 
 
 After the parameters are entered, average mask is correlated with the individual subject masks and an option is provided to enter the correlation threshold. Subjects surpassing the correlation threshold are only included in the analysis. At the end of the step, mask file is generated with suffix *Mask.nii and a batch file with suffix *gift*batch*.m file is created. You could customize the batch file according to your needs.To run the batch file, use command icatb_batch_file_run(file_name). 
- 
-Figure 3.27: Input mask parameters
+
+<div align="center">
+  <img src="./Fig/F31.png" alt="Alt text" width="600">
+  <p><em>Figure 3.27: Input mask parameters.</em></p>
+</div>
+
+
 The above utility could also be invoked from the MATLAB command line. Please use help icatb_generateMask.m at the MATLAB command line.
 
 3.12.2	Remove Component (s)
@@ -734,18 +748,32 @@ Artifact signals like eye blinks, eye movements, muscle activity, etc make the d
 •	After the parameter file is selected, a list dialog box will open to select subjects followed by components that need to be removed from the fMRI Data. The selected components will be removed from the data by zeroing out the corresponding columns of the mixing matrix and the rows of the spatial maps. The modified data is written to the selected output directory. The new set of images will have prefix R_.
 •	The modified data can now be analyzed using any toolbox that analyzes fMRI data. ICA is used to analyze the modified data and the components are sorted temporally using Multiple Regression and the regressors selected are”right*bf(1)”, ”right*bf(2)”, ”left*bf(1)” and ”left*bf(2)”. Figure 3.28 shows that both left and right visual components are removed from the data.
 
- 
 
-Figure 3.28: Temporal sorting results after removing components
- 
-Figure 3.29: Stats on beta weights GUI
- 
-Figure 3.30: Group selection
+<div align="center">
+  <img src="./Fig/F32.png" alt="Alt text" width="600">
+  <p><em>Figure 3.28: Temporal sorting results after removing components.</em></p>
+</div> 
+
+<div align="center">
+  <img src="./Fig/F33.png" alt="Alt text" width="600">
+  <p><em>Figure 3.29: Stats on beta weights GUI.</em></p>
+</div>
+
+<div align="center">
+  <img src="./Fig/F34.png" alt="Alt text" width="600">
+  <p><em>Figure 3.30: Group selection.</em></p>
+</div>
+
 3.12.3	Temporal Sorting
 
 We now provide a stand-alone option for doing temporal sorting using all data-sets and selected regressors of interest. This option is useful if you have cross-task SPM design matrices which have different regressor names or missing conditions across some subjects. Multiple regression is computed using the ICA timecourses as observations and timecourses in SPM design matrix as model. One sample t-test is computed on the beta weights for each run and condition and saved in “temporal_stats” field in the ICA parameter file. An option is provided to export results to PDF or HTML file formats. Figure 3.31 shows T-values of each run and condition for a component. This utility could also be invoked using function “icatb_temp_regress.m”. 
- 
-Figure 3.31: One sample t-test on beta weights
+
+<div align="center">
+  <img src="./Fig/F35.png" alt="Alt text" width="600">
+  <p><em>Figure 3.31: One sample t-test on beta weights.</em></p>
+</div>
+
+
 3.12.4	Stats On Beta Weights
 
 This utility is provided to test the significance of the component time courses by doing statistics on the beta weights, which are obtained after doing temporal sorting on all data-sets. Design criteria like one sample t-test, two sample t-test, one way anova (groups), one way anova (regressors), two way anova (groups, regressors) and Multiple Regression are provided. The following are the steps involved:
@@ -767,7 +795,6 @@ Note:
 •	If you wish to use your favorite statistics package to do the statistics on the beta weights, icatb_parse_regression_mat function is provided that will write regression parameters in a excel file or load it in the MATLAB command window. Type help icatb_parse_regression_mat.m for more information.
 
 3.12.5	SPM Stats
-
 You can test the significance of components by doing a one sample t-test or two sample t-test on subject component images. We provide options to do one sample, two sample and paired t-tests using SPM (SPM5/SPM8/SPM12).
 •	One sample t-test - One sample t-test for each component will be automatically calculated if you set variable SPM_STATS_WRITE_TAL in icatb_defaults.m to 1 or 2. If you set variable SPM_STATS_WRITE_TAL value to 1 only one sample t-test will be calculated whereas a value of 2 will also write talairach tables for the t-map. 
 o	Note: An option is also provided in ”Utilities” (Figure 3.2) drop down box to calculate t-maps for the selected data-sets.
@@ -775,7 +802,6 @@ o	Note: An option is also provided in ”Utilities” (Figure 3.2) drop down box
 o	Note: When you set SPM_STATS_TTEST2_EXPLICIT_MASK variable in icatb_defaults.m file to 0, explicit mask is not used.
 
 3.12.6	Spatial-temporal Regression
-
 GLM or ICA spatial maps are used as design matrix and the original data of subjects as observations to reconstruct individual subject components using Multiple Regression. This utility can also be invoked from the MATLAB command line.
 
 compFiles={'E:\Multiple_sub_Multiple_sess\sens\Sensorimotor_agg__component_ica_018.img',...
@@ -786,30 +812,31 @@ icatb_spatial_temp_regress(compFiles, inputFiles, 'outputDir', '.','format', '.n
 Where compFiles and inputFiles must be in a cell array. Each cell in inputFiles can contain a character array of 3D analyze images. The resulting subject components are saved in the specified format and the selected output directory. These components can be displayed in GIFT by using display tools like Component Explore, Orthogonal Viewer and Composite Viewer (Figure 3.2).
 
 3.12.7	Write Taliarach Table
-
 We use Talairach Daemon software for generating talairach tables. When you select ”Write Talairach Table” option in ”Utilities” (Figure 3.2) drop down box, a figure window will open to select the image. We apply a threshold from variable TALAIRACH_THRESHOLD and write talairach coordinates for positive and negative regions in separate excel files.
-3.12.8	Component Labeler
 
+3.12.8	Component Labeler
 Option is provided to label components given the templates of interest. We provide templates in icatb/icatb_templates/RSN.zip file and description about the templates in icatb/icatb_templates/RSN.txt. Each component is correlated with the given templates and best template is selected based on the maximum correlation value. Figures below shows the component labeler GUI and one of the labeled components. 
  
-Figure 3.32: Component Labeler GUI
+<div align="center">
+  <img src="./Fig/F36.png" alt="Alt text" width="600">
+  <p><em>Figure 3.32: Component Labeler GUI.</em></p>
+</div>
 
- 
-Figure 3.33: One of the labeled components. Also correlation value w.r.t template is displayed.
+<div align="center">
+  <img src="./Fig/F37.png" alt="Alt text" width="600">
+  <p><em>Figure 3.33: One of the labeled components. Also correlation value w.r.t template is displayed.</em></p>
+</div
 
 3.12.9	Ascii To SPM.mat
-
 Temporal sorting is done using a SPM design matrix. You can create SPM design matrix from a ascii file containing regressor time courses using ”Utilities” (Figure 3.2) drop down box. Under ”Utilities” drop down box select Ascii_to_spm.mat. The time course matrix is of dimensions m by n where m is the sum of the number of scans over sessions and n is the number of total regressors. Type help icatb_formDesignMat at the MATLAB command prompt for an example. See icatb_templates folder for example regressor data files.
 
 3.12.10	Event Average
-
 Event related average means the average of the events in the ICA time course. Events are calculated based on the onsets of the selected reference function or model time course. GIFT also provides the user to calculate the event average without sorting the components temporally. Under ”Utilities” drop down box (Figure 3.2) select ”Event Average”. This will open a figure window to select the parameter file. After selecting the parameter file you can specify the subjects, sessions, component and reference function required for event average.
 Note:
 •	For large data-sets regressors can be entered through a sorting text file (Appendix 6.2). The first regressor specified in the text file will be used for event average.
 •	ICA time courses are not adjusted when calculating event average using ”Utilities” drop down box in . Please see Section 3.11.1 for calculating event average with the variance removal (”Adjust ICA”) tool.
 
 3.12.11	Calculate Stats
-
 Option is provided under ”Utilities” drop down box (Figure 3.2) to calculate the statistics for the required data-sets over sessions or subjects or subjects and sessions. The resulting set of images can be used in SPM to do multi-group comparisons (between subjects or sessions) like two sample t-test.
 Note: The images created using ”Calculate Stats” under ”Utilities” drop down box cannot be viewed using Display GUI and therefore, display tools like Component Explorer, Composite Viewer and Orthogonal Viewer in must be used (Figure 3.2).
 3.12.12	Spectral Group Compare
@@ -821,21 +848,24 @@ Group comparison of time courses is done by comparing the power spectra between 
 •	pValues - p-values.
 •	fftPlots – Power spectra for all subjects of dimensions subjects by components by spectral length.
 Figure 3.34 shows the T-values of the components in groupings of four at different frequency bins. Bins are labeled using the variable DEFAULT_TR_SPECTRAL_GROUP_COMPARE.
- 
-Figure 3.34: Spectral group comparison between groups
-3.12.13	Single Trial Amplitudes
 
+<div align="center">
+  <img src="./Fig/F38.png" alt="Alt text" width="600">
+  <p><em>Figure 3.34: Spectral group comparison between groups.</em></p>
+</div
+  
+3.12.13	Single Trial Amplitudes
 Single trial amplitudes are the beta weights which are obtained by doing a Multiple Regression of the design matrix and the ICA time course where the design matrix is obtained by doing a convolution of the onsets and the event averages. This utility must be used after doing temporal sorting of all data-sets in the GIFT and using only the regressors of interest. The best regressor onsets for each data set are used to compute single trial amplitudes and event averages. We determine the best regressor for each data-set based on the maximum beta weight value (not the absolute value). Figure 3.35 shows the orthogonal slices at the maximum voxel, event average and the single trial amplitudes for the selected components. We also store the single trial amplitude results in a file having suffix *single_trial_results.mat.
 
- 
-
-Figure 3.35: Single Trial Amplitudes
+<div align="center">
+  <img src="./Fig/F39.png" alt="Alt text" width="600">
+  <p><em>Figure 3.35: Single Trial Amplitudes.</em></p>
+</div
 
 3.12.14	Z-shift
-
 Z-shift is used to center the image distribution to zero based on the peak of the distribution. Please select the file or files of interest. The function used for computing Z-shift is icatb_convert_to_z_shift. This tool is redundant as the back-reconstructed component images are already centered by default in GIFT (Please see CENTER_IMAGES variable in icatb_defaults.m).
-3.12.15	Percent Variance
 
+3.12.15	Percent Variance
 Percent variance utility can be used after running a group ICA analysis. Percent variance explained by the components in the data is calculated by doing a Multiple Regression of the BOLD signal and the component time courses at each voxel where the component time courses are treated as a model. After the calculation is done, the final result is printed to the MATLAB command window.
 
 3.13	TOOLBOXES
@@ -873,9 +903,15 @@ estimates are calculated using stability index, minimum and maximum cluster size
 completed, subsequent group ICA analysis steps like Back Reconstruction, Scaling Components and Group
 Stats are run.
 
-Figure 3.36: ICASSO GUI
+<div align="center">
+  <img src="./Fig/F40.png" alt="Alt text" width="600">
+  <p><em>Figure 3.36: ICASSO GUI.</em></p>
+</div
 
-Figure 3.37: ICASSO Results
+<div align="center">
+  <img src="./Fig/F41.png" alt="Alt text" width="600">
+  <p><em>Figure 3.37: ICASSO Results.</em></p>
+</div
 
 3.13.2 Mancovan
 Mancovan toolbox is based on the paper (E. Allen, E. Erhardt, E. Damaraju, W. Gruner, J. Segall, R.
@@ -890,13 +926,21 @@ is divided into four parts like create design matrix, setup features, run mancov
 step is explained below:
 
 
-Figure 3.38: Mancovan Toolbox
+<div align="center">
+  <img src="./Fig/F42.png" alt="Alt text" width="600">
+  <p><em>Figure 3.38: Mancovan Toolbox.</em></p>
+</div
 
+<div align="center">
+  <img src="./Fig/F43.png" alt="Alt text" width="600">
+  <p><em>Figure 3.39: Setup Mancova Design.</em></p>
+</div
 
-Figure 3.39: Setup Mancova Design
+<div align="center">
+  <img src="./Fig/F44.png" alt="Alt text" width="600">
+  <p><em>Figure 3.40: Add Covariates.</em></p>
+</div
 
-
-Figure 3.40: Add Covariates
 Create design matrix
 When you click on Create Design Matrix button, a figure window will open to select the ICA
 parameter file. All the output files will have prefix prefix_mancovan where prefix is from ICA
@@ -919,7 +963,7 @@ doing one sample t-test.
 Group ICA/IVA Of fMRI Toolbox o Two sample t-test - Components are averaged across sessions. Select subjects for
 group 1 and group for doing two sample t-test between groups.
 o Paired t-test - Option is provided to select data-sets for condition 1 and condition 2.
-62
+
 Setup Features
 When you click on Setup Features button (Figure 3.38), a figure window will open to select the
 mancovan parameter file. The following are the steps involved:
@@ -971,9 +1015,17 @@ parameters like mask and offset information is stored in sm_stats\mancovan*resul
 spectra_stats\mancovan*results*spectra*mat.
 • FNC correlations - FNC correlations are stored in fnc_stats\*mancovan_results_fnc.mat.
 
-Figure 3.41: Setup Features
 
-Figure 3.42: Mancova Setup Defaults
+<div align="center">
+  <img src="./Fig/F45.png" alt="Alt text" width="600">
+  <p><em>Figure 3.41: Setup Features.</em></p>
+</div
+
+<div align="center">
+  <img src="./Fig/F46.png" alt="Alt text" width="600">
+  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+</div
+  
 Run Mancovan
 Select the mancovan parameter file which was created after the end of setup features step. A figure
 window will open to select nuisance covariates to be removed from the features. For example, you could
@@ -1022,32 +1074,75 @@ components of all data-sets is used to plot the thumbnails of the spatial maps.
 Note: Option is now provided to export mancova results to HTML or PDF file when you click on
 menu “Results Summary” (Figure 3.44).
 
-1
 -Sign(t)log10(p) is defined as follows: -log(p) transforms the p-values so that larger values are associated with higher
 significance of a given contrast, allowing smaller p-values on the colourbar. We multiply -log10(p) by the sign of the
 corresponding contrast's t-statistic in order to indicate the directionality of the test result. For example, suppose we are performing a two sample ttest with Group1 (N1=50) vs Group2 (N2=50), t-statistic=5, DF=98, and p-value=0.0001. -
 Sign(t)log10(p) will be -3.999 indicating that Group1's variable values of interest is significantly less than Group2's.
 
-Figure 3.44: Mancovan display GUI
+<div align="center">
+  <img src="./Fig/F46.png" alt="Alt text" width="600">
+  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+</div
+  Figure 3.44: Mancovan display GUI
 
+<div align="center">
+  <img src="./Fig/F46.png" alt="Alt text" width="600">
+  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+</div
 Figure 3.45: T-map and Spectra
 
+<div align="center">
+  <img src="./Fig/F46.png" alt="Alt text" width="600">
+  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+</div
 Figure 3.46: FNC correlations
 
+<div align="center">
+  <img src="./Fig/F46.png" alt="Alt text" width="600">
+  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+</div
 Figure 3.47: Multivariate Results
 
+<div align="center">
+  <img src="./Fig/F46.png" alt="Alt text" width="600">
+  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+</div
 Figure 3.48: Spatial maps univariate results
 
+<div align="center">
+  <img src="./Fig/F46.png" alt="Alt text" width="600">
+  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+</div
 3.49: FNC univariate results
 
+<div align="center">
+  <img src="./Fig/F46.png" alt="Alt text" width="600">
+  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+</div
 3.50: Connectogram of FNC univariate results
 
+<div align="center">
+  <img src="./Fig/F46.png" alt="Alt text" width="600">
+  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+</div
 Figure 3.51: Spectra univariate results
 
+<div align="center">
+  <img src="./Fig/F46.png" alt="Alt text" width="600">
+  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+</div
 Figure 3.52: Temporal dFNC Toolbox
 
+<div align="center">
+  <img src="./Fig/F46.png" alt="Alt text" width="600">
+  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+</div
 Figure 3.53: Temporal dFNC Setup Analysis
 
+<div align="center">
+  <img src="./Fig/F46.png" alt="Alt text" width="600">
+  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+</div
 Figure 3.54: Temporal dFNC Defaults
 
 
@@ -1088,7 +1183,7 @@ Group ICA/IVA Of fMRI Toolbox – Window size (scans) - Enter the window size in
 window will decrease.
 – No. of repetitions (L1 regularisation) - No. of times the timecourses are trained to get a
 better estimates of Lambda which will be used in L1 regularisation.
-76
+
 After completing the parameters selection, use Run (Figure 3.53) to run the dynamic FNC. Windowed
 correlation matrices are saved for each subject in variable FNCdyn in file prefix_sub_*_results.mat.
 dFNC parameters are saved in variable dfncInfo in file prefix_dfnc.mat where prefix is the same prefix
@@ -1141,18 +1236,40 @@ frequency of each cluster, mean dwell time in windows for each cluster and state
 matrix. State vector for each subject is displayed is shown in Figure 3.60.
 • Meta state analysis: Connectivity patterns of the selected method in the post-process GUI
 will be shown similar to Figure 3.58.
-79
+
 Note: HTML report is created in html directory when you click on ”HTML” menu in display GUI shown
 below.
+
+ <div align="center">
+  <img src="./Fig/F46.png" alt="Alt text" width="600">
+  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+</div
 Figure 3.56: Display dFNC Results
 
+<div align="center">
+  <img src="./Fig/F46.png" alt="Alt text" width="600">
+  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+</div
 Figure 3.57: Average standard deviation of FNC Spectra across subjects
 
+<div align="center">
+  <img src="./Fig/F46.png" alt="Alt text" width="600">
+  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+</div
 Figure 3.58: Cluster centroid
 
+<div align="center">
+  <img src="./Fig/F46.png" alt="Alt text" width="600">
+  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+</div
 Figure 3.59: State Vector Stats
 
+<div align="center">
+  <img src="./Fig/F46.png" alt="Alt text" width="600">
+  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
+</div
 Figure 3.60: State vector for each subject
+
 Stats
 
 Option is now provided to compute statistics on median of dFNC correlations when you click on Stats
