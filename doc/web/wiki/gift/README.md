@@ -7,8 +7,8 @@
 <div align="center">
   <table>
     <tr>
-      <td align="center"><img src="./Fig/F1.jpg" alt="Part A" width="250"></td>
-      <td align="center"><img src="./Fig/F2.jpg" alt="Part B" width="250"></td>
+      <td align="center"><img src="./Fig/F1.jpg" alt="Part A" width="300"></td>
+      <td align="center"><img src="./Fig/F2.jpg" alt="Part B" width="300"></td>
     </tr>
   </table>
 </div>
