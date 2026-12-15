@@ -927,23 +927,20 @@ invoke toolbox using mancovan_toolbox at the command prompt. Mancovan toolbox (F
 is divided into four parts like create design matrix, setup features, run mancova and display. Each
 step is explained below:
 
-
 <div align="center">
   <img src="./Fig/F42.png" alt="Alt text" width="600">
   <p><em>Figure 3.38: Mancovan Toolbox.</em></p>
-</div
-
+</div>
 
 <div align="center">
   <img src="./Fig/F43.png" alt="Alt text" width="600">
   <p><em>Figure 3.39: Setup Mancova Design.</em></p>
 </div
 
-
 <div align="center">
   <img src="./Fig/F44.png" alt="Alt text" width="600">
   <p><em>Figure 3.40: Add Covariates.</em></p>
-</div
+</div>
 
 
 Create design matrix
@@ -1020,7 +1017,6 @@ parameters like mask and offset information is stored in sm_stats\mancovan*resul
 spectra_stats\mancovan*results*spectra*mat.
 • FNC correlations - FNC correlations are stored in fnc_stats\*mancovan_results_fnc.mat.
 
-
 <div align="center">
   <img src="./Fig/F45.png" alt="Alt text" width="600">
   <p><em>Figure 3.41: Setup Features.</em></p>
@@ -1028,8 +1024,9 @@ spectra_stats\mancovan*results*spectra*mat.
 
 <div align="center">
   <img src="./Fig/F46.png" alt="Alt text" width="600">
-  <p><em>Figure 3.42: Mancova Setup Defaults.</em></p>
-</div
+  <p><em>Figure 3.42: Setup Features.</em></p>
+</div>
+
   
 Run Mancovan
 Select the mancovan parameter file which was created after the end of setup features step. A figure
@@ -1044,7 +1041,12 @@ covariates (right listbox). After the selection is done, mancova is done on each
 univariate test results (‘MULT’ and ‘UNI’) are saved in the *stats\*mancovan*results*mat files.
 
 
-3.43: Run mancovan GUI
+<div align="center">
+  <img src="./Fig/F47.png" alt="Alt text" width="600">
+  <p><em>3.43: Run mancovan GUI</em></p>
+</div
+
+
 Display Mancovan
 When you click Display button (Figure 3.38), Figure 3.44 will open.
 • Features - Features will be displayed when you select features and click on display button.
@@ -1085,58 +1087,58 @@ corresponding contrast's t-statistic in order to indicate the directionality of 
 Sign(t)log10(p) will be -3.999 indicating that Group1's variable values of interest is significantly less than Group2's.
 
 <div align="center">
-  <img src="./Fig/F47.png" alt="Alt text" width="600">
+  <img src="./Fig/F48.png" alt="Alt text" width="600">
   <p><em>Figure 3.44: Mancovan display GUI.</em></p>
 </div
 
 
 <div align="center">
-  <img src="./Fig/F48.png" alt="Alt text" width="600">
+  <img src="./Fig/F49.jpg" alt="Alt text" width="600">
   <p><em>Figure 3.45: T-map and Spectra.</em></p>
 </div
 
 <div align="center">
-  <img src="./Fig/F49.jpg" alt="Alt text" width="600">
+  <img src="./Fig/F50.jpg" alt="Alt text" width="600">
   <p><em>Figure 3.46: FNC correlations.</em></p>
 </div
 
 <div align="center">
-  <img src="./Fig/F50.jpg" alt="Alt text" width="600">
+  <img src="./Fig/F51.jpg" alt="Alt text" width="600">
   <p><em>Figure 3.47: Multivariate Results.</em></p>
 </div
 
 <div align="center">
-  <img src="./Fig/F51.jpg" alt="Alt text" width="600">
+  <img src="./Fig/F52.jpg" alt="Alt text" width="600">
   <p><em>Figure 3.48: Spatial maps univariate results.</em></p>
 </div
 
 <div align="center">
-  <img src="./Fig/F52.png" alt="Alt text" width="600">
+  <img src="./Fig/F53.png" alt="Alt text" width="600">
   <p><em>3.49: FNC univariate results.</em></p>
 </div
 
 <div align="center">
-  <img src="./Fig/F53.png" alt="Alt text" width="600">
+  <img src="./Fig/F54.png" alt="Alt text" width="600">
   <p><em>3.50: Connectogram of FNC univariate results.</em></p>
 </div
 
 <div align="center">
-  <img src="./Fig/F54.png" alt="Alt text" width="600">
+  <img src="./Fig/F55.png" alt="Alt text" width="600">
   <p><em>Figure 3.51: Spectra univariate results.</em></p>
 </div
 
 <div align="center">
-  <img src="./Fig/F55.png" alt="Alt text" width="600">
+  <img src="./Fig/F56.png" alt="Alt text" width="600">
   <p><em>Figure 3.52: Temporal dFNC Toolbox.</em></p>
 </div
 
 <div align="center">
-  <img src="./Fig/F56.png" alt="Alt text" width="600">
+  <img src="./Fig/F57.png" alt="Alt text" width="600">
   <p><em>Figure 3.53: Temporal dFNC Setup Analysis.</em></p>
 </div
 
 <div align="center">
-  <img src="./Fig/F57.png" alt="Alt text" width="600">
+  <img src="./Fig/F58.png" alt="Alt text" width="600">
   <p><em>Figure 3.54: Temporal dFNC Defaults.</em></p>
 </div
 
@@ -1184,7 +1186,7 @@ dFNC parameters are saved in variable dfncInfo in file prefix_dfnc.mat where pre
 you gave during the ICA analysis.
 
 <div align="center">
-  <img src="./Fig/F58.png" alt="Alt text" width="600">
+  <img src="./Fig/F59.png" alt="Alt text" width="600">
   <p><em>Figure 3.55: Postprocessing.</em></p>
 </div
 
@@ -1238,27 +1240,27 @@ Note: HTML report is created in html directory when you click on ”HTML” menu
 below.
 
 <div align="center">
-  <img src="./Fig/F59.png" alt="Alt text" width="600">
+  <img src="./Fig/F60.png" alt="Alt text" width="600">
   <p><em>Figure 3.56: Display dFNC Results.</em></p>
 </div
 
 <div align="center">
-  <img src="./Fig/F60.png" alt="Alt text" width="600">
+  <img src="./Fig/F61.png" alt="Alt text" width="600">
   <p><em>Figure 3.57: Average standard deviation of FNC Spectra across subjects.</em></p>
 </div
 
 <div align="center">
-  <img src="./Fig/F61.png" alt="Alt text" width="600">
+  <img src="./Fig/F62.png" alt="Alt text" width="600">
   <p><em>Figure 3.58: Cluster centroid.</em></p>
 </div
 
 <div align="center">
-  <img src="./Fig/F62.png" alt="Alt text" width="600">
+  <img src="./Fig/F63.png" alt="Alt text" width="600">
   <p><em>Figure 3.59: State Vector Stats.</em></p>
 </div
 
 <div align="center">
-  <img src="./Fig/F63.png" alt="Alt text" width="600">
+  <img src="./Fig/F64.png" alt="Alt text" width="600">
   <p><em>Figure 3.60: State vector for each subject.</em></p>
 </div
 
@@ -1278,17 +1280,17 @@ Note: T-tests are done on meta-state metrics and also summarized in the HTML rep
 select threshold criteria (FDR or un-corrected) and threshold are available in “Stats-Defaults” menu.
 
 <div align="center">
-  <img src="./Fig/F64.png" alt="Alt text" width="600">
+  <img src="./Fig/F65.png" alt="Alt text" width="600">
   <p><em>Figure 3.61: dFNC Stats GUI.</em></p>
 </div
 
 <div align="center">
-  <img src="./Fig/F65.png" alt="Alt text" width="600">
+  <img src="./Fig/F66.png" alt="Alt text" width="600">
   <p><em>Figure 3.62: Spatial dFNC Toolbox.</em></p>
 </div
 
 <div align="center">
-  <img src="./Fig/F66.png" alt="Alt text" width="600">
+  <img src="./Fig/F67.png" alt="Alt text" width="600">
   <p><em>Figure 3.63: Setup spatial dFNC.</em></p>
 </div
 
@@ -1332,7 +1334,7 @@ written for each data-set in *sub*results*mat. Also, voxel-wise univariate compo
 data-sets and windows is written in *sdfnc*tmap*nii file.
 
 <div align="center">
-  <img src="./Fig/F67.png" alt="Alt text" width="600">
+  <img src="./Fig/F68.png" alt="Alt text" width="600">
   <p><em>Figure 3.64: Spatial dFNC Post-processing GUI.</em></p>
 </div
   
@@ -1363,17 +1365,17 @@ Figure 3.65 shows one of the component t-map across all data-sets and windows. T
 window are shown in Figure 3.66. KL divergence results are summarized in Figure 3.67.
 
 <div align="center">
-  <img src="./Fig/F68.png" alt="Alt text" width="600">
+  <img src="./Fig/F69.png" alt="Alt text" width="600">
   <p><em>Figure 3.65: T-map across all data-sets and windows.</em></p>
 </div
 
 <div align="center">
-  <img src="./Fig/F69.png" alt="Alt text" width="600">
+  <img src="./Fig/F70.png" alt="Alt text" width="600">
   <p><em>Figure 3.66: Two sample t-test between groups at each window.</em></p>
 </div
 
 <div align="center">
-  <img src="./Fig/F70.png" alt="Alt text" width="600">
+  <img src="./Fig/F71.png" alt="Alt text" width="600">
   <p><em>Figure 3.67: KL divergence between sequential windows for each group.</em></p>
 </div
   
@@ -1385,7 +1387,7 @@ be installed on path in order to proceed with the noise cloud. To invoke the too
 select noise cloud from the toolboxes drop down box in the GIFT (Figure 3.2).
 
 <div align="center">
-  <img src="./Fig/F71.png" alt="Alt text" width="600">
+  <img src="./Fig/F72.png" alt="Alt text" width="600">
   <p><em>Figure 3.68: Noise Cloud.</em></p>
 </div
 
@@ -1510,7 +1512,7 @@ o ‘diff_sub_diff_sess’
 • prefix - All the output files will be pre-pended with this prefix.
 • maskFile - Specify the location of the mask file or leave it as empty (Default mask).
 • preproc_type - Specify type of data pre-processing.
-Group ICA/IVA Of fMRI Toolbox 92
+
 o 1 -
 ‘Remove mean per time point’
 o 2 -
@@ -1570,7 +1572,6 @@ o pca_opts.precision - Options are ’Double’ and ’Single’.
 o pca_opts.tolerance - Enter stopping tolerance. Default is 1e-6.
 o pca_opts.max_iter - Enter maximum number of iterations to use.
 o pca_opts.block_multiplier - Enter block multiplier. Default is set to 10.
-
 • ‘STP’:
 o pca_opts.precision - Options are ’Double’ and ’Single’.
 o pca_opts.num_comp - Enter number of intermediate components to retain. Default is set to
@@ -1645,7 +1646,6 @@ The display parameters in the input file are as follows:
 • outputDir - Directory where the component images are located.
 • compNumbers - Component numbers to plot.
 • structFile - All the component images will be overlaid on this anatomical file.
-
 • returnValue - Variable used for plotting activations or deactivations or activations and deactivations
 on spatial map. There are four options like 1, 2, 3 and 4.
 o 1 - ‘Positive and Negative’
@@ -1768,7 +1768,7 @@ _timecourses_ica_ in Analyze or Nifti format.
 Note: To load the image files, use icatb_loadData(file_name).
 
 <div align="center">
-  <img src="./Fig/F72.png" alt="Alt text" width="600">
+  <img src="./Fig/F73.png" alt="Alt text" width="600">
   <p><em>Figure 3.69: Source Based Morphometry.</em></p>
 </div
 
@@ -1803,7 +1803,7 @@ Section 3.13.2 for adding covariates. When you click on Calculate button, statis
 (*stats*summary*txt) file will be written to the disk.
 
 <div align="center">
-  <img src="./Fig/F73.png" alt="Alt text" width="600">
+  <img src="./Fig/F74.png" alt="Alt text" width="600">
   <p><em>Figure 3.70: SBM Stats GUI.</em></p>
 </div
 
@@ -1823,7 +1823,7 @@ Bottom row shows components estimated using IVA-L algorithm with group PCA initi
 weights from the group PCA is comparable to IVA-GL (Figure 3.72).
 
 <div align="center">
-  <img src="./Fig/F74.png" alt="Alt text" width="600">
+  <img src="./Fig/F75.png" alt="Alt text" width="600">
   <p><em>Figure 3.71: IVA Analysis.</em></p>
 </div
 
@@ -1862,22 +1862,22 @@ millimeters, go to maximum voxel for each component or voxels where maximum numb
 are found.
 
 <div align="center">
-  <img src="./Fig/F75.png" alt="Alt text" width="600">
+  <img src="./Fig/F76.png" alt="Alt text" width="600">
   <p><em>Figure 3.73: Image Viewer GUI.</em></p>
 </div
 
 <div align="center">
-  <img src="./Fig/F76.png" alt="Alt text" width="600">
+  <img src="./Fig/F77.png" alt="Alt text" width="600">
   <p><em>Figure 3.74: Rendered Image.</em></p>
 </div
 
 <div align="center">
-  <img src="./Fig/F77.png" alt="Alt text" width="600">
+  <img src="./Fig/F78.png" alt="Alt text" width="600">
   <p><em>Figure 3.75: Composite ortho-slices.</em></p>
 </div
 
 <div align="center">
-  <img src="./Fig/F78.png" alt="Alt text" width="600">
+  <img src="./Fig/F79.png" alt="Alt text" width="600">
   <p><em>Figure 3.76: Component Viewer GUI.</em></p>
 </div
 
@@ -1898,7 +1898,7 @@ sessions.
 “Select Results Format” – Option is now provided to export results to HTML or PDF file.
 
 <div align="center">
-  <img src="./Fig/F79.png" alt="Alt text" width="600">
+  <img src="./Fig/F80.png" alt="Alt text" width="600">
   <p><em>Figure 3.77: Component Viewer.</em></p>
 </div
 
@@ -1908,7 +1908,7 @@ provide FNC matrix. FNC matrix is a 2D numeric array containing correlations and
 components by components. The following GUI will open and the options in the GUI are shown below:
 
 <div align="center">
-  <img src="./Fig/F80.png" alt="Alt text" width="600">
+  <img src="./Fig/F81.png" alt="Alt text" width="600">
   <p><em>Figure 3.78: Network summary GUI.</em></p>
 </div
 
@@ -1930,7 +1930,7 @@ Figure 3.80 show composite orthogonal views, connectogram of FNC correlations an
 slices.
 
 <div align="center">
-  <img src="./Fig/F81.png" alt="Alt text" width="600">
+  <img src="./Fig/F82.png" alt="Alt text" width="600">
   <p><em>Figure 3.79: Composite ortho-slices.</em></p>
 </div
 
@@ -1939,7 +1939,7 @@ curves (Komarov, 2013) and color of the curves is based on the colormap defined 
 plotted outside the circle in sagittal view.
 
 <div align="center">
-  <img src="./Fig/F82.png" alt="Alt text" width="600">
+  <img src="./Fig/F83.png" alt="Alt text" width="600">
   <p><em>Figure 3.80: Connectogram of FNC correlations.</em></p>
 </div
 
