@@ -82,63 +82,121 @@
 3.12.3	Temporal Sorting	49
 
 3.12.4	Stats On Beta Weights	49
+
 3.12.5	SPM Stats	51
+
 3.12.6	Spatial-temporal Regression	51
+
 3.12.7	Write Taliarach Table	52
+
 3.12.8	Component Labeler	52
+
 3.12.9	Ascii To SPM.mat	53
+
 3.12.10	Event Average	53
+
 3.12.11	Calculate Stats	54
+
 3.12.12	Spectral Group Compare	54
+
 3.12.13	Single Trial Amplitudes	55
+
 3.12.14	Z-shift	56
+
 3.12.15	Percent Variance	56
+
 3.13	Toolboxes	57
+
 3.13.1	ICASSO	57
+
 3.13.2	Mancovan	59
+
 3.13.3	Temporal dFNC	75
+
 3.13.4	Spatial dFNC	84
+
 3.13.5	Noise cloud	88
+
 3.14	Batch Script	89
+
 3.14.1	Analysis	89
+
 3.14.2	Display	94
+
 3.14.3	Stats On Beta Weights	95
+
 3.14.4	Mancovan	96
+
 3.14.5	Temporal dFNC	97
+
 3.15	GICA Command line	98
+
 3.16	Output files naming	98
+
 3.17	Source Based Morphometry	99
+
 3.17.1	SBM Stats	100
+
 3.18	Independent Vector Analysis	101
+
 3.19	Display Tools	103
+
 3.19.1	Image Viewer	103
+
 3.19.2	Component Viewer	106
+
 3.19.3	Network Summary	107
+
 4	Process Involved In Group ICA	111
+
 4.1	Data Reduction (PCA)	111
+
 4.2	Independent Component analysis	111
+
 4.2.1	Infomax	112
+
 4.2.2	Fast ICA	112
+
 4.2.3	JADE OPAC	112
+
 4.2.4	SIMBEC	113
+
 4.2.5	AMUSE	113
+
 4.2.6	ERICA	113
+
 4.2.7	EVD	113
+
 4.2.8	Constrained ICA (Spatial)	114
+
 4.2.9	GIG-ICA	114
+
 4.2.10	Real-valued ICA-EBM	114
+
 4.2.11	Real-valued ICA-ERBM	114
+
 4.3	Back-reconstruction	115
+
 4.4	Scaling Components	115
+
 4.5	Group Stats	115
+
 5	Bibliography	115
+
 6	Appendix	120
+
 6.1	Experimental Paradigms	120
+
 6.2	Defaults	120
+
 6.3	Options Window	123
+
 6.4	Defaults GUI	125
+
 6.5	Regular Expressions	125
+
 6.6	Interactive Figure Window	126
+
 6.7	GIFT Startup	127
 
 #### 2	INTRODUCTION
