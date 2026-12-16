@@ -115,15 +115,18 @@ Option is provided to label components given the templates of interest. We provi
 </div
 
 ###### 3.12.9	Ascii To SPM.mat
+
 Temporal sorting is done using a SPM design matrix. You can create SPM design matrix from a ascii file containing regressor time courses using ”Utilities” (Figure 3.2) drop down box. Under ”Utilities” drop down box select Ascii_to_spm.mat. The time course matrix is of dimensions m by n where m is the sum of the number of scans over sessions and n is the number of total regressors. Type help icatb_formDesignMat at the MATLAB command prompt for an example. See icatb_templates folder for example regressor data files.
 
 ###### 3.12.10	Event Average
+
 Event related average means the average of the events in the ICA time course. Events are calculated based on the onsets of the selected reference function or model time course. GIFT also provides the user to calculate the event average without sorting the components temporally. Under ”Utilities” drop down box (Figure 3.2) select ”Event Average”. This will open a figure window to select the parameter file. After selecting the parameter file you can specify the subjects, sessions, component and reference function required for event average.
 Note:
 •	For large data-sets regressors can be entered through a sorting text file (Appendix 6.2). The first regressor specified in the text file will be used for event average.
 •	ICA time courses are not adjusted when calculating event average using ”Utilities” drop down box in . Please see Section 3.11.1 for calculating event average with the variance removal (”Adjust ICA”) tool.
 
 ###### 3.12.11	Calculate Stats
+
 Option is provided under ”Utilities” drop down box (Figure 3.2) to calculate the statistics for the required data-sets over sessions or subjects or subjects and sessions. The resulting set of images can be used in SPM to do multi-group comparisons (between subjects or sessions) like two sample t-test.
 Note: The images created using ”Calculate Stats” under ”Utilities” drop down box cannot be viewed using Display GUI and therefore, display tools like Component Explorer, Composite Viewer and Orthogonal Viewer in must be used (Figure 3.2).
 
@@ -143,6 +146,7 @@ Figure 3.34 shows the T-values of the components in groupings of four at differe
 </div
   
 ###### 3.12.13	Single Trial Amplitudes
+
 Single trial amplitudes are the beta weights which are obtained by doing a Multiple Regression of the design matrix and the ICA time course where the design matrix is obtained by doing a convolution of the onsets and the event averages. This utility must be used after doing temporal sorting of all data-sets in the GIFT and using only the regressors of interest. The best regressor onsets for each data set are used to compute single trial amplitudes and event averages. We determine the best regressor for each data-set based on the maximum beta weight value (not the absolute value). Figure 3.35 shows the orthogonal slices at the maximum voxel, event average and the single trial amplitudes for the selected components. We also store the single trial amplitude results in a file having suffix *single_trial_results.mat.
 
 <div align="center">
@@ -150,9 +154,12 @@ Single trial amplitudes are the beta weights which are obtained by doing a Multi
   <p><em>Figure 3.35: Single Trial Amplitudes.</em></p>
 </div
 
+
 ###### 3.12.14	Z-shift
+
 Z-shift is used to center the image distribution to zero based on the peak of the distribution. Please select the file or files of interest. The function used for computing Z-shift is icatb_convert_to_z_shift. This tool is redundant as the back-reconstructed component images are already centered by default in GIFT (Please see CENTER_IMAGES variable in icatb_defaults.m).
 
 ###### 3.12.15	Percent Variance
+
 Percent variance utility can be used after running a group ICA analysis. Percent variance explained by the components in the data is calculated by doing a Multiple Regression of the BOLD signal and the component time courses at each voxel where the component time courses are treated as a model. After the calculation is done, the final result is printed to the MATLAB command window.
 
