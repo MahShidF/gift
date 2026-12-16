@@ -82,9 +82,7 @@
 3.12.3	Temporal Sorting	49
 
 3.12.4	Stats On Beta Weights	49
-
 3.12.5	SPM Stats	51
-
 3.12.6	Spatial-temporal Regression	51
 3.12.7	Write Taliarach Table	52
 3.12.8	Component Labeler	52
