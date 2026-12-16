@@ -155,7 +155,7 @@ o	Results summary - Results are summarized using HTML or PDF report. Report incl
 
 
 
-3.13	TOOLBOXES
+
 
 3.13.1 ICASSO
 ICASSO toolbox (ICASSO Toolbox, 2003) is used in GIFT to determine the reliability of ICA algorithm.
