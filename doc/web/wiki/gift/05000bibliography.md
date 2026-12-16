@@ -1,15 +1,27 @@
 #### 5 BIBLIOGRAPHY
+
 (1991). Retrieved from Statistical Parameteric Mapping: http://www.fil.ion.ucl.ac.uk/spm/
+
 (1995). Retrieved from AFNI: http://afni.nimh.nih.gov/afni
+
 (1997). Retrieved from EEGLAB Toolbox: http://sccn.ucsd.edu/eeglab/
+
 (2003). Retrieved from ICASSO Toolbox: http://www.cis.hut.fi/projects/ica/icasso/
+
 (2004). Retrieved from MELODIC: http://www.fmrib.ox.ac.uk/fsl/melodic/index.html
+
 (2007). Retrieved from GLASSO: http://cran.r-project.org/web/packages/glasso/
+
 (2011). Retrieved from Chronux: http://chronux.org
+
 A. Caprihan, C. Abbott, J. Yamamoto, G. D. Pearlson, N. Bizzozero, J. Sui, and V. D. Calhoun. (2011). Source- based morphometry analysis of group differences in fractional anisotropy in schizophrenia. Brain Connectivity, 133-145.
+
 A. Cichocki, "Blind signal processing methods for analyzing multichannel brain signals," System, vol. 1, p. 2, 2004.
+
 A. Cichocki, S. Amari, K. Siwek, T. Tanaka. (2003). ICALAB Toolboxes. Retrieved from http://www.bsp.brain.riken.jp/ICALAB.
+
 A. Garrity, G. D. Pearlson, K. McKiernan, D. Lloyd, K. A. Kiehl, and V. D. Calhoun. (2007). Aberrant default mode functional connectivity in schizophrenia” Am.J.Psychiatry. Am.J.Psychiatry, 164, 450-457.
+
 A. Hyvarinen and E. Oja. (1997). A fast fixed-point algorithm for independent component analysis. Neural Computing, 9, 1483-1492.
 A. J. Bell and T. J. Sejnowski. (1995). An information maximisation approach to blind separation and blind deconvolution. Neural Computing, 1129-1159.
 A. R. Franco, A. Pritchard, V. D. Calhoun, A. R Mayer. (2009). Inter-rater and Inter-method Reliability for Selecting the Default Mode Network during Data-Driven Analyses. HBM, 30, 2293-2303.
