@@ -130,7 +130,9 @@ Note:
 
 
 3.9.2 Run Analysis
+
 Run Analysis is the step used to perform the group ICA on fMRI data.
+
 • The parameter file required for the analysis should be selected (*ica_parameter_info.mat). This
 file is the same file where you entered all the analysis information. Once the parameter file is
 selected, a figure (Figure 3.8) will pop up showing the options for run analysis. The options are
@@ -149,7 +151,7 @@ o ’Data Reduction’ – Depending on the number of data reduction steps and n
 data-sets, there is difference in how the common group PCA space is obtained. Please
 see Section 4.1 for more information. Each reduced data is saved in a MAT file and will
 be used in both ICA and back reconstruction steps.
-Group ICA/IVA Of fMRI Toolbox
+
 o ’Calculate ICA’ - The concatenated data from the data reduction step is used and the
 aggregate ICA components are saved in both MAT and Analyze (or Nifti) format.
 o ’Back Reconstruction’ - For ’GICA’, ’GICA2’ and ’GICA3’, the aggregate components and
@@ -174,7 +176,9 @@ o ’Maximize Performance’ - Reduced data-sets from the first data reduction s
 stacked by default.
 o ’Less Memory Usage’ – Small groups of data-sets are loaded at a time in a memory.
 o ’User Specified Settings’ - User specified PCA options are selected.
+
 Note:
+
 • All the analysis information is stored in the _results.log file. This file gets appended each time the
 analysis is run with the same prefix for the output files.
 • Run analysis steps can also be accessed from the command line.
@@ -214,7 +218,9 @@ reduction
 the option to compress image files according to their viewing set name like subject 1 session 1,
 mean for session 1, etc. The variable used for compressing files is ZIP_IMAGE_FILES (Appendix
 6.2).
+
 3.9.3 Analysis Info
+
 Analysis Info contains the information about the parameters, data reduction and the output files. Once
 the analysis is done, click on the Analysis Info button on the GIFT main window and select the
 parameter file that you want to look at. Then a figure (Figure 3.9) will pop up showing the information
