@@ -144,6 +144,7 @@ Figure 3.34 shows the T-values of the components in groupings of four at differe
   <img src="./Fig/F38.png" alt="Alt text" width="600">
   <p><em>Figure 3.34: Spectral group comparison between groups.</em></p>
 </div
+
   
 ###### 3.12.13	Single Trial Amplitudes
 
@@ -153,6 +154,7 @@ Single trial amplitudes are the beta weights which are obtained by doing a Multi
   <img src="./Fig/F39.png" alt="Alt text" width="600">
   <p><em>Figure 3.35: Single Trial Amplitudes.</em></p>
 </div
+
 
 
 ###### 3.12.14	Z-shift
