@@ -1,4 +1,4 @@
-##### 3.13.1 ICASSO
+###### 3.13.1 ICASSO
 ICASSO toolbox (ICASSO Toolbox, 2003) is used in GIFT to determine the reliability of ICA algorithm.
 ICA algorithm is run several times to determine the algorithmic reliability or stability. Reliable
 estimates correspond to tight clusters and unreliable ones do not point to any cluster. Figure 3.36
