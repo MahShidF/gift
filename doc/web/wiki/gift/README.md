@@ -16,40 +16,75 @@
 #### 1	TABLE OF CONTENTS
 
 2	Introduction	5
+
 2.1	What is GIFT?	5
+
 2.2	Why ICA On fMRI data?	5
+
 2.3	Why Group ICA?	5
+
 3	Getting Started With GIFT	8
+
 3.1	Installing GIFT	8
+
 3.2	Installing Example Subjects	8
+
 3.3	HTML Help Manual	8
+
 3.4	New Features	8
+
 3.5	GIFT Updates	9
+
 3.6	Things to do before configuring the analysis	9
+
 3.6.1	Compiling MEX files	9
+
 3.6.2	Memory Requirements	10
+
 3.6.3	Organizing data	10
+
 3.6.4	Defaults	10
+
 3.7	Spatial Templates	11
+
 3.8	Menus	12
+
 3.9	Analysis Functions	15
+
 3.9.1	Setup ICA  Analysis	15
+
 3.9.2	Run Analysis	25
+
 3.9.3	Analysis Info	27
+
 3.10	Visualization methods	29
+
 3.10.1	Display GUI	29
+
 3.10.2	Subject Component Explorer	32
+
 3.10.3	Orthogonal Explorer	34
+
 3.10.4	Composite Viewer	35
+
 3.11	Sorting Components	36
+
 3.11.1	Temporal Sorting	36
+
 3.11.2	Spatial Sorting	41
+
 3.12	Utilities	44
+
 3.12.1	Generate Mask	45
+
 3.12.2	Remove Component (s)	46
+
 3.12.3	Temporal Sorting	49
+
 3.12.4	Stats On Beta Weights	49
+
 3.12.5	SPM Stats	51
+
 3.12.6	Spatial-temporal Regression	51
 3.12.7	Write Taliarach Table	52
 3.12.8	Component Labeler	52
