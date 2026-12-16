@@ -1,22 +1,24 @@
-3	GETTING STARTED WITH GIFT
+#### 3	GETTING STARTED WITH GIFT
 
 The source code and the example subjects fMRI data need to be installed. These are available on project web page (http://mialab.mrn.org/software/gift/index.html). Also available on this web page are posters on GIFT at the conferences like Society of Biological Psychiatry and Human Brain Mapping. The mailing list is: icatb-discuss@lists.sourceforge.net. Please send comments and bug reports to: vcalhoun@unm.edu or srachakonda@mrn.org.
 
-3.1	INSTALLING GIFT
+##### 3.1	INSTALLING GIFT
 
 Unzip the file GroupICATv4.0b.zip and copy the folder GroupICATv4.0b onto your local machine. Add GIFT directories to the MATLAB search path or run the gift.m file to automatically add GIFT directories. The GIFT path by default will be set at the bottom of the MATLAB path. You can create gift_startup.m (Appendix 6.7) file for setting the path according to your needs. After the GIFT path is set, GIFT toolbox (Figure 3.2) opens in a new figure window. There is also an option to run group ICA using a batch script (Section 3.14.1). Batch script is very useful for running large data-sets.
 
 Note:
+
 •	GIFT toolbox can also be invoked by using the statement groupica and clicking on the fMRI button (Figure 3.1) or by typing groupica fmri at the MATLAB command window.
 •	If you have downloaded an older version of GIFT, make sure that there is only one version on path at a time.
-3.2	INSTALLING EXAMPLE SUBJECTS
+##### 3.2	INSTALLING EXAMPLE SUBJECTS
 
 Download the example_subjects.zip file and unzip into an appropriate directory. Included in this file are three subjects pre-processed fMRI data from a visuomotor task (See (V.D. Calhoun, T. Adali, G.D. Pearlson, and J.J. Pekar, 2001) for a complete description of the task). Whole brain and single slice data (for rapid testing) are provided. More information on the task the subject performed while in the scanner is given in the Appendix 6.1. Each example subject also contains a functional data-set, which contains only one brain slice. If you are having problems with this toolbox you may test this with a smaller data-set.
 
-3.3	HTML HELP MANUAL
+##### 3.3	HTML HELP MANUAL
 
 When you click Help button (Figure 3.2), HTML help manual is opened in the default web browser. ”GIFT-help” menu is plotted on some figures which will directly open a particular topic.
-3.4	NEW FEATURES
+
+##### 3.4	NEW FEATURES
 
 1)	A subject outlier detection tool is now added as a “Generate Mask” utility in the GIFT toolbox. An average mask is generated and subjects below a certain correlation threshold are excluded from the analysis. At the end of the mask generation, a GIFT batch file is created which can be used to run the group ICA.
 2)	An option is now provided to generate results summary in the Mancovan toolbox. This tool can be accessed using “display” button in the Mancovan toolbox. Univariate results are plotted in a separate figure for each significant covariate and a connectogram display (Rashid, B., et al. (2014), “Dynamic connectivity states estimated from resting fMRI Identify differences among Schizophrenia, bipolar disorder, and healthy control subjects”, Frontiers in human neuroscience) is used to show the FNC plots.
@@ -26,13 +28,14 @@ When you click Help button (Figure 3.2), HTML help manual is opened in the defau
 6)	The stand-alone image viewer tool is now enabled to select multiple component images which can be plotted independently or in a composite plot (montage, render or orthogonal slices). 
 7)	An option is now provided to export results to PDF or HTML file in the component viewer display tool.
 8)	MOO-ICAR algorithm name is changed to GIG-ICA.
-3.5	GIFT UPDATES
+
+##### 3.5	GIFT UPDATES
 
 We post the updates to the software that contain new features or any bug fixes in the updates section of the project web page (http://mialab.mrn.org/software/gift/index.html). Please see Updates_Readme.txt in updates webpage for more details.
 
-3.6	THINGS TO DO BEFORE CONFIGURING THE ANALYSIS
+##### 3.6	THINGS TO DO BEFORE CONFIGURING THE ANALYSIS
 
-3.6.1	Compiling MEX files
+###### 3.6.1	Compiling MEX files
 
 •	SPM MEX binaries - We use SPM8 volume functions to read and write image data. 
 •	Group ICA MEX binaries - C-MEX files are provided for computing the eigen values of a symmetric matrix. The compiled MEX binaries are used only when you select packed storage scheme for computing covariance matrix. 
@@ -45,11 +48,11 @@ To compile the MEX source code, type icatb_compile_mex_files at the MATLAB comma
 
 Note: * refers to the MEX file extension on your Operating System. Type mexext on the MATLAB command window to get the MEX file extension on the Operating System you are working on.
 
-3.6.2	Memory Requirements
+###### 3.6.2	Memory Requirements
 
 Since PCA and ICA are multivariate approaches unlike General Linear Model, there are some memory requirements to do the group ICA/IVA analysis. We added a script icatb_mem_ica.m which will give a close estimate of RAM required to do the group ICA/IVA analysis. Please enter the parameters like number of voxels, time points, subjects, sessions, components and reduction steps in the input parameters section of the script and run the script to get an approximate amount of RAM required in gigabytes.
 
-3.6.3	Organizing data
+###### 3.6.3	Organizing data
 
 Organizing data reduces the amount of selection. GIFT has two ways to enter the data for GUI and four ways to enter the data using the batch script.
 •	First method requires the data to be in one root folder with a common file pattern (like sw*.img) for all subjects and sessions. Each subject folder can have session folders and the number of session folders with the matching file pattern should be the same over subjects.
@@ -57,7 +60,7 @@ Organizing data reduces the amount of selection. GIFT has two ways to enter the 
 •	Third method uses regular expressions to get the subject and session directories. This option is useful in matching directories that have nested paths. However, this option still requires a common file pattern for all the subjects. Please see Section 3.14.1 for more information.
 •	Option is provided to paste the file names in the fourth method (Section 3.14.1).
 
-3.6.4	Defaults
+###### 3.6.4	Defaults
 
 Defaults are stored in icatb_defaults.m file. You could also change these defaults from the GUI (Appendix 6.4). Configure the specified defaults before using setup ICA as needed.
 •	FUNCTIONAL_DATA_FILTER - Set the variable to *.nii if you would like to write components as 4D Nifti files.
@@ -82,7 +85,7 @@ o	2 - All the intermediate analysis files (Data reduction, back-reconstruction, 
 •	USE_UNIFORM_COLOR_COMPOSITE – By default, composite plots in the network summary and image viewer are shown as intensity maps. You have the option to use uniform colors when you set a value of 1 in the  “USE_UNIFORM_COLOR_COMPOSITE” variable.
 •	CONNECTOGRAM_SM_WIDTH – By default, the size of the connectogram spatial maps is automatically determined. If the thumbnails are too small, you could set a specified value like 0.06.
 
-3.7	SPATIAL TEMPLATES
+##### 3.7	SPATIAL TEMPLATES
 
 The following example spatial templates are provided in icatb\icatb_templates:
 •	ref_right_visuomotor.nii - Mask containing the right visual regions.
@@ -92,7 +95,7 @@ The following example spatial templates are provided in icatb\icatb_templates:
 •	*DMN_MASK.WFU*.nii - This mask was constructed using the Wake Forest Pick atlas toolbox. A binary mask was created by selecting the anatomical regions that have been most commonly reported to comprise the default mode network. The labels from the Wake Forest Atlas that constituted this mask included posterior cingulate (BAs 23/31), inferior and superior parietal lobes (BAs 7/39/40), superior frontal gyrus (BAs 8/9/10), and anterior cingulate cortex (BAs 11/32). In addition, a larger weight was given to the anterior and posterior cingulate cortex, which are believed to be the central nodes of the default mode network. A higher correlation was observed when giving a higher weight to these two central nodes. We provide templates like rDMN_MASK.WFU.3x3x3.nii and rDMN_MASK.WFU.3x3x4.nii in the GIFT. Please see (A. R. Franco, A. Pritchard, V. D. Calhoun, A. R Mayer, 2009) for more information.
 
 
-3.8	MENUS
+##### 3.8	MENUS
 
 Menus are provided as a shortcut to the user-interface controls in the GIFT toolbox (Figure 3.2). The function of each menu is given below:
 
@@ -149,203 +152,7 @@ o	Results summary - Results are summarized using HTML or PDF report. Report incl
 
 
 
-3.10 VISUALIZATION METHODS
 
-3.10.1 Display GUI
-GIFT contains three main ways of visualizing the components after analysis like the Component
-Explorer, the Composite Viewer and the Orthogonal Viewer. These three visualization options can be
-used independently (Display Tools in Figure 3.2) or collectively using the Display GUI. This visualization
-tool provides the user an easy way to explore all the three visualization options along with subject
-component explorer.
-The selected visualization method will be highlighted in colored text. By default, Component Explorer
-visualization method will be selected after selecting the parameter file. Figure 3.10 shows the main
-user interface controls. Some of the user-interface controls are shielded from the user and plotted in
-the ”Display Defaults” menu (Figure 3.11). All the display parameters are explained below followed by
-explanation of visualization methods:
-Main user interface controls
-• ’Sort Components’ - Components will be sorted spatially or temporally. This control will be
-enabled only for Component Explorer visualization methods.
-• ‘Viewing Set’ - This is the component viewing set to look at like subject 1 session 1, mean for
-session 1, etc and will be disabled for Subject Explorer visualization method.
-• ’Component number’ - Component number/numbers to look at. This will be disabled for
-Component Explorer visualization method.
-• Load Anatomical - Load Anatomical button is used to select anatomical image. Component images
-will be overlaid on this anatomical image. By default, first image of functional data will be used as
-an anatomical image.
-• Display - Display button is used to display the components of different visualization methods.
-• Display Defaults menu - Hidden display parameters will be shown in a figure (Figure 3.11) when
-you click on Display Defaults menu. This figure contains parameters like ’Image Values’,
-’Anatomical Plane’, ’Threshold’, ’Slice Range’ and ’Images Per Figure’. ”Display GUI Options” menu
-can be used to change design matrix and selecting the text file (See Appendix 6.2) that contains
-regressor information for temporal sorting. Select ’Design Matrix’ for selecting design matrix for
-temporal sorting. There are three options for selecting design matrix like ’Same regressors for all
-subjects and sessions’, ’Different regressors over sessions’, ’Different regressors for subjects and
-sessions’. The options are explained below:
-
-– ’Same regressors for all subjects and sessions’ - The regressors used will be the same over
-data-sets. This will open a figure window for selecting SPM design matrix.
-– ’Different regressors over sessions’ - The regressors used will be the same over subjects but
-different over sessions. This will open a figure window for selecting SPM design matrix.
-– ’Different regressors over subjects and sessions’ - Different regressors can be used for each
-subject’s session. This will open a figure window for selecting a design matrix for each
-subject.
-User Controls in Display Defaults menu
-• ’Image Values’ - There are four options like ’Positive’, ’Positive and Negative’, ’Absolute’,
-’Negative’. ’Positive’ and ’Negative’ refer to activations and de-activations on spatial map. You
-should also look at the time course (flipped or un-flipped) to make the conclusion.
-• ’Convert To Z-scores’ - Converts spatial maps to z-scores.
-• ’Threshold Value’ - This is the Z threshold value.
-• ’Images Per Figure’ - Number of images per figure for Component Explorer and Subject Explorer
-visualization methods.
-• ’Anatomical Plane’ - This is the anatomical plane to look at for Component Explorer, Subject
-Explorer and Composite Viewer.
-• ’Slices Range’ - Slices plotted in mm. Slices in mm are calculated based on the anatomical data.
-You can change this setting to not use the slices based on the anatomical data by setting
-USE_DEFAULT_SLICE_RANGE variable value to 1 and specify the slices you want to plot in variable
-SLICE_RANGE.
-
-<div align="center">
-  <img src="./Fig/F15.png" alt="Alt text" width="600">
-  <p><em>Figure 3.11: Display defaults.</em></p>
-</div>
-
-3.10.1.1 Component Explorer
-• Component Explorer is used to display all components of a particular viewing set. Therefore,
-’Component Number’ control (Figure 3.10) will be disabled for this visualization method.
-• Figure 3.10 shows the selected parameters for the Component Explorer. Click on Display button
-and wait for the figures containing spatial maps to pop up. Figure 3.12 shows all the components
-of mean for all subjects and sessions in groupings of four. By default all the slices in axial plane are
-plotted. You can change these parameters by clicking on menu ”Display Defaults” (Figure 3.11).
-• The time course for each component is displayed on the top of the figure (Figure 3.12). The color
-bar for each component is displayed next to it. Click on the time course for an enlarged view. Look
-through the components by clicking on the arrow keys at the bottom of each figure. Find the
-components of interest and take a note. With this data-set you should find two task related
-components and one transiently related component. The task related components show
-activation in the visual cortex. The act of classifying components becomes more difficult with
-more complex tasks and is the motivation for adding the sorting option.
-
-<div align="center">
-  <img src="./Fig/F16.png" alt="Alt text" width="600">
-  <p><em>Figure 3.12: Component Explorer.</em></p>
-</div>
-
-3.10.2 Subject Component Explorer
-• Displays a specific component for all subjects, sessions, mean etc.
-• When you click Subject button, the ’Component Number’ user interface control will be enabled.
-• Click Display button. Figure 3.13 shows the component ’002’ of all the entries in the ’viewing set’.
-
-<div align="center">
-  <img src="./Fig/F17.png" alt="Alt text" width="600">
-  <p><em>Figure 3.13: Subject Component Explorer.</em></p>
-</div>
-
-
-3.10.3 Orthogonal Explorer
-• Orthogonal viewer is used to look at a component and compare it to the functional data.
-• Figure 3.14 shows one of the task related components.
-• Upper plot is the BOLD time course for the selected data-set in the popup window at the current
-voxel. You can interactively select voxel by clicking on any of the slices. Lower plot shows the ICA
-time course for the maximum voxel (red), minimum voxel (dotted red) and the selected voxel
-(green).
-• When you click on Plot button top five components (of the selected viewing set in Display GUI) for
-the selected voxel will be displayed. The maximum voxel and the location will be printed to the
-command prompt. Option (Click on ”Options” menu) is provided in the Figure 3.14 to enter the
-voxel (real world coordinates) instead of navigating around the brain.
-
-<div align="center">
-  <img src="./Fig/F18.png" alt="Alt text" width="600">
-  <p><em>Figure 3.14: Orthogonal Explorer.</em></p>
-</div>
-
-
-3.10.4 Composite Viewer
-
-Composite viewer is used to look at multiple components of interest. Use the component explorer to
-find the task related components. In the ’Component Number’ user interface control, select the two
-components that are task related. At most five different components can be overlaid on one another.
-We used anatomical image ch2bet.nii from folder icatb/icatb_templates. Slices -40:4:72 mm are
-selected (Figure 3.11). When you click Display button, Figure 3.15 will open in a new window.
-
-<div align="center">
-  <img src="./Fig/F19.png" alt="Alt text" width="600">
-  <p><em>Figure 3.15: Composite Viewer.</em></p>
-</div>
-
-<div align="center">
-  <img src="./Fig/F20.png" alt="Alt text" width="600">
-  <p><em>Figure 3.16: Selected parameters for sorting the components temporally.</em></p>
-</div>
-
-3.11 SORTING COMPONENTS
-Sorting is a way to classify the components. The components can be sorted either spatially or temporally. For every independent component spatial maps and time courses are generated. Temporal sorting is a way to compare the model’s time course with the ICA time course whereas spatial sorting classifies the components by comparing the component’s image with the template. When you click Component button, ’Sort Components’ popup box will be enabled. Select ’Yes’ for ’Sort Components’. Click Display button then a figure (Figure 3.16) will open in a new window. We have implemented three different types of sorting criteria like Correlation, Kurtosis and Multiple Linear Regression (MLR). MLR can be a very useful method in separating the two task related components. First, temporal sorting is explained followed by spatial sorting. The following are the steps involved in sorting components:
-3.11.1	Temporal Sorting
-
-Multiple regression sorting criteria is used to explain the temporal sorting. We select all data-sets (concatenated ICA time courses) and correlate with model time course. The regressors selected are ”right*bf(1)”, ”right*bf(2)”, ”left*bf(1)” and ”left*bf(2)” time courses. After the calculation is done, components are sorted based on the R-square statistic. The R-square statistic values and the slopes of the regressors are printed to a text file with the suffix regression.txt. Partial correlations and the slopes of the regressors are printed to a text file with the suffix partial_corr.txt. Figure 3.17 shows the components sorted based on the MLR sorting criteria in groupings of four. Here you can see that the first two components are task related. For a larger view of the time course plot (Figure 3.18) click on the time course plot in the main window. A list of menus is plotted on the time course plot. The explanation of each menu will be explained below: 
-•	Utilities: Utilities contain sub menus like ”Power Spectrum”, ”Split-time courses” and ”Event Average”. When you click ”Split-time courses” sub menu, split of the time courses (Figure 3.19) will be shown. Click on sub menu ”Event Average” and select ”right*bf(1)” reference function to plot the event averages () of the ICA time courses. Explanation of the event average is given in Section 3.12.10.
-•	Options: ”Options” menu has sub menus like ”Timecourse Options”, and ”Adjust ICA”.
-o	Timecourse Options: When you click on sub menu ”Timecourse Options”, a new figure window will open that has options for detrending the ICA time course, model time course and options for event average. Explanation of this figure window is given in the Appendix 6.3. Leave the defaults as shown in the figure.
-o	Adjust ICA: Option is provided in this sub-menu to remove the variance of other than selected regressor. When you click on sub menu ”Adjust ICA”, a list dialog box will open to select the reference function. For now select the ”right*bf(1)” time course. The ICA time course is adjusted by removing the line fit of the model with the ICA time course where model contains nuisance parameters and other than the selected reference function. After the ICA time course is adjusted the plot is shown in the expanded view time course plot (Figure 3.21). When you click on the sub menu ”Split-time courses” in ”Utilities” menu, a new figure window (Figure 3.22) showing the split of the adjusted ICA time courses will be shown. Similarly click on sub menu ”Event-Average” in ”Utilities” menu and select the ”right*bf(1)” reference function to view the event averages (Figure 3.23) of the new ICA time courses.
-Note: Event average can also be done without sorting components (Section 3.12.10). Please see Appendix 6.2 for entering regressors through a text file for large data-sets.
-
-<div align="center">
-  <img src="./Fig/F21.png" alt="Alt text" width="600">
-  <p><em>Figure 3.17: Components are sorted based on Multiple Regression criteria in groupings of four.</em></p>
-</div>
-
-<div align="center">
-  <img src="./Fig/F22.png" alt="Alt text" width="600">
-  <p><em>Figure 3.18: Enlarged view of task related timecourse.</em></p>
-</div>
-
-<div align="center">
-  <img src="./Fig/F23.png" alt="Alt text" width="600">
-  <p><em>Figure 3.19: Figure shows the split of the concatenated time courses of all the data-sets. Mean is calculated over all data-sets</em></p>
-</div>
-
-<div align="center">
-  <img src="./Fig/F24.png" alt="Alt text" width="600">
-  <p><em>Figure 3.20: Event average.</em></p>
-</div>
-
-<div align="center">
-  <img src="./Fig/F25.png" alt="Alt text" width="600">
-  <p><em>Figure 3.21: Enlarged view of task related timecourse after removing variance of other than the selected regressor (“right*bf(1)”).</em></p>
-</div>
-
-<div align="center">
-  <img src="./Fig/F26.png" alt="Alt text" width="600">
-  <p><em>Figure 3.22: Figure shows the split of the concatenated time courses of all the data-sets after adjusting.</em></p>
-</div>
-
-<div align="center">
-  <img src="./Fig/F27.png" alt="Alt text" width="600">
-  <p><em>Figure 3.23: Figure shows the event averages of the adjusted ICA time courses.</em></p>
-</div>
-
-
-3.11.2	Spatial Sorting
-
-Components can be spatially sorted by defining the regions of interest or a spatial template. Presently, there are four ways of sorting the components spatially like Multiple Regression, Correlation, Kurtosis and Maximum Voxel.
-•	’Select Sorting Criteria’
-o	The options available are ’Multiple Regression’, ’Correlation’, ’Kurtosis’ and ’Maximum Voxel’. Kurtosis criteria does not need a template for sorting the components. Multiple Regression criteria can be used to select one or more templates.
-•	’Select Sorting Type’
-o	Options are ’Temporal’ and ’Spatial’. Select ’Spatial’ option.
-•	’Select Template’
-o	Template is used to define the regions of interest. For ‘Maximum Voxel’ and ‘Correlation criteria’ only one template should be used whereas for Multiple Regression more than one template can be selected. All the templates are located in icatb_templates folder.
-•	’Select component set to sort’
-o	Component set consists of individual subject’s sessions, mean over sessions and mean of all subjects and sessions.
-•	Figure 3.24 shows the components of subject 1 session 1 sorted based on the MLR sorting criteria in groupings of four. The templates used are RighTemplate.nii and LeftTemplate.nii. Here, you can see that the first two components are task related.
-•	Figure 3.25 shows the components of subject 1 session 1 sorted based on the Maximum Voxel sorting criteria in groupings of four. The template used is VisuomotorMask.img in the analysis directory. The results are stored in a file with the suffix max_voxel.txt.
-
-<div align="center">
-  <img src="./Fig/F28.png" alt="Alt text" width="600">
-  <p><em>Figure 3.24: Figure shows the components spatially sorted using Multiple Regression sorting criteria.</em></p>
-</div>
-
-<div align="center">
-  <img src="./Fig/F29.png" alt="Alt text" width="600">
-  <p><em>Figure 3.25: Figure shows the components spatially sorted using Maximum Voxel sorting criteria.</em></p>
-</div>
 
 
 3.12	UTILITIES
