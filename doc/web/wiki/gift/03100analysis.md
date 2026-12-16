@@ -1,6 +1,6 @@
-#### 3.10 VISUALIZATION METHODS
+##### 3.10 VISUALIZATION METHODS
 
-##### 3.10.1 Display GUI
+###### 3.10.1 Display GUI
 GIFT contains three main ways of visualizing the components after analysis like the Component
 Explorer, the Composite Viewer and the Orthogonal Viewer. These three visualization options can be
 used independently (Display Tools in Figure 3.2) or collectively using the Display GUI. This visualization
@@ -58,7 +58,7 @@ SLICE_RANGE.
   <p><em>Figure 3.11: Display defaults.</em></p>
 </div>
 
-###### 3.10.1.1 Component Explorer
+####### 3.10.1.1 Component Explorer
 • Component Explorer is used to display all components of a particular viewing set. Therefore,
 ’Component Number’ control (Figure 3.10) will be disabled for this visualization method.
 • Figure 3.10 shows the selected parameters for the Component Explorer. Click on Display button
@@ -78,7 +78,7 @@ more complex tasks and is the motivation for adding the sorting option.
   <p><em>Figure 3.12: Component Explorer.</em></p>
 </div>
 
-##### 3.10.2 Subject Component Explorer
+###### 3.10.2 Subject Component Explorer
 • Displays a specific component for all subjects, sessions, mean etc.
 • When you click Subject button, the ’Component Number’ user interface control will be enabled.
 • Click Display button. Figure 3.13 shows the component ’002’ of all the entries in the ’viewing set’.
@@ -89,7 +89,7 @@ more complex tasks and is the motivation for adding the sorting option.
 </div>
 
 
-##### 3.10.3 Orthogonal Explorer
+###### 3.10.3 Orthogonal Explorer
 • Orthogonal viewer is used to look at a component and compare it to the functional data.
 • Figure 3.14 shows one of the task related components.
 • Upper plot is the BOLD time course for the selected data-set in the popup window at the current
@@ -107,7 +107,7 @@ voxel (real world coordinates) instead of navigating around the brain.
 </div>
 
 
-##### 3.10.4 Composite Viewer
+###### 3.10.4 Composite Viewer
 
 Composite viewer is used to look at multiple components of interest. Use the component explorer to
 find the task related components. In the ’Component Number’ user interface control, select the two
@@ -125,10 +125,10 @@ selected (Figure 3.11). When you click Display button, Figure 3.15 will open in 
   <p><em>Figure 3.16: Selected parameters for sorting the components temporally.</em></p>
 </div>
 
-#### 3.11 SORTING COMPONENTS
+##### 3.11 SORTING COMPONENTS
 Sorting is a way to classify the components. The components can be sorted either spatially or temporally. For every independent component spatial maps and time courses are generated. Temporal sorting is a way to compare the model’s time course with the ICA time course whereas spatial sorting classifies the components by comparing the component’s image with the template. When you click Component button, ’Sort Components’ popup box will be enabled. Select ’Yes’ for ’Sort Components’. Click Display button then a figure (Figure 3.16) will open in a new window. We have implemented three different types of sorting criteria like Correlation, Kurtosis and Multiple Linear Regression (MLR). MLR can be a very useful method in separating the two task related components. First, temporal sorting is explained followed by spatial sorting. The following are the steps involved in sorting components:
 
-##### 3.11.1	Temporal Sorting
+###### 3.11.1	Temporal Sorting
 
 Multiple regression sorting criteria is used to explain the temporal sorting. We select all data-sets (concatenated ICA time courses) and correlate with model time course. The regressors selected are ”right*bf(1)”, ”right*bf(2)”, ”left*bf(1)” and ”left*bf(2)” time courses. After the calculation is done, components are sorted based on the R-square statistic. The R-square statistic values and the slopes of the regressors are printed to a text file with the suffix regression.txt. Partial correlations and the slopes of the regressors are printed to a text file with the suffix partial_corr.txt. Figure 3.17 shows the components sorted based on the MLR sorting criteria in groupings of four. Here you can see that the first two components are task related. For a larger view of the time course plot (Figure 3.18) click on the time course plot in the main window. A list of menus is plotted on the time course plot. The explanation of each menu will be explained below: 
 •	Utilities: Utilities contain sub menus like ”Power Spectrum”, ”Split-time courses” and ”Event Average”. When you click ”Split-time courses” sub menu, split of the time courses (Figure 3.19) will be shown. Click on sub menu ”Event Average” and select ”right*bf(1)” reference function to plot the event averages () of the ICA time courses. Explanation of the event average is given in Section 3.12.10.
@@ -173,7 +173,7 @@ Note: Event average can also be done without sorting components (Section 3.12.10
 </div>
 
 
-##### 3.11.2	Spatial Sorting
+###### 3.11.2	Spatial Sorting
 
 Components can be spatially sorted by defining the regions of interest or a spatial template. Presently, there are four ways of sorting the components spatially like Multiple Regression, Correlation, Kurtosis and Maximum Voxel.
 •	’Select Sorting Criteria’
