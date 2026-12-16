@@ -13,7 +13,8 @@
   </table>
 </div>
 
-1	TABLE OF CONTENTS
+#### 1	TABLE OF CONTENTS
+
 2	Introduction	5
 2.1	What is GIFT?	5
 2.2	Why ICA On fMRI data?	5
